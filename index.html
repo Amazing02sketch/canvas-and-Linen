@@ -6,11 +6,11 @@
   <title>Canvas &amp; Linen Studio — Minimalist Digital Planners &amp; Learning Essentials</title>
   <script>
     // =========================================================================
-    // PASTE YOUR GOOGLE SHEET CSV LINK INSIDE THE QUOTES BELOW (MUST END IN output=csv):
+    // YOUR CONNECTED GOOGLE SHEET CSV LINK (LINE 10):
     window.GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1-aXE5UeQWrHtYrR1GfF_RjZIsowvLix5v2Sf4g1RZlE/gviz/tq?tqx=out:csv";
     // =========================================================================
   </script>
-  <meta name="description" content="Minimalist planners, study toolkits &amp; Montessori learning essentials. Instant digital download designed for deep focus and calm clarity." />
+  <meta name="description" content="Minimalist planners, study toolkits &amp; Montessori learning essentials by Canvas &amp; Linen Studio (TEJAS SANJAY PARMAARTH). Instant digital download." />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +38,6 @@
     button, input, select, textarea { font-family: inherit; }
     button { cursor: pointer; border: none; background: none; }
 
-    /* Keyframes: Glitter, Shimmer & Smooth Motion */
     @keyframes floatGentle { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
     @keyframes floatSheet { 0%, 100% { transform: rotate(6.5deg) translateY(0px); } 50% { transform: rotate(7.5deg) translateY(-5px); } }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.4; } }
@@ -58,17 +57,16 @@
       #glitterCanvas { display: none; }
     }
 
-    /* Top Bar & Navbar */
     .top-bar { background: var(--accent-olive); color: #F7F4EF; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 20px; text-align: center; font-weight: 500; }
     header { position: sticky; top: 0; z-index: 50; background: rgba(247, 244, 239, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-hairline); }
-    .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-monogram { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-canvas); display: grid; place-items: center; border: 1px solid var(--border-hairline); flex-shrink: 0; transition: var(--transition); }
     .brand:hover .brand-monogram { transform: rotate(8deg); box-shadow: 0 0 16px rgba(200, 164, 100, 0.35); }
     .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-name { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dark); }
     .brand-sub { font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-clay); margin-top: 2px; font-weight: 600; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.82rem; font-weight: 500; color: var(--ink-body); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.82rem; font-weight: 500; color: var(--ink-body); }
     .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s; }
     .nav-links a:hover { color: var(--ink-dark); }
     .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--accent-olive); transition: var(--transition); }
@@ -81,7 +79,7 @@
     .cart-btn:hover { background: var(--ink-dark); color: var(--bg-linen); }
     .cart-count { background: var(--accent-clay); color: #fff; font-size: 0.68rem; min-width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px; }
 
-    /* Full-Width Split Editorial Hero with Glitter Canvas */
+    /* Split Hero */
     .hero-split { position: relative; overflow: hidden; border-bottom: 1px solid var(--border-hairline); }
     #glitterCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
     .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; min-height: 580px; position: relative; }
@@ -96,12 +94,7 @@
       padding: 48px max(24px, calc((100vw - 1280px) / 2 + 24px)) 48px 40px;
       display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
     }
-    .hero-right::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at 60% 35%, rgba(255, 250, 235, 0.55), transparent 60%);
-      pointer-events: none;
-    }
-
+    .hero-right::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 60% 35%, rgba(255, 250, 235, 0.55), transparent 60%); pointer-events: none; }
     .hero-pill {
       display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px; width: fit-content;
       border-radius: 999px; background: rgba(74, 83, 62, 0.09); border: 1px solid rgba(74, 83, 62, 0.2);
@@ -109,27 +102,19 @@
     }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #5A7247; position: relative; display: inline-block; }
     .live-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: rgba(90, 114, 71, 0.45); animation: pulseDot 2.2s infinite; }
-
-    .hero-left h1 {
-      font-family: var(--font-serif); font-size: clamp(2.8rem, 4.6vw, 4.25rem);
-      font-weight: 500; line-height: 1.06; letter-spacing: -0.02em; color: #1E1E1C; margin-bottom: 20px; max-width: 14ch;
-    }
+    .hero-left h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 4.6vw, 4.25rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.02em; color: #1E1E1C; margin-bottom: 20px; max-width: 14ch; }
     .hero-left h1 em {
       font-style: italic; font-weight: 500;
       background: linear-gradient(110deg, #4A533E 0%, #7C6A46 42%, #C9A66B 52%, #4A533E 65%, #4A533E 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
       animation: foilShimmer 6s ease-in-out infinite;
     }
     .hero-desc { font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; color: #5C5A54; max-width: 48ch; margin-bottom: 28px; }
     .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 32px; }
-
     .btn-primary {
-      position: relative; overflow: hidden;
-      background: #4A533E; color: #FAF8F4; padding: 14px 28px; border-radius: 999px;
+      position: relative; overflow: hidden; background: #4A533E; color: #FAF8F4; padding: 14px 28px; border-radius: 999px;
       font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
-      transition: var(--transition); display: inline-flex; align-items: center; gap: 9px;
-      box-shadow: 0 8px 20px rgba(74, 83, 62, 0.2);
+      transition: var(--transition); display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 8px 20px rgba(74, 83, 62, 0.2);
     }
     .btn-primary::after {
       content: ""; position: absolute; top: 0; left: -75%; width: 45%; height: 100%;
@@ -139,41 +124,19 @@
     .btn-primary:hover { background: #363D2D; transform: translateY(-2px); box-shadow: 0 14px 28px rgba(30, 30, 28, 0.22); }
     .btn-primary .arrow { transition: transform 0.25s ease; }
     .btn-primary:hover .arrow { transform: translateX(3px); }
-
-    .btn-cream {
-      background: #FCFBF8; color: #1E1E1C; border: 1px solid #D4CCC0; padding: 13px 25px;
-      border-radius: 999px; font-size: 0.84rem; font-weight: 500; transition: var(--transition);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
+    .btn-cream { background: #FCFBF8; color: #1E1E1C; border: 1px solid #D4CCC0; padding: 13px 25px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; }
     .btn-cream:hover { border-color: #4A533E; background: #F1ECE3; transform: translateY(-2px); }
     .btn-secondary { border: 1px solid var(--border-strong); color: var(--ink-dark); padding: 12px 22px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; transition: var(--transition); background: var(--bg-card); display: inline-flex; align-items: center; gap: 8px; }
     .btn-secondary:hover { border-color: var(--accent-olive); background: var(--bg-canvas); }
-
-    .hero-trust-row {
-      border-top: 1px solid #E3DDD3; padding-top: 18px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
-      font-size: 0.76rem; letter-spacing: 0.03em; color: #5C5A54; font-weight: 500;
-    }
+    .hero-trust-row { border-top: 1px solid #E3DDD3; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 0.76rem; letter-spacing: 0.03em; color: #5C5A54; font-weight: 500; }
     .hero-trust-dot { color: #B4A999; font-size: 0.65rem; }
 
-    /* Right Panel: iPad + Tilted Printed Page Behind It */
+    /* iPad Mockup */
     .showcase-stage { position: relative; width: 100%; max-width: 420px; display: flex; justify-content: center; align-items: center; padding: 12px 28px 24px 0; z-index: 3; }
-    .paper-peek {
-      position: absolute; right: 2px; top: 34px; width: 68%; height: 80%;
-      background: #FCFBF7; border: 1px solid rgba(31, 45, 61, 0.14); border-radius: 6px; padding: 16px;
-      box-shadow: 0 20px 45px rgba(30, 30, 28, 0.16);
-      animation: floatSheet 7s ease-in-out infinite; z-index: 1;
-      display: flex; flex-direction: column; gap: 8px;
-    }
+    .paper-peek { position: absolute; right: 2px; top: 34px; width: 68%; height: 80%; background: #FCFBF7; border: 1px solid rgba(31, 45, 61, 0.14); border-radius: 6px; padding: 16px; box-shadow: 0 20px 45px rgba(30, 30, 28, 0.16); animation: floatSheet 7s ease-in-out infinite; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
     .paper-peek-head { background: var(--navy-ink); color: #FAF7F1; font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; text-align: right; font-weight: 600; }
     .paper-grid-lines { flex: 1; border: 1px solid #E6DFD3; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 17px, #EAE3D7 18px); }
-
-    .ipad-device {
-      position: relative; z-index: 2; width: 84%;
-      background: linear-gradient(160deg, #252623, #131412); border-radius: 22px; padding: 12px;
-      box-shadow: 0 34px 66px -16px rgba(30, 30, 28, 0.34), 0 14px 26px -8px rgba(30, 30, 28, 0.16), inset 0 1px 1px rgba(255,255,255,0.18);
-      animation: floatGentle 6.5s ease-in-out infinite;
-    }
+    .ipad-device { position: relative; z-index: 2; width: 84%; background: linear-gradient(160deg, #252623, #131412); border-radius: 22px; padding: 12px; box-shadow: 0 34px 66px -16px rgba(30, 30, 28, 0.34), 0 14px 26px -8px rgba(30, 30, 28, 0.16), inset 0 1px 1px rgba(255,255,255,0.18); animation: floatGentle 6.5s ease-in-out infinite; }
     .ipad-camera { width: 5px; height: 5px; border-radius: 50%; background: #3A3B36; margin: 0 auto 6px; }
     .ipad-screen { background: #FAF7F1; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1fr 22px; min-height: 365px; border: 1px solid rgba(31,45,61,0.1); }
     .ipad-page { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -187,27 +150,18 @@
     .tiny-box { width: 7px; height: 7px; border: 1px solid var(--navy-ink); border-radius: 2px; flex-shrink: 0; }
     .tiny-box.filled { background: var(--accent-olive); border-color: var(--accent-olive); }
     .navy-mini { background: var(--navy-ink); color: #FAF7F1; border-radius: 4px; padding: 6px; font-size: 0.52rem; margin-top: auto; }
-
     .ipad-tabs { background: #ECE5D8; display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-left: 1px solid #DDD4C5; }
     .side-tab { font-size: 0.44rem; letter-spacing: 0.08em; text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed; padding: 7px 4px; background: var(--navy-ink); color: #F7F4EF; border-radius: 0 3px 3px 0; font-weight: 600; }
     .side-tab.active { background: #D5CBB9; color: var(--ink-dark); }
-
-    .glass-badge {
-      position: absolute; bottom: 0; left: -12px; z-index: 4;
-      background: rgba(255, 253, 249, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 14px 32px rgba(30, 30, 28, 0.13);
-      padding: 9px 15px; border-radius: 14px; font-size: 0.72rem; font-weight: 600; color: var(--ink-dark);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
+    .glass-badge { position: absolute; bottom: 0; left: -12px; z-index: 4; background: rgba(255, 253, 249, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 14px 32px rgba(30, 30, 28, 0.13); padding: 9px 15px; border-radius: 14px; font-size: 0.72rem; font-weight: 600; color: var(--ink-dark); display: inline-flex; align-items: center; gap: 8px; }
     .glass-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-foil); box-shadow: 0 0 8px var(--gold-foil); }
 
-    /* Marquee & Trust Strip */
+    /* Marquee & Trust */
     .marquee-wrap { overflow: hidden; border-bottom: 1px solid var(--border-hairline); background: var(--bg-card); padding: 13px 0; }
     .marquee-track { display: flex; width: max-content; animation: marqueeScroll 28s linear infinite; }
     .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     .marquee-group { display: flex; align-items: center; gap: 32px; padding-right: 32px; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-body); font-weight: 600; white-space: nowrap; }
     .marquee-dot { color: var(--gold-foil); }
-
     .trust-strip { border-bottom: 1px solid var(--border-hairline); background: var(--bg-linen); }
     .trust-wrap { max-width: 1220px; margin: 0 auto; padding: 30px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .trust-item { display: flex; align-items: flex-start; gap: 12px; }
@@ -215,15 +169,14 @@
     .trust-item h3 { font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
     .trust-item p { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.45; }
 
-    /* Sections & Cards */
-    .section { max-width: 1220px; margin: 0 auto; padding: 76px 24px; }
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; }
+    /* Sections & Products */
+    .section { max-width: 1220px; margin: 0 auto; padding: 72px 24px; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
     .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-clay); font-weight: 600; margin-bottom: 8px; }
     .section-title { font-family: var(--font-serif); font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border-hairline); font-size: 0.78rem; font-weight: 600; color: var(--ink-body); background: var(--bg-card); transition: var(--transition); }
     .filter-btn.active, .filter-btn:hover { background: var(--accent-olive); color: #FAF8F4; border-color: var(--accent-olive); }
-
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .product-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); }
     .product-card:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgba(200, 164, 100, 0.16), var(--shadow-soft); border-color: rgba(200, 164, 100, 0.45); }
@@ -249,61 +202,70 @@
     .sample-banner { background: linear-gradient(135deg, var(--bg-canvas), var(--bg-stone)); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 44px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
     .sample-banner h2 { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 500; margin-bottom: 8px; }
     .sample-banner p { color: var(--ink-body); max-width: 560px; font-size: 0.94rem; }
-
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .step-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 28px; transition: var(--transition); }
     .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
     .step-num { font-family: var(--font-serif); font-size: 2.2rem; font-style: italic; color: var(--accent-clay); line-height: 1; margin-bottom: 12px; }
     .step-card h3 { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 8px; }
     .step-card p { font-size: 0.86rem; color: var(--ink-body); }
-
     .license-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .license-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 28px; }
     .license-card h3 { font-family: var(--font-serif); font-size: 1.48rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
     .license-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink-body); }
-
     .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .faq-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 24px; transition: var(--transition); }
     .faq-card:hover { border-color: var(--border-strong); }
     .faq-card h3 { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; margin-bottom: 8px; }
     .faq-card p { font-size: 0.86rem; color: var(--ink-body); }
 
+    /* Visible Legal & Compliance Policy Documents Section */
+    .policies-section { background: var(--bg-card); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+    .policy-nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .policy-pill-link { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 0.78rem; font-weight: 600; color: var(--ink-dark); background: var(--bg-linen); transition: var(--transition); }
+    .policy-pill-link:hover { background: var(--accent-olive); color: #FAF8F4; border-color: var(--accent-olive); }
+    .policy-docs-stack { display: flex; flex-direction: column; gap: 24px; }
+    .policy-doc-card { background: var(--bg-linen); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 30px; scroll-margin-top: 90px; }
+    .policy-doc-card h3 { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 600; margin-bottom: 12px; color: var(--ink-dark); border-bottom: 1px solid var(--border-hairline); padding-bottom: 10px; }
+    .policy-doc-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--accent-olive); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .policy-doc-card p, .policy-doc-card li { font-size: 0.88rem; color: var(--ink-body); line-height: 1.65; }
+    .policy-doc-card ul { padding-left: 18px; margin: 6px 0 10px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Contact & Legal Details */
     .contact-section { background: var(--bg-canvas); border-top: 1px solid var(--border-hairline); }
     .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
     .studio-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 34px; box-shadow: var(--shadow-soft); }
     .studio-card h3 { font-family: var(--font-serif); font-size: 1.9rem; margin-bottom: 10px; }
     .studio-card > p { font-size: 0.9rem; color: var(--ink-body); margin-bottom: 24px; }
-    .detail-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; }
-    .detail-row { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border-hairline); }
+    .detail-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 24px; }
+    .detail-row { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 13px; border-bottom: 1px solid var(--border-hairline); }
     .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
     .detail-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-linen); display: grid; place-items: center; flex-shrink: 0; border: 1px solid var(--border-hairline); }
     .detail-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-clay); font-weight: 600; }
     .detail-val { font-size: 0.9rem; font-weight: 500; color: var(--ink-dark); word-break: break-word; }
     .copy-pill { margin-left: 8px; font-size: 0.7rem; padding: 3px 10px; border-radius: 999px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); font-weight: 600; color: var(--accent-olive); transition: var(--transition); }
     .copy-pill:hover { background: var(--accent-olive); color: #fff; }
-
     .contact-form-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 34px; box-shadow: var(--shadow-soft); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     .form-group label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-body); }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
-      background: var(--bg-linen); color: var(--ink-dark); font-size: 0.9rem; outline: none; transition: var(--transition);
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-linen); color: var(--ink-dark); font-size: 0.9rem; outline: none; transition: var(--transition); }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-olive); background: #fff; box-shadow: 0 0 0 3px rgba(74, 83, 62, 0.12); }
     .form-success { display: none; margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-sm); background: rgba(74, 83, 62, 0.12); color: var(--accent-olive); font-size: 0.86rem; font-weight: 500; }
 
+    /* Footer */
     footer { background: var(--ink-dark); color: #F7F4EF; padding: 64px 24px 32px; }
-    .footer-wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 44px; border-bottom: 1px solid rgba(247, 244, 239, 0.14); }
+    .footer-wrap { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 0.9fr 1fr 1.2fr; gap: 34px; padding-bottom: 44px; border-bottom: 1px solid rgba(247, 244, 239, 0.14); }
     .footer-brand { font-family: var(--font-serif); font-size: 1.55rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
     .footer-muted { color: rgba(247, 244, 239, 0.72); font-size: 0.85rem; max-width: 320px; margin-bottom: 18px; }
     .pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .pay-pill { font-size: 0.68rem; padding: 4px 10px; border: 1px solid rgba(247, 244, 239, 0.25); border-radius: 6px; color: rgba(247, 244, 239, 0.88); }
     .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg-stone); margin-bottom: 14px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; }
-    .footer-col button { color: #F7F4EF; font-size: 0.85rem; text-align: left; }
-    .footer-bottom { max-width: 1220px; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.75rem; color: rgba(247, 244, 239, 0.55); }
+    .footer-col a:hover { text-decoration: underline; }
+    .footer-legal-box { font-size: 0.84rem; color: rgba(247, 244, 239, 0.88); display: flex; flex-direction: column; gap: 8px; }
+    .footer-bottom { max-width: 1220px; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.75rem; color: rgba(247, 244, 239, 0.6); }
 
+    /* Drawer & Modals */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(30, 30, 28, 0.45); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: var(--transition); }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .cart-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 420px; background: var(--bg-linen); z-index: 101; transform: translateX(100%); transition: var(--transition); display: flex; flex-direction: column; box-shadow: -15px 0 40px rgba(0, 0, 0, 0.18); }
@@ -323,8 +285,6 @@
     .modal.open { display: grid; }
     .modal-card { background: var(--bg-linen); max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; border-radius: var(--radius-lg); padding: 32px; position: relative; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25); animation: fadeSlideUp 0.3s ease; }
     .modal-close { position: absolute; top: 18px; right: 20px; font-size: 1.5rem; }
-    .policy-text h3 { font-family: var(--font-serif); font-size: 1.4rem; margin: 16px 0 6px; }
-    .policy-text p { font-size: 0.9rem; color: var(--ink-body); margin-bottom: 10px; }
 
     @media (max-width: 960px) {
       .hero-grid, .contact-grid { grid-template-columns: 1fr; }
@@ -337,7 +297,7 @@
       .footer-wrap { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      .nav-links { display: none; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 0.76rem; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
       .product-grid, .trust-wrap, .faq-grid, .footer-wrap, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -359,10 +319,10 @@
           <span class="brand-sub">Studio</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#catalog">Collection</a>
         <a href="#how-it-works">Delivery</a>
-        <a href="#license">License</a>
+        <a href="#policies">Policies</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -376,7 +336,6 @@
     </div>
   </header>
 
-  <!-- Full-Bleed Split Hero with Live Champagne-Gold Glitter Motion -->
   <section class="hero-split" id="heroSplit">
     <canvas id="glitterCanvas" aria-hidden="true"></canvas>
     <div class="hero-grid">
@@ -392,10 +351,7 @@
           Thoughtfully crafted minimalist planners, structured study toolkits, and Montessori printable essentials—delivered instantaneously via encrypted UPI or Card checkout.
         </p>
         <div class="hero-cta-group hero-fade delay-4">
-          <a href="#catalog" class="btn-primary">
-            <span>EXPLORE COLLECTION</span>
-            <span class="arrow">→</span>
-          </a>
+          <a href="#catalog" class="btn-primary"><span>EXPLORE COLLECTION</span><span class="arrow">→</span></a>
           <a href="#free-sample" class="btn-cream">Try Free Sample Page</a>
         </div>
         <div class="hero-trust-row hero-fade delay-5">
@@ -409,13 +365,10 @@
 
       <div class="hero-right">
         <div class="showcase-stage hero-fade delay-visual">
-          <!-- Tilted Printed Sheet Behind iPad -->
           <div class="paper-peek" aria-hidden="true">
             <div class="paper-peek-head">Weekly Review</div>
             <div class="paper-grid-lines"></div>
           </div>
-
-          <!-- Realistic Minimalist iPad Student Planner Preview -->
           <div class="ipad-device" aria-label="Digital Student Planner Preview">
             <div class="ipad-camera"></div>
             <div class="ipad-screen">
@@ -452,7 +405,6 @@
               </div>
             </div>
           </div>
-
           <div class="glass-badge">
             <span class="glass-dot"></span>
             <span>iPad GoodNotes + A4 Print Ready</span>
@@ -487,10 +439,10 @@
 
   <section class="trust-strip">
     <div class="trust-wrap">
-      <div class="trust-item reveal"><div class="trust-icon">🔒</div><div><h3>PCI-Certified Payments</h3><p>We never store card or UPI data. Payments run through encrypted gateways.</p></div></div>
-      <div class="trust-item reveal"><div class="trust-icon">⚡</div><div><h3>Delivered in 30 Seconds</h3><p>Receive your private download link immediately on screen and via email.</p></div></div>
+      <div class="trust-item reveal"><div class="trust-icon">🔒</div><div><h3>PCI-Certified Payments</h3><p>We never store card or UPI data. Payments run through Cashfree encrypted gateways.</p></div></div>
+      <div class="trust-item reveal"><div class="trust-icon">⚡</div><div><h3>Delivered in Minutes</h3><p>Receive your private download link on screen and via email right after payment.</p></div></div>
       <div class="trust-item reveal"><div class="trust-icon">📱</div><div><h3>Universal Compatibility</h3><p>Works on GoodNotes, Notability, Samsung Notes &amp; A4/Letter home printers.</p></div></div>
-      <div class="trust-item reveal"><div class="trust-icon">💬</div><div><h3>Dedicated Human Support</h3><p>Need help opening a file? Our studio team responds within 24 hours.</p></div></div>
+      <div class="trust-item reveal"><div class="trust-icon">💬</div><div><h3>Dedicated Email Support</h3><p>Need help opening a file? Write to tejasbhedre.19@gmail.com for fast support.</p></div></div>
     </div>
   </section>
 
@@ -521,8 +473,8 @@
   <section class="section" id="how-it-works" style="padding-top: 20px;">
     <div class="section-head reveal"><div><div class="section-eyebrow">Simple &amp; Transparent</div><h2 class="section-title">How Instant Delivery Works</h2></div></div>
     <div class="steps-grid">
-      <div class="step-card reveal"><div class="step-num">01</div><h3>Select &amp; Pay Securely</h3><p>Choose your planner or learning kit and complete checkout via UPI, Card, or PayPal.</p></div>
-      <div class="step-card reveal"><div class="step-num">02</div><h3>Instant Email Receipt</h3><p>Receive an official invoice and a private, encrypted download link to your inbox immediately.</p></div>
+      <div class="step-card reveal"><div class="step-num">01</div><h3>Select &amp; Pay Securely</h3><p>Choose your planner or learning kit and complete checkout via UPI, Card, or NetBanking.</p></div>
+      <div class="step-card reveal"><div class="step-num">02</div><h3>Instant Email Receipt</h3><p>Receive an official invoice and a private download link to your inbox immediately.</p></div>
       <div class="step-card reveal"><div class="step-num">03</div><h3>Import or Print Forever</h3><p>Open directly in GoodNotes/Notability or print crisp 300 DPI copies at home.</p></div>
     </div>
   </section>
@@ -554,69 +506,144 @@
   <section class="section" id="faq" style="padding-top: 20px;">
     <div class="section-head reveal"><div><div class="section-eyebrow">Support &amp; Guarantee</div><h2 class="section-title">Frequently Asked Questions</h2></div></div>
     <div class="faq-grid">
-      <div class="faq-card reveal"><h3>What if I lose my file or didn't receive the email?</h3><p>Check your Spam/Promotions folder first, or email <strong>canvasandlinenstudio02@gmail.com</strong> with your receipt and we will re-send your link.</p></div>
-      <div class="faq-card reveal"><h3>Are physical products shipped to my address?</h3><p>No—all items are 100% instant digital downloads, with zero shipping fees and immediate global access.</p></div>
-      <div class="faq-card reveal"><h3>What is your refund policy?</h3><p>Digital downloads are generally final once downloaded, but if a file is corrupted or duplicated, email us within 7 days for a replacement or refund.</p></div>
-      <div class="faq-card reveal"><h3>Do you offer school or bulk classroom packs?</h3><p>Yes! Use the Contact Studio form below to request multi-educator Montessori or academic bundles.</p></div>
+      <div class="faq-card reveal"><h3>What if I lose my file or didn't receive the email?</h3><p>Check your Spam/Promotions folder first, or email <strong>tejasbhedre.19@gmail.com</strong> with your order receipt and we will re-send your link.</p></div>
+      <div class="faq-card reveal"><h3>Are physical products shipped to my address?</h3><p>No—all items are 100% instant digital downloads (PDF/GoodNotes files), with zero shipping fees and immediate access.</p></div>
+      <div class="faq-card reveal"><h3>What is your refund &amp; cancellation policy?</h3><p>Once a digital file is delivered, orders cannot be cancelled. However, if a file is corrupted, defective, or duplicated in error, we provide a full replacement or refund within 5–7 business days.</p></div>
+      <div class="faq-card reveal"><h3>Do you offer school or bulk classroom packs?</h3><p>Yes! Use the Contact Us form below or email <strong>tejasbhedre.19@gmail.com</strong> to request multi-educator Montessori or academic bundles.</p></div>
     </div>
   </section>
 
+  <!-- Full Legal Policies Section (Always Visible for Cashfree Verification) -->
+  <section class="policies-section" id="policies">
+    <div class="section">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow">Legal &amp; Merchant Compliance</div>
+          <h2 class="section-title">Store Policies</h2>
+        </div>
+      </div>
+
+      <div class="policy-nav-pills">
+        <a href="#privacy-policy" class="policy-pill-link">Privacy Policy</a>
+        <a href="#terms-and-conditions" class="policy-pill-link">Terms &amp; Conditions</a>
+        <a href="#refund-policy" class="policy-pill-link">Refund &amp; Cancellation Policy</a>
+        <a href="#contact" class="policy-pill-link">Contact Us</a>
+      </div>
+
+      <div class="policy-docs-stack">
+        <article class="policy-doc-card reveal" id="privacy-policy">
+          <h3>Privacy Policy</h3>
+          <p><strong>Effective Date:</strong> November 2026 • <strong>Owner / Legal Name:</strong> TEJAS SANJAY PARMAARTH (operating as <em>Canvas &amp; Linen Studio</em>)</p>
+          <h4>1. Information We Collect</h4>
+          <p>When you browse or purchase digital products from Canvas &amp; Linen Studio, we only collect information necessary to complete your order and deliver your files, including your name, email address, and transaction reference provided during checkout.</p>
+          <h4>2. How We Use Your Information</h4>
+          <ul>
+            <li>To process your order securely and send instant digital download links and invoices.</li>
+            <li>To provide customer support, re-send lost files, or resolve duplicate payment issues.</li>
+            <li>To comply with applicable Indian financial, taxation, and legal regulations.</li>
+          </ul>
+          <h4>3. Payment Security &amp; Cookies</h4>
+          <p>We do <strong>not</strong> store credit/debit card numbers, CVV, or UPI PINs on our website. All payments are processed through PCI-DSS compliant gateways (including Cashfree Payments). Essential browser storage/cookies are used strictly to keep items in your shopping bag and currency preference (INR/USD)—we do not sell or rent customer data to third parties.</p>
+          <h4>4. Privacy Contact Information</h4>
+          <p>For data access, correction, or deletion requests, contact: <strong>TEJAS SANJAY PARMAARTH</strong> • Email: <a href="mailto:tejasbhedre.19@gmail.com" style="text-decoration:underline;">tejasbhedre.19@gmail.com</a>.</p>
+        </article>
+
+        <article class="policy-doc-card reveal" id="terms-and-conditions">
+          <h3>Terms and Conditions</h3>
+          <p>By accessing or purchasing from <strong>Canvas &amp; Linen Studio</strong> (operated by <strong>TEJAS SANJAY PARMAARTH</strong>), you agree to the following terms:</p>
+          <h4>1. Digital Products &amp; Delivery</h4>
+          <p>All products sold on this website—including minimalist digital planners, study toolkits, and Montessori learning essentials—are <strong>100% digital downloadable files</strong> (PDF / tablet templates). No physical items are shipped.</p>
+          <h4>2. License &amp; Permitted Usage Rules</h4>
+          <ul>
+            <li>Each purchase grants a non-exclusive, non-transferable <strong>Personal or Single-Classroom License</strong>.</li>
+            <li>You may download, save across your personal devices, and print unlimited copies for personal or single-classroom use.</li>
+            <li>Reselling, sublicensing, redistributing, uploading to public websites/Telegram groups, or claiming our templates as your own commercial product is strictly prohibited.</li>
+          </ul>
+          <h4>3. Pricing, Payments &amp; Intellectual Property</h4>
+          <p>All prices are displayed clearly in INR (₹) or USD ($). All designs, layouts, copy, and templates remain the intellectual property of TEJAS SANJAY PARMAARTH / Canvas &amp; Linen Studio. We reserve the right to update product pricing or content at any time without prior notice.</p>
+          <h4>4. Governing Law &amp; Jurisdiction</h4>
+          <p>These Terms and Conditions are governed by and construed in accordance with the <strong>laws of India</strong>, and any disputes shall be subject to the exclusive jurisdiction of the competent courts in India.</p>
+        </article>
+
+        <article class="policy-doc-card reveal" id="refund-policy">
+          <h3>Refund &amp; Cancellation Policy</h3>
+          <p><strong>Merchant Name:</strong> TEJAS SANJAY PARMAARTH (Canvas &amp; Linen Studio)</p>
+          <h4>1. Digital Delivery Timeline</h4>
+          <p>Because all products are digital files, delivery is fulfilled automatically on-screen and/or via email within <strong>5–15 minutes</strong> of successful payment confirmation (no physical shipping timeline applies).</p>
+          <h4>2. Order Cancellation</h4>
+          <p>Once payment is completed and digital download access has been generated or sent, orders <strong>cannot be cancelled</strong>.</p>
+          <h4>3. Refund Eligibility</h4>
+          <ul>
+            <li>Due to the immediate, irrevocable nature of downloadable digital products, we do not offer refunds for change of mind or accidental incompatibility after download.</li>
+            <li><strong>Exceptions (100% Replacement or Refund):</strong> If you receive a corrupted/unreadable file, were charged twice due to a technical gateway error (duplicate payment), or did not receive your download link, we will promptly fix the file or issue a <strong>full refund</strong>.</li>
+            <li>Approved refunds are initiated within <strong>24–48 hours</strong> and credited back to the original payment method (UPI/Bank/Card) within <strong>5–7 business days</strong>.</li>
+          </ul>
+          <h4>4. Refund &amp; Support Contact</h4>
+          <p>To request assistance or a refund for a qualifying issue within 7 days of purchase, email <a href="mailto:tejasbhedre.19@gmail.com" style="text-decoration:underline;">tejasbhedre.19@gmail.com</a> (or <a href="mailto:canvasandlinenstudio02@gmail.com" style="text-decoration:underline;">canvasandlinenstudio02@gmail.com</a>) with your Payment/Order ID.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us & Legal Details Section -->
   <section class="contact-section" id="contact">
     <div class="section">
       <div class="section-head reveal">
         <div>
-          <div class="section-eyebrow">Get In Touch &amp; Order Help</div>
-          <h2 class="section-title">Contact &amp; Studio Details</h2>
+          <div class="section-eyebrow">Contact Us &amp; Merchant Verification</div>
+          <h2 class="section-title">Contact &amp; Legal Details</h2>
         </div>
       </div>
 
       <div class="contact-grid">
         <div class="studio-card reveal">
           <h3>Canvas &amp; Linen Studio</h3>
-          <p>Independent digital stationery &amp; Montessori design studio. Reach out for download support, device setup help, or custom institutional orders.</p>
+          <p>Owned and operated by <strong>TEJAS SANJAY PARMAARTH</strong>. Reach out anytime for order help, missing downloads, refunds, or bulk classroom licenses.</p>
 
           <div class="detail-list">
             <div class="detail-row">
+              <div class="detail-icon">👤</div>
+              <div>
+                <div class="detail-label">Name</div>
+                <div class="detail-val">TEJAS SANJAY PARMAARTH</div>
+              </div>
+            </div>
+            <div class="detail-row">
               <div class="detail-icon">✉️</div>
               <div>
-                <div class="detail-label">Official Support Email</div>
+                <div class="detail-label">Email</div>
                 <div class="detail-val">
-                  <span id="studioEmail">canvasandlinenstudio02@gmail.com</span>
-                  <button type="button" class="copy-pill" onclick="copyEmail(this)">Copy</button>
+                  <a href="mailto:tejasbhedre.19@gmail.com" id="primaryEmail" style="text-decoration: underline;">tejasbhedre.19@gmail.com</a>
+                  <button type="button" class="copy-pill" onclick="copyText('tejasbhedre.19@gmail.com', this)">Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">📩</div>
+              <div>
+                <div class="detail-label">Studio Helpdesk Email</div>
+                <div class="detail-val">
+                  <a href="mailto:canvasandlinenstudio02@gmail.com" id="studioEmail">canvasandlinenstudio02@gmail.com</a>
                 </div>
               </div>
             </div>
             <div class="detail-row">
               <div class="detail-icon">🕒</div>
               <div>
-                <div class="detail-label">Studio Hours &amp; Response</div>
-                <div class="detail-val">Mon – Sat • 10:00 AM – 6:00 PM IST (Replies within 24h)</div>
-              </div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-icon">🌍</div>
-              <div>
-                <div class="detail-label">Location &amp; Delivery</div>
-                <div class="detail-val">India • Instant Digital Delivery Worldwide</div>
-              </div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-icon">📘</div>
-              <div>
-                <div class="detail-label">Verified Social Channel</div>
-                <div class="detail-val"><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Canvas &amp; Linen Studio on Facebook ↗</a></div>
+                <div class="detail-label">Support Hours &amp; Location</div>
+                <div class="detail-val">Mon – Sat • 10:00 AM – 6:00 PM IST • India (Digital Delivery Worldwide)</div>
               </div>
             </div>
           </div>
 
           <div style="font-size: 0.78rem; color: var(--ink-body); background: var(--bg-linen); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline);">
-            <strong>Order Help Tip:</strong> Include your order number or checkout email so we can re-send your files immediately.
+            <strong>Quick Order Support:</strong> Share your Transaction ID or checkout email and we will re-send your digital download within 24 hours.
           </div>
         </div>
 
         <div class="contact-form-card reveal">
           <h3 style="font-family: var(--font-serif); font-size: 1.9rem; margin-bottom: 6px;">Send a Direct Message</h3>
-          <p style="font-size: 0.86rem; color: var(--ink-body); margin-bottom: 22px;">Have a question before purchasing? Write to us below.</p>
+          <p style="font-size: 0.86rem; color: var(--ink-body); margin-bottom: 22px;">Have a question before purchasing or need download support? Write to us below.</p>
           <form onsubmit="handleContactSubmit(event)">
             <div class="form-grid">
               <div class="form-group"><label for="cName">Your Name</label><input id="cName" type="text" required placeholder="e.g. Ananya Sharma" /></div>
@@ -626,14 +653,14 @@
               <label for="cTopic">Inquiry Topic</label>
               <select id="cTopic">
                 <option value="Order / Download Help">Order / Missing Download Help</option>
+                <option value="Refund / Payment Query">Refund or Duplicate Payment Query</option>
                 <option value="iPad / Print Compatibility">iPad / Printer Compatibility Question</option>
                 <option value="School / Bulk License">School or Bulk Classroom License</option>
-                <option value="Custom Design Request">Custom Planner / Studio Inquiry</option>
               </select>
             </div>
             <div class="form-group"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" required placeholder="Tell us how we can help..."></textarea></div>
-            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Send Studio Inquiry</button>
-            <div class="form-success" id="contactSuccess">✓ Opening your email app with your message ready! Or email canvasandlinenstudio02@gmail.com directly.</div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Send Support Inquiry</button>
+            <div class="form-success" id="contactSuccess">✓ Opening your email app! You can also write directly to tejasbhedre.19@gmail.com.</div>
           </form>
         </div>
       </div>
@@ -645,15 +672,38 @@
       <div>
         <div class="footer-brand">Canvas &amp; Linen Studio</div>
         <p class="footer-muted">Minimalist planners, academic study toolkits &amp; Montessori learning essentials. Instant digital downloads crafted for calm focus.</p>
-        <div class="pay-badges"><span class="pay-pill">UPI / GPay</span><span class="pay-pill">Visa</span><span class="pay-pill">Mastercard</span><span class="pay-pill">RuPay</span><span class="pay-pill">PayPal</span><span class="pay-pill">SSL Secure</span></div>
+        <div class="pay-badges"><span class="pay-pill">UPI / GPay</span><span class="pay-pill">Visa</span><span class="pay-pill">Mastercard</span><span class="pay-pill">RuPay</span><span class="pay-pill">Cashfree Secure</span><span class="pay-pill">SSL Encrypted</span></div>
       </div>
-      <div class="footer-col"><h4>Shop</h4><ul><li><a href="#catalog">Minimalist Planners</a></li><li><a href="#catalog">Study Toolkits</a></li><li><a href="#catalog">Montessori Essentials</a></li><li><a href="#free-sample">Free Sample</a></li></ul></div>
-      <div class="footer-col"><h4>Legal &amp; Policies</h4><ul><li><button onclick="openPolicy('privacy')">Privacy Policy</button></li><li><button onclick="openPolicy('terms')">Terms &amp; License</button></li><li><button onclick="openPolicy('refund')">Refund &amp; Delivery Policy</button></li></ul></div>
-      <div class="footer-col"><h4>Contact Studio</h4><ul><li><a href="mailto:canvasandlinenstudio02@gmail.com">canvasandlinenstudio02@gmail.com</a></li><li><a href="#contact">Support Form</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Official Facebook Page</a></li></ul></div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalog">Minimalist Planners</a></li>
+          <li><a href="#catalog">Study Toolkits</a></li>
+          <li><a href="#catalog">Montessori Essentials</a></li>
+          <li><a href="#free-sample">Free Sample</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Policies</h4>
+        <ul>
+          <li><a href="#privacy-policy">Privacy Policy</a></li>
+          <li><a href="#terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="#refund-policy">Refund &amp; Cancellation Policy</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact &amp; Legal Details</h4>
+        <div class="footer-legal-box">
+          <span><strong>Name:</strong> TEJAS SANJAY PARMAARTH</span>
+          <span><strong>Email:</strong> <a href="mailto:tejasbhedre.19@gmail.com" style="text-decoration:underline;">tejasbhedre.19@gmail.com</a></span>
+          <span><strong>Studio Support:</strong> <a href="mailto:canvasandlinenstudio02@gmail.com">canvasandlinenstudio02@gmail.com</a></span>
+        </div>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Canvas &amp; Linen Studio. All rights reserved.</span>
-      <span>Served via Cloudflare Global Edge Network • Zero-Database Security</span>
+      <span>© <span id="year"></span> TEJAS SANJAY PARMAARTH • Canvas &amp; Linen Studio. All rights reserved.</span>
+      <span>India • Instant Digital Delivery • Protected by SSL &amp; Cloudflare</span>
     </div>
   </footer>
 
@@ -685,26 +735,12 @@
     </div>
   </div>
 
-  <div class="modal" id="policyModal" onclick="if(event.target===this) closePolicy()">
-    <div class="modal-card policy-text">
-      <button class="modal-close" onclick="closePolicy()" aria-label="Close">×</button>
-      <h2 id="policyTitle" style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 12px;"></h2>
-      <div id="policyBody"></div>
-    </div>
-  </div>
-
   <script>
     let products = [
-      { id: "all-in-one-planner", category: "planners", categoryLabel: "Minimalist Planner", tag: "Bestseller", title: "2026–2027 Deep Focus Digital Planner", shortDesc: "Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.", fullDesc: "A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.", specs: "Format: Hyperlinked PDF (120+ Pages) • GoodNotes & Notability", priceINR: 499, priceUSD: 9, sheetTitle: "Weekly Focus", image: "", checkoutUrl: "https://your-checkout-link.com/deep-focus-planner" },
-      { id: "academic-study-toolkit", category: "study", categoryLabel: "Study Toolkit", tag: "Student Favorite", title: "The Academic Mastery & Exam Toolkit", shortDesc: "Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.", fullDesc: "Built for college students and competitive exam aspirants. Includes 40+ modular study templates.", specs: "Format: Interactive + Printable A4/US Letter PDF • 300 DPI", priceINR: 399, priceUSD: 7, sheetTitle: "Spaced Repetition", image: "", checkoutUrl: "https://your-checkout-link.com/academic-toolkit" },
-      { id: "montessori-sandpaper-cards", category: "montessori", categoryLabel: "Montessori Essentials", tag: "Ages 2–6", title: "Montessori Nomenclature & Phonics Kit", shortDesc: "120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.", fullDesc: "Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.", specs: "Format: Printable PDF Bundle (A4 & Letter) • Ready to Laminate", priceINR: 449, priceUSD: 8, sheetTitle: "3-Part Cards", image: "", checkoutUrl: "https://your-checkout-link.com/montessori-phonics" }
+      { id: "all-in-one-planner", category: "planners", categoryLabel: "Minimalist Planner", tag: "Bestseller", title: "2026–2027 Deep Focus Digital Planner", shortDesc: "Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.", fullDesc: "A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.", specs: "Format: Hyperlinked PDF (120+ Pages) • GoodNotes & Notability", priceINR: 499, priceUSD: 9, sheetTitle: "Weekly Focus", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-1" },
+      { id: "academic-study-toolkit", category: "study", categoryLabel: "Study Toolkit", tag: "Student Favorite", title: "The Academic Mastery & Exam Toolkit", shortDesc: "Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.", fullDesc: "Built for college students and competitive exam aspirants. Includes 40+ modular study templates.", specs: "Format: Interactive + Printable A4/US Letter PDF • 300 DPI", priceINR: 399, priceUSD: 7, sheetTitle: "Spaced Repetition", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-2" },
+      { id: "montessori-sandpaper-cards", category: "montessori", categoryLabel: "Montessori Essentials", tag: "Ages 2–6", title: "Montessori Nomenclature & Phonics Kit", shortDesc: "120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.", fullDesc: "Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.", specs: "Format: Printable PDF Bundle (A4 & Letter) • Ready to Laminate", priceINR: 449, priceUSD: 8, sheetTitle: "3-Part Cards", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-3" }
     ];
-
-    const policies = {
-      privacy: { title: "Privacy Policy", html: "<p>Canvas &amp; Linen Studio operates a static storefront with zero user database. Payment info is handled exclusively by certified payment gateways.</p>" },
-      terms: { title: "Terms &amp; Digital License", html: "<p>Every purchase grants a Personal / Single-Classroom License. Reselling or sharing files publicly is prohibited.</p>" },
-      refund: { title: "Refund &amp; Delivery Policy", html: "<p>All products are instant digital downloads. Contact canvasandlinenstudio02@gmail.com within 7 days for technical or duplicate order issues.</p>" }
-    };
 
     let currentCurrency = "INR", currentFilter = "all", cart = [];
     const yearEl = document.getElementById("year");
@@ -712,7 +748,6 @@
 
     function esc(str) { return String(str || "").replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
 
-    // Champagne-Gold Foil & Stardust Glitter Motion Engine
     (function initGlitter() {
       const canvas = document.getElementById("glitterCanvas");
       const hero = document.getElementById("heroSplit");
@@ -730,16 +765,11 @@
 
       function makeMote(x, y, burst) {
         return {
-          x: x !== undefined ? x : Math.random() * w,
-          y: y !== undefined ? y : Math.random() * h,
-          vx: (Math.random() - 0.5) * (burst ? 0.9 : 0.22),
-          vy: -(Math.random() * (burst ? 0.9 : 0.35) + 0.12),
-          r: Math.random() * 2.2 + 1.1,
-          star: Math.random() > 0.58,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.045 + 0.02,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: burst ? 55 : Infinity
+          x: x !== undefined ? x : Math.random() * w, y: y !== undefined ? y : Math.random() * h,
+          vx: (Math.random() - 0.5) * (burst ? 0.9 : 0.22), vy: -(Math.random() * (burst ? 0.9 : 0.35) + 0.12),
+          r: Math.random() * 2.2 + 1.1, star: Math.random() > 0.58,
+          phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.045 + 0.02,
+          color: colors[Math.floor(Math.random() * colors.length)], life: burst ? 55 : Infinity
         };
       }
 
@@ -754,18 +784,13 @@
       });
 
       function drawStar(x, y, r, alpha, color) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = color + alpha + ")";
-        ctx.beginPath();
+        ctx.save(); ctx.translate(x, y); ctx.fillStyle = color + alpha + ")"; ctx.beginPath();
         for (let i = 0; i < 4; i++) {
-          ctx.rotate(Math.PI / 2);
-          ctx.moveTo(0, 0);
+          ctx.rotate(Math.PI / 2); ctx.moveTo(0, 0);
           ctx.quadraticCurveTo(r * 0.25, r * 0.25, 0, r * 2.1);
           ctx.quadraticCurveTo(-r * 0.25, r * 0.25, 0, 0);
         }
-        ctx.fill();
-        ctx.restore();
+        ctx.fill(); ctx.restore();
       }
 
       function tick() {
@@ -777,14 +802,10 @@
           const twinkle = 0.25 + 0.65 * Math.pow((Math.sin(m.phase) + 1) / 2, 2);
           const alpha = m.life === Infinity ? twinkle : twinkle * (m.life / 55);
           if (m.star) drawStar(m.x, m.y, m.r, alpha.toFixed(2), m.color);
-          else {
-            ctx.fillStyle = m.color + alpha.toFixed(2) + ")";
-            ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.75, 0, Math.PI * 2); ctx.fill();
-          }
+          else { ctx.fillStyle = m.color + alpha.toFixed(2) + ")"; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.75, 0, Math.PI * 2); ctx.fill(); }
           if (m.life <= 0) { motes.splice(i, 1); continue; }
           if (m.y < -15) { m.y = h + 10; m.x = Math.random() * w; }
-          if (m.x < -15) m.x = w + 10;
-          if (m.x > w + 15) m.x = -10;
+          if (m.x < -15) m.x = w + 10; if (m.x > w + 15) m.x = -10;
         }
         requestAnimationFrame(tick);
       }
@@ -795,10 +816,8 @@
       const els = document.querySelectorAll(".reveal:not(.visible)");
       if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("visible"); }); return; }
       const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.1 });
+        entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); } });
+      }, { threshold: 0.08 });
       els.forEach(function (el) { io.observe(el); });
     }
 
@@ -825,6 +844,7 @@
       try {
         const res = await fetch(csvUrl);
         const csvText = await res.text();
+        if (!res.ok || csvText.trim().startsWith("<")) { renderProducts(); return; }
         const rows = parseCSV(csvText);
         const parsed = rows.slice(1).filter(function (r) { return r[4]; }).map(function (r) {
           return {
@@ -906,20 +926,18 @@
     }
 
     function closeModal() { document.getElementById("productModal").classList.remove("open"); }
-    function openPolicy(key) { document.getElementById("policyTitle").textContent = policies[key].title; document.getElementById("policyBody").innerHTML = policies[key].html; document.getElementById("policyModal").classList.add("open"); }
-    function closePolicy() { document.getElementById("policyModal").classList.remove("open"); }
 
     function proceedToCheckout() {
       if (cart.length === 0) return;
       if (cart.length === 1) window.open(cart[0].checkoutUrl, "_blank", "noopener,noreferrer");
-      else alert("Paste your Dodo Payments / Razorpay / ownstreet storefront URL here for multi-item checkout!");
+      else alert("Select 1 item or link your Cashfree storefront URL for multi-item checkout.");
     }
 
-    function copyEmail(btn) {
-      const email = document.getElementById("studioEmail").textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(email);
+    function copyText(text, btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
       btn.textContent = "Copied ✓";
-      setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+      setTimeout(function () { btn.textContent = orig; }, 2000);
     }
 
     function handleContactSubmit(e) {
@@ -929,7 +947,7 @@
       const topic = document.getElementById("cTopic").value;
       const msg = document.getElementById("cMsg").value;
       const body = "Name: " + name + "\nReply Email: " + email + "\n\nMessage:\n" + msg;
-      window.location.href = "mailto:canvasandlinenstudio02@gmail.com?subject=" + encodeURIComponent("[Studio Inquiry] " + topic) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:tejasbhedre.19@gmail.com?cc=canvasandlinenstudio02@gmail.com&subject=" + encodeURIComponent("[Studio Inquiry] " + topic) + "&body=" + encodeURIComponent(body);
       document.getElementById("contactSuccess").style.display = "block";
     }
 
