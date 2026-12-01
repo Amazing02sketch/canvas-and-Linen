@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Incomplete - Canvas &amp; Linen Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fffdf9 0%, #f5efe6 55%, #ece2d4 100%);
+      color: #1f1d1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 460px;
+      width: 100%;
+      padding: 40px 28px 32px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(198, 146, 74, 0.3);
+      box-shadow: 0 20px 50px rgba(120, 95, 50, 0.1);
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f3d5a5, #d49b4b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(212, 155, 75, 0.25);
+    }
+
+    .badge svg {
+      width: 32px;
+      height: 32px;
+      stroke: #fff;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #9e7b3c;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f1d1a;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .reassure-box {
+      background: #faf6ef;
+      border: 1px solid rgba(198, 146, 74, 0.28);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 26px;
+    }
+
+    .reassure-box p {
+      font-size: 13.5px;
+      color: #4a443b;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .reassure-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(135deg, #1f1d1a 0%, #3a3328 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 10px 24px rgba(31, 29, 26, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(184, 137, 36, 0.26);
+    }
+
+    .note {
+      font-size: 12px;
+      color: #888;
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+
+    .note a {
+      color: #8c6a1f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <path d="M9 12l2 2 4-4"></path>
+      </svg>
+    </div>
+    <div class="brand">Canvas &amp; Linen Studio</div>
+    <h1>Payment Didn't Go Through</h1>
+    <p class="subtitle">Your order wasn't completed, and no digital access has been charged yet.</p>
+
+    <div class="reassure-box">
+      <p><strong>Your money is 100% safe:</strong> If any amount was debited due to a UPI or bank timeout, your bank automatically refunds it within <strong>24–48 business hours</strong>.</p>
+      <p><strong>Quick tip:</strong> Most failed attempts happen from temporary network drops. You can safely retry using UPI, card, or net banking.</p>
+    </div>
+
+    <a class="btn" href="https://canvas-and-linen.canvaslinenstudio.workers.dev/">Try Payment Again</a>
+
+    <p class="note">
+      Debited and need immediate help? Email us at<br>
+      <a href="mailto:tejasbhedre.19@gmail.com">tejasbhedre.19@gmail.com</a> and we'll send your file manually.
+    </p>
+  </div>
+</body>
+</html>
