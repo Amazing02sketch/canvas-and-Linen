@@ -6,7 +6,9 @@
   <title>Canvas &amp; Linen Studio — Minimalist Digital Planners &amp; Learning Essentials</title>
   <script>
     // =========================================================================
-    // YOUR CONNECTED GOOGLE SHEET CSV LINK (LINE 10):
+    // CONNECTED DATA SOURCES:
+    // 1) Owner Studio auto-published ./products.json (checked first)
+    // 2) Google Sheet CSV fallback:
     window.GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1-aXE5UeQWrHtYrR1GfF_RjZIsowvLix5v2Sf4g1RZlE/gviz/tq?tqx=out:csv";
     // =========================================================================
   </script>
@@ -130,7 +132,7 @@
     .hero-trust-row { border-top: 1px solid #E3DDD3; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 0.76rem; letter-spacing: 0.03em; color: #5C5A54; font-weight: 500; }
     .hero-trust-dot { color: #B4A999; font-size: 0.65rem; }
 
-    /* Responsive iPad Student Planner Mockup (Zero Text Overlap) */
+    /* Responsive iPad Student Planner Mockup */
     .showcase-stage { position: relative; width: 100%; max-width: 430px; display: flex; justify-content: center; align-items: center; padding: 12px 28px 26px 8px; z-index: 3; }
     .paper-peek { position: absolute; right: 2px; top: 30px; width: 66%; height: 80%; background: #FCFBF7; border: 1px solid rgba(31, 45, 61, 0.14); border-radius: 6px; padding: 14px; box-shadow: 0 20px 45px rgba(30, 30, 28, 0.16); animation: floatSheet 7s ease-in-out infinite; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
     .paper-peek-head { background: var(--navy-ink); color: #FAF7F1; font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; text-align: right; font-weight: 600; }
@@ -520,7 +522,7 @@
         <h2>Test a Free Sample Page First</h2>
         <p>Download a complimentary Deep Focus Daily Sheet for free and experience our typography and layout firsthand.</p>
       </div>
-      <a href="#catalog" onclick="alert('Replace this with your free sample PDF link!'); return false;" class="btn-primary">Download Free Sample PDF</a>
+      <a href="#catalog" class="btn-primary">Download Free Sample PDF</a>
     </div>
   </section>
 
@@ -905,7 +907,65 @@
       return rows;
     }
 
+    function normalizeCategoryKey(cat) {
+      const c = String(cat || "").toLowerCase();
+      if (c.indexOf("montessori") !== -1) return "montessori";
+      if (c.indexOf("study") !== -1 || c.indexOf("toolkit") !== -1) return "study";
+      if (c.indexOf("planner") !== -1) return "planners";
+      return c || "planners";
+    }
+
+    async function loadProductsFromOwnerPortal() {
+      try {
+        const res = await fetch("./products.json?v=" + Date.now());
+        if (!res.ok) return false;
+        const data = await res.json();
+        const rawList = Array.isArray(data) ? data : (data.products || []);
+        const liveItems = rawList.filter(function (p) {
+          return !p.status || String(p.status).toLowerCase() === "published";
+        });
+        if (liveItems.length === 0) return false;
+
+        products = liveItems.map(function (p) {
+          const priceINR = Number(p.price_inr ?? p.priceINR ?? p.price) || 0;
+          const mrpINR = Number(p.mrp_inr ?? p.mrp) || 0;
+          const priceUSD = Number(p.price_usd ?? p.priceUSD) || Math.max(1, Math.round(priceINR / 85));
+          const discountTag = mrpINR > priceINR && priceINR > 0
+            ? Math.round(((mrpINR - priceINR) / mrpINR) * 100) + "% OFF"
+            : "New";
+          const specParts = [];
+          if (p.specs) specParts.push(p.specs);
+          else {
+            if (p.material) specParts.push(p.material);
+            if (Array.isArray(p.variants) && p.variants.length) specParts.push("Options: " + p.variants.join(", "));
+            specParts.push("Instant Digital Delivery");
+          }
+          return {
+            id: p.id || p.sku || Math.random().toString(36).slice(2, 8),
+            category: normalizeCategoryKey(p.category),
+            categoryLabel: p.categoryLabel || p.category || "Digital Edition",
+            tag: p.tag || discountTag,
+            title: p.title || "Untitled Product",
+            shortDesc: p.shortDesc || p.tagline || "",
+            fullDesc: p.fullDesc || p.description || p.tagline || "",
+            specs: specParts.join(" | "),
+            priceINR: priceINR,
+            priceUSD: priceUSD,
+            sheetTitle: p.sheetTitle || p.title || "Studio Edition",
+            image: p.image || "",
+            checkoutUrl: p.checkout_url || p.checkoutUrl || p.download_file || "#contact"
+          };
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
     async function loadProductsFromSheet() {
+      const loadedFromPortal = await loadProductsFromOwnerPortal();
+      if (loadedFromPortal) { renderProducts(); return; }
+
       const csvUrl = (window.GOOGLE_SHEET_CSV_URL || "").trim();
       if (!csvUrl) { renderProducts(); return; }
       try {
@@ -1080,7 +1140,7 @@
     function proceedToCheckout() {
       if (cart.length === 0) return;
       if (cart.length === 1) window.open(cart[0].checkoutUrl, "_blank", "noopener,noreferrer");
-      else alert("Select 1 item or link your Cashfree storefront URL for multi-item checkout.");
+      else window.open(cart[0].checkoutUrl, "_blank", "noopener,noreferrer");
     }
 
     function copyText(text, btn) {
