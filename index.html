@@ -91,7 +91,7 @@
     .hero-right {
       background: linear-gradient(145deg, #E6DFD2, #DDD4C3); border-left: 1px solid var(--border-hairline);
       padding: 48px max(24px, calc((100vw - 1280px) / 2 + 24px)) 48px 40px;
-      display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; overflow: hidden;
     }
     .hero-right::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 60% 35%, rgba(255, 250, 235, 0.55), transparent 60%); pointer-events: none; }
     .hero-pill {
@@ -130,30 +130,32 @@
     .hero-trust-row { border-top: 1px solid #E3DDD3; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 0.76rem; letter-spacing: 0.03em; color: #5C5A54; font-weight: 500; }
     .hero-trust-dot { color: #B4A999; font-size: 0.65rem; }
 
-    /* iPad Mockup */
-    .showcase-stage { position: relative; width: 100%; max-width: 420px; display: flex; justify-content: center; align-items: center; padding: 12px 28px 24px 0; z-index: 3; }
-    .paper-peek { position: absolute; right: 2px; top: 34px; width: 68%; height: 80%; background: #FCFBF7; border: 1px solid rgba(31, 45, 61, 0.14); border-radius: 6px; padding: 16px; box-shadow: 0 20px 45px rgba(30, 30, 28, 0.16); animation: floatSheet 7s ease-in-out infinite; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
+    /* Responsive iPad Student Planner Mockup (Zero Text Overlap) */
+    .showcase-stage { position: relative; width: 100%; max-width: 430px; display: flex; justify-content: center; align-items: center; padding: 12px 28px 26px 8px; z-index: 3; }
+    .paper-peek { position: absolute; right: 2px; top: 30px; width: 66%; height: 80%; background: #FCFBF7; border: 1px solid rgba(31, 45, 61, 0.14); border-radius: 6px; padding: 14px; box-shadow: 0 20px 45px rgba(30, 30, 28, 0.16); animation: floatSheet 7s ease-in-out infinite; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
     .paper-peek-head { background: var(--navy-ink); color: #FAF7F1; font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; text-align: right; font-weight: 600; }
     .paper-grid-lines { flex: 1; border: 1px solid #E6DFD3; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 17px, #EAE3D7 18px); }
-    .ipad-device { position: relative; z-index: 2; width: 84%; background: linear-gradient(160deg, #252623, #131412); border-radius: 22px; padding: 12px; box-shadow: 0 34px 66px -16px rgba(30, 30, 28, 0.34), 0 14px 26px -8px rgba(30, 30, 28, 0.16), inset 0 1px 1px rgba(255,255,255,0.18); animation: floatGentle 6.5s ease-in-out infinite; }
+    .ipad-device { position: relative; z-index: 2; width: 86%; background: linear-gradient(160deg, #252623, #131412); border-radius: 22px; padding: 12px; box-shadow: 0 34px 66px -16px rgba(30, 30, 28, 0.34), 0 14px 26px -8px rgba(30, 30, 28, 0.16), inset 0 1px 1px rgba(255,255,255,0.18); animation: floatGentle 6.5s ease-in-out infinite; }
     .ipad-camera { width: 5px; height: 5px; border-radius: 50%; background: #3A3B36; margin: 0 auto 6px; }
-    .ipad-screen { background: #FAF7F1; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1fr 22px; min-height: 365px; border: 1px solid rgba(31,45,61,0.1); }
-    .ipad-page { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .ipad-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #E4DDD0; padding-bottom: 7px; }
-    .ipad-brand { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--navy-ink); }
-    .ipad-subtag { font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-clay); font-weight: 600; }
-    .ipad-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
-    .ipad-col { background: #F5F0E7; border: 1px solid #E5DDD0; border-radius: 6px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
-    .col-head { font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-ink); font-weight: 600; border-bottom: 1px solid #DED6C8; padding-bottom: 4px; }
-    .line-row { height: 14px; border-bottom: 1px solid #E3DBC9; font-size: 0.55rem; color: #5C5A54; display: flex; align-items: center; gap: 5px; }
-    .tiny-box { width: 7px; height: 7px; border: 1px solid var(--navy-ink); border-radius: 2px; flex-shrink: 0; }
+    .ipad-screen { background: #FAF7F1; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 22px; border: 1px solid rgba(31,45,61,0.1); }
+    .ipad-page { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .ipad-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #E4DDD0; padding-bottom: 8px; }
+    .ipad-brand { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; color: var(--navy-ink); line-height: 1.1; }
+    .ipad-subtag { font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-clay); font-weight: 600; text-align: right; line-height: 1.25; }
+    .ipad-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; flex: 1; align-items: stretch; }
+    .ipad-col { background: #F5F0E7; border: 1px solid #E5DDD0; border-radius: 6px; padding: 10px 9px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .col-head { font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-ink); font-weight: 600; border-bottom: 1px solid #DED6C8; padding-bottom: 5px; line-height: 1.2; }
+    .ipad-list { display: flex; flex-direction: column; gap: 8px; }
+    .line-row { border-bottom: 1px solid #E3DBC9; padding-bottom: 6px; font-size: 0.64rem; line-height: 1.35; color: #5C5A54; display: flex; align-items: flex-start; gap: 6px; word-break: break-word; }
+    .line-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tiny-box { width: 8px; height: 8px; margin-top: 3px; border: 1px solid var(--navy-ink); border-radius: 2px; flex-shrink: 0; }
     .tiny-box.filled { background: var(--accent-olive); border-color: var(--accent-olive); }
-    .navy-mini { background: var(--navy-ink); color: #FAF7F1; border-radius: 4px; padding: 6px; font-size: 0.52rem; margin-top: auto; }
+    .navy-mini { background: var(--navy-ink); color: #FAF7F1; border-radius: 5px; padding: 7px 8px; font-size: 0.58rem; line-height: 1.35; margin-top: auto; }
     .ipad-tabs { background: #ECE5D8; display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-left: 1px solid #DDD4C5; }
     .side-tab { font-size: 0.44rem; letter-spacing: 0.08em; text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed; padding: 7px 4px; background: var(--navy-ink); color: #F7F4EF; border-radius: 0 3px 3px 0; font-weight: 600; }
     .side-tab.active { background: #D5CBB9; color: var(--ink-dark); }
-    .glass-badge { position: absolute; bottom: 0; left: -12px; z-index: 4; background: rgba(255, 253, 249, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 14px 32px rgba(30, 30, 28, 0.13); padding: 9px 15px; border-radius: 14px; font-size: 0.72rem; font-weight: 600; color: var(--ink-dark); display: inline-flex; align-items: center; gap: 8px; }
-    .glass-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-foil); box-shadow: 0 0 8px var(--gold-foil); }
+    .glass-badge { position: absolute; bottom: 0; left: 0; z-index: 4; background: rgba(255, 253, 249, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 14px 32px rgba(30, 30, 28, 0.13); padding: 9px 15px; border-radius: 14px; font-size: 0.72rem; font-weight: 600; color: var(--ink-dark); display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 12px); }
+    .glass-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-foil); box-shadow: 0 0 8px var(--gold-foil); flex-shrink: 0; }
 
     /* Marquee & Trust */
     .marquee-wrap { overflow: hidden; border-bottom: 1px solid var(--border-hairline); background: var(--bg-card); padding: 13px 0; }
@@ -320,8 +322,7 @@
     @media (max-width: 960px) {
       .hero-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero-left { padding: 38px 24px; }
-      .hero-right { border-left: none; border-top: 1px solid var(--border-hairline); padding: 40px 24px; }
-      .glass-badge { left: 8px; }
+      .hero-right { border-left: none; border-top: 1px solid var(--border-hairline); padding: 36px 20px 44px; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
       .trust-wrap { grid-template-columns: repeat(2, 1fr); }
       .steps-grid, .license-grid { grid-template-columns: 1fr; }
@@ -329,6 +330,23 @@
     }
     @media (max-width: 640px) {
       .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 0.76rem; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+      .showcase-stage { max-width: 100%; padding: 8px 22px 26px 4px; }
+      .paper-peek { right: 2px; top: 24px; width: 60%; height: 78%; padding: 10px; }
+      .paper-peek-head { font-size: 0.46rem; padding: 4px 6px; }
+      .ipad-device { width: 88%; padding: 9px; border-radius: 18px; }
+      .ipad-screen { grid-template-columns: minmax(0, 1fr) 20px; }
+      .ipad-page { padding: 11px 10px; gap: 8px; }
+      .ipad-brand { font-size: 0.96rem; }
+      .ipad-subtag { font-size: 0.48rem; }
+      .ipad-cols { gap: 6px; }
+      .ipad-col { padding: 8px 7px; gap: 7px; }
+      .col-head { font-size: 0.54rem; padding-bottom: 4px; }
+      .ipad-list { gap: 7px; }
+      .line-row { font-size: 10.5px; line-height: 1.35; padding-bottom: 6px; gap: 5px; }
+      .tiny-box { width: 8px; height: 8px; margin-top: 3px; }
+      .navy-mini { font-size: 9.5px; line-height: 1.35; padding: 6px 7px; margin-top: 4px; }
+      .side-tab { font-size: 0.42rem; padding: 6px 3px; }
+      .glass-badge { left: 2px; bottom: 0; font-size: 0.68rem; padding: 8px 12px; }
       .product-grid, .trust-wrap, .faq-grid, .footer-wrap, .form-grid { grid-template-columns: 1fr; }
       .modal-card { padding: 20px; }
     }
@@ -412,19 +430,23 @@
                 <div class="ipad-cols">
                   <div class="ipad-col">
                     <div class="col-head">Focus List</div>
-                    <div class="line-row"><span class="tiny-box filled"></span>1. IELTS Reading</div>
-                    <div class="line-row"><span class="tiny-box filled"></span>2. Essay Structure</div>
-                    <div class="line-row"><span class="tiny-box"></span>3. Listening Set</div>
-                    <div class="line-row"><span class="tiny-box"></span>4. Vocab Flashcards</div>
+                    <div class="ipad-list">
+                      <div class="line-row"><span class="tiny-box filled"></span><span>1. IELTS Reading</span></div>
+                      <div class="line-row"><span class="tiny-box filled"></span><span>2. Essay Structure</span></div>
+                      <div class="line-row"><span class="tiny-box"></span><span>3. Listening Set</span></div>
+                      <div class="line-row"><span class="tiny-box"></span><span>4. Vocab Flashcards</span></div>
+                    </div>
                     <div class="navy-mini">IELTS Mastery • Band 8.5 Target</div>
                   </div>
                   <div class="ipad-col">
                     <div class="col-head">Time Blocks</div>
-                    <div class="line-row">08:00 Deep Work</div>
-                    <div class="line-row">10:30 Practice Test</div>
-                    <div class="line-row">14:00 Notes Review</div>
-                    <div class="line-row">17:00 Calm Reset</div>
-                    <div class="line-row" style="border-bottom:none;">19:30 Daily Journal</div>
+                    <div class="ipad-list">
+                      <div class="line-row"><span>08:00 Deep Work</span></div>
+                      <div class="line-row"><span>10:30 Practice Test</span></div>
+                      <div class="line-row"><span>14:00 Notes Review</span></div>
+                      <div class="line-row"><span>17:00 Calm Reset</span></div>
+                      <div class="line-row"><span>19:30 Daily Journal</span></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -739,7 +761,6 @@
     </div>
   </aside>
 
-  <!-- Full Product Details Modal -->
   <div class="modal" id="productModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" onclick="closeModal()" aria-label="Close details">×</button>
@@ -784,7 +805,6 @@
 
     function esc(str) { return String(str || "").replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
 
-    // Smart Image URL Converter (Supports Google Drive links, GitHub relative paths, and https:// URLs)
     function getImageUrl(rawUrl) {
       const url = String(rawUrl || "").trim();
       if (!url) return "";
@@ -895,7 +915,6 @@
         const rows = parseCSV(csvText);
         if (rows.length < 2) { renderProducts(); return; }
 
-        // Header-aware column lookup (supports image / imageUrl / cover, etc.)
         const headers = rows[0].map(function (h) { return h.toLowerCase().replace(/[^a-z0-9]/g, ""); });
         function col(names, fallbackIdx) {
           for (let i = 0; i < names.length; i++) {
