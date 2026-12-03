@@ -3,33 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canvas &amp; Linen — Owner Studio Portal</title>
+  <title>Canvas &amp; Linen Studio — Owner Portal</title>
   <style>
     :root {
-      --linen-50: #FAF8F5;
-      --linen-100: #F3EFE8;
-      --linen-200: #E8E2D9;
-      --linen-300: #D6CCBE;
-      --linen-400: #B5A692;
-      --linen-600: #756858;
-      --linen-800: #3D352C;
-      --linen-900: #1F2421;
-      --sage-50: #F2F6F3;
-      --sage-100: #E1EBE4;
-      --sage-200: #C6D9CB;
-      --sage-600: #4A6B53;
-      --sage-700: #3B5642;
-      --sage-800: #2E4434;
-      --terra-50: #FDF5F2;
-      --terra-500: #C97A57;
-      --terra-600: #B26342;
-      --white: #FFFFFF;
-      --shadow-sm: 0 1px 2px rgba(31, 36, 33, 0.05);
-      --shadow-lg: 0 14px 34px rgba(31, 36, 33, 0.12);
+      --linen-50: #F7F4EF;
+      --linen-100: #EFEAE1;
+      --linen-200: #E3DDD3;
+      --linen-300: #D4CCC0;
+      --linen-400: #B4A999;
+      --linen-600: #5C5A54;
+      --linen-800: #3A3833;
+      --linen-900: #1E1E1C;
+      --olive-50: #F2F4EF;
+      --olive-100: #E3E8DC;
+      --olive-200: #C8D1BC;
+      --olive-600: #4A533E;
+      --olive-700: #363D2D;
+      --clay-50: #FBF5F0;
+      --clay-500: #8C6D53;
+      --clay-600: #755840;
+      --white: #FCFBF8;
+      --pure: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(30, 30, 28, 0.06);
+      --shadow-lg: 0 16px 38px rgba(30, 30, 28, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -37,632 +36,222 @@
       flex-direction: column;
       background: var(--linen-50);
       color: var(--linen-900);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, h4, .font-serif {
-      font-family: Georgia, "Times New Roman", serif;
-      margin: 0;
-    }
-
+    h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; margin: 0; }
     p { margin: 0; }
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       background: var(--linen-100);
       padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.85em;
+      font-size: 0.84em;
     }
-
     .hidden { display: none !important; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
 
     /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(252, 251, 248, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--linen-200);
     }
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--sage-600);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--olive-600); color: var(--pure);
+      display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;
     }
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--linen-600);
-    }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.74rem; color: var(--linen-600); }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--linen-200);
-      background: var(--linen-100);
-      color: var(--linen-800);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      display: inline-flex; align-items: center;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--linen-200); background: var(--linen-100); color: var(--linen-800);
+      text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .badge-sage {
-      background: var(--sage-50);
-      color: var(--sage-700);
-      border-color: var(--sage-200);
-    }
-    .badge-terra {
-      background: var(--terra-50);
-      color: var(--terra-600);
-      border-color: rgba(201, 122, 87, 0.3);
-    }
+    .badge-olive { background: var(--olive-50); color: var(--olive-700); border-color: var(--olive-200); }
+    .badge-clay { background: var(--clay-50); color: var(--clay-600); border-color: rgba(140, 109, 83, 0.3); }
 
-    /* Nav & Controls */
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-tabs {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--linen-100);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--linen-200);
-    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-tabs { display: inline-flex; gap: 4px; background: var(--linen-100); padding: 4px; border-radius: 12px; border: 1px solid var(--linen-200); }
     .nav-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: var(--linen-600);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 0;
+      background: transparent; color: var(--linen-600); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .nav-tab:hover { color: var(--linen-900); }
-    .nav-tab.active {
-      background: var(--white);
-      color: var(--linen-900);
-      box-shadow: var(--shadow-sm);
-    }
-    .nav-count {
-      background: var(--linen-200);
-      color: var(--linen-800);
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-    }
+    .nav-tab.active { background: var(--pure); color: var(--linen-900); box-shadow: var(--shadow-sm); }
+    .nav-count { background: var(--linen-200); color: var(--linen-800); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border: 1px solid var(--linen-300);
-      background: var(--white);
-      color: var(--linen-900);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid var(--linen-300); background: var(--pure); color: var(--linen-900); cursor: pointer;
+      transition: background 0.15s ease;
     }
     .btn:hover { background: var(--linen-100); }
     .btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 10px; }
-    .btn-primary {
-      background: var(--sage-600);
-      border-color: var(--sage-600);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: var(--sage-700); border-color: var(--sage-700); }
-    .btn-soft {
-      background: var(--sage-50);
-      border-color: var(--sage-200);
-      color: var(--sage-800);
-    }
-    .btn-soft:hover { background: var(--sage-100); }
-    .btn-danger {
-      background: var(--terra-600);
-      border-color: var(--terra-600);
-      color: var(--white);
-    }
-    .btn-danger:hover { background: var(--terra-500); }
-    .btn-link {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: var(--sage-600);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+    .btn-primary { background: var(--olive-600); border-color: var(--olive-600); color: var(--pure); }
+    .btn-primary:hover { background: var(--olive-700); border-color: var(--olive-700); }
+    .btn-soft { background: var(--olive-50); border-color: var(--olive-200); color: var(--olive-700); }
+    .btn-soft:hover { background: var(--olive-100); }
+    .btn-danger { background: #9B433B; border-color: #9B433B; color: var(--pure); }
+    .btn-danger:hover { background: #7D342D; }
+    .btn-link { background: none; border: 0; padding: 0; color: var(--olive-600); font-size: 0.76rem; font-weight: 600; cursor: pointer; text-decoration: underline; }
     .btn-full { width: 100%; }
 
-    /* Main Layout */
-    main {
-      flex: 1;
-      padding: 24px 0 48px;
-    }
+    /* Layout */
+    main { flex: 1; padding: 24px 0 48px; }
     .stack { display: flex; flex-direction: column; gap: 20px; }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--linen-200);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-soft {
-      background: var(--sage-50);
-      border: 1px solid var(--sage-200);
-      border-radius: 18px;
-      padding: 18px;
-      font-size: 0.82rem;
-      color: var(--sage-800);
-    }
+    .card { background: var(--pure); border: 1px solid var(--linen-200); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); }
+    .card-soft { background: var(--olive-50); border: 1px solid var(--olive-200); border-radius: 18px; padding: 18px; font-size: 0.82rem; color: var(--olive-700); }
 
-    /* Progress Bar */
-    .steps-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 640px) {
-      .steps-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    .steps-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
     .step-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--linen-50);
-      border: 1px solid var(--linen-200);
-      color: var(--linen-600);
-      font-size: 0.78rem;
-      font-weight: 600;
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px;
+      background: var(--linen-50); border: 1px solid var(--linen-200); color: var(--linen-600); font-size: 0.78rem; font-weight: 600;
     }
-    .step-pill.done {
-      background: var(--sage-50);
-      border-color: var(--sage-200);
-      color: var(--sage-800);
-    }
+    .step-pill.done { background: var(--olive-50); border-color: var(--olive-200); color: var(--olive-700); }
     .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--linen-200);
-      color: var(--linen-800);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 999px; background: var(--linen-200); color: var(--linen-800);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0;
     }
-    .step-pill.done .step-num {
-      background: var(--sage-600);
-      color: var(--white);
-    }
+    .step-pill.done .step-num { background: var(--olive-600); color: var(--pure); }
 
-    /* Two-Column Grid */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-    @media (min-width: 960px) {
-      .two-col { grid-template-columns: 7fr 5fr; }
-      .sticky-aside { position: sticky; top: 86px; }
-    }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 960px) { .two-col { grid-template-columns: 7fr 5fr; } .sticky-aside { position: sticky; top: 86px; } }
 
-    /* Forms */
-    .form-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .form-section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .form-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .form-section-title { display: flex; align-items: center; gap: 10px; }
     .section-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--sage-600);
-      color: var(--white);
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px; background: var(--olive-600); color: var(--pure);
+      font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 640px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: 2fr 1fr; }
-      .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
 
-    label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--linen-800);
-      margin-bottom: 6px;
-    }
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--linen-800); margin-bottom: 6px; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .label-row label { margin-bottom: 0; }
 
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--linen-200);
-      background: var(--linen-50);
-      color: var(--linen-900);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--linen-200); background: var(--linen-50); color: var(--linen-900);
+      font-family: inherit; font-size: 0.88rem; outline: none;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--sage-600);
-      box-shadow: 0 0 0 3px rgba(74, 107, 83, 0.15);
-      background: var(--white);
+      border-color: var(--olive-600); box-shadow: 0 0 0 3px rgba(74, 83, 62, 0.14); background: var(--pure);
     }
 
-    /* Dropzone */
     .dropzone {
-      border: 2px dashed var(--linen-300);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      background: var(--linen-50);
-      transition: border-color 0.15s ease, background 0.15s ease;
-      margin-bottom: 14px;
+      border: 2px dashed var(--linen-300); border-radius: 16px; padding: 20px; text-align: center;
+      cursor: pointer; background: var(--linen-50); margin-bottom: 14px;
     }
-    .dropzone:hover, .dropzone-active {
-      border-color: var(--sage-600);
-      background: var(--sage-50);
-    }
+    .dropzone:hover, .dropzone-active { border-color: var(--olive-600); background: var(--olive-50); }
     .dropzone-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--linen-200);
-      color: var(--sage-600);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 8px;
+      width: 44px; height: 44px; border-radius: 999px; background: var(--pure); border: 1px solid var(--linen-200);
+      color: var(--olive-600); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;
     }
-    .dropzone-preview {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-    }
-    .dropzone-preview img {
-      width: 96px;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--linen-200);
-      background: var(--white);
-      flex-shrink: 0;
-    }
+    .dropzone-preview { display: flex; align-items: center; gap: 14px; text-align: left; }
+    .dropzone-preview img { width: 96px; height: 76px; object-fit: cover; border-radius: 12px; border: 1px solid var(--linen-200); background: var(--pure); flex-shrink: 0; }
 
-    /* Variants */
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--linen-200);
-      background: var(--linen-50);
-      color: var(--linen-800);
-      font-size: 0.75rem;
-      cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--linen-200);
+      background: var(--linen-50); color: var(--linen-800); font-size: 0.75rem; cursor: pointer;
     }
-    .chip-btn:hover { border-color: var(--sage-600); background: var(--sage-50); }
+    .chip-btn:hover { border-color: var(--olive-600); background: var(--olive-50); }
     .chip-selected {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--sage-50);
-      border: 1px solid var(--sage-200);
-      color: var(--sage-800);
-      font-size: 0.76rem;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+      background: var(--olive-50); border: 1px solid var(--olive-200); color: var(--olive-700);
+      font-size: 0.76rem; font-weight: 600;
     }
-    .chip-selected button {
-      border: 0; background: none; color: inherit; cursor: pointer; font-weight: 700; padding: 0; font-size: 0.9rem;
-    }
+    .chip-selected button { border: 0; background: none; color: inherit; cursor: pointer; font-weight: 700; padding: 0; font-size: 0.9rem; }
     .inline-add { display: flex; gap: 8px; }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .action-group { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Preview Card */
-    .preview-box {
-      border: 1px solid var(--linen-200);
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--white);
-      margin-top: 12px;
-    }
+    /* Live Preview Card (matches index.html look) */
+    .preview-box { border: 1px solid var(--linen-200); border-radius: 16px; overflow: hidden; background: var(--white); margin-top: 12px; }
     .preview-media {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: var(--linen-100);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: relative; aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #E6DFD3, #D8CFC0);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 14px;
     }
-    .preview-media img { width: 100%; height: 100%; object-fit: cover; }
-    .preview-badge-left {
-      position: absolute; top: 12px; left: 12px;
-      background: var(--terra-500); color: var(--white);
-      padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    .preview-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 24px rgba(30, 30, 28, 0.14); }
+    .mini-sheet {
+      width: 78%; height: 88%; background: #FCFBF8; border: 1px solid #E3DDD3; border-radius: 8px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .preview-badge-right {
-      position: absolute; top: 12px; right: 12px;
-      background: rgba(255, 255, 255, 0.92); color: var(--linen-800);
-      border: 1px solid var(--linen-200);
-      padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+    .mini-sheet-title { font-family: Georgia, serif; font-size: 1rem; font-weight: 600; border-bottom: 1px solid #E3DDD3; padding-bottom: 6px; }
+    .mini-bar { height: 6px; background: #E6DFD3; border-radius: 4px; margin-bottom: 6px; }
+    .preview-tag {
+      position: absolute; top: 12px; left: 12px; background: rgba(252, 251, 248, 0.95);
+      color: var(--olive-600); border: 1px solid var(--linen-200);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
     }
-    .preview-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .preview-footer {
-      padding-top: 10px;
-      border-top: 1px solid var(--linen-100);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .price-now { font-size: 1.15rem; font-weight: 700; }
-    .price-old { font-size: 0.8rem; color: var(--linen-400); text-decoration: line-through; margin-left: 6px; }
+    .preview-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .preview-cat { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--clay-500); }
+    .preview-footer { padding-top: 12px; border-top: 1px solid var(--linen-200); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price-now { font-size: 1.12rem; font-weight: 700; }
 
-    /* Catalog KPI & Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 768px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    /* Catalog */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .filter-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .filter-inputs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
     .filter-inputs input, .filter-inputs select { width: auto; min-width: 150px; flex: 1; }
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .catalog-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 960px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .prod-card {
-      background: var(--white);
-      border: 1px solid var(--linen-200);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    .prod-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .stock-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--linen-50);
-      border: 1px solid var(--linen-200);
-      border-radius: 8px;
-      padding: 2px 8px;
-    }
-    .stock-stepper button {
-      border: 0; background: none; font-weight: 700; cursor: pointer; color: var(--linen-800); padding: 2px 4px;
-    }
+    .prod-card { background: var(--pure); border: 1px solid var(--linen-200); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .prod-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .card-actions { display: flex; gap: 6px; margin-top: 10px; }
 
-    /* Code Pre */
     pre.code-box {
-      background: var(--linen-900);
-      color: var(--linen-100);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.74rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      overflow: auto;
-      max-height: 460px;
-      margin: 0;
-      line-height: 1.5;
+      background: var(--linen-900); color: var(--linen-100); border-radius: 12px; padding: 14px;
+      font-size: 0.74rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: auto; max-height: 460px; margin: 0; line-height: 1.5;
     }
 
     /* Overlay & Modal */
     .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.96);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 50; background: rgba(247, 244, 239, 0.96);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
     }
-    .modal-dark {
-      background: rgba(31, 36, 33, 0.55);
-    }
-    .auth-card {
-      background: var(--white);
-      border: 1px solid var(--linen-200);
-      border-radius: 24px;
-      max-width: 440px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-    }
+    .modal-dark { background: rgba(30, 30, 28, 0.55); }
+    .auth-card { background: var(--pure); border: 1px solid var(--linen-200); border-radius: 24px; max-width: 440px; width: 100%; padding: 28px; box-shadow: var(--shadow-lg); }
     .auth-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--sage-600);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 12px;
+      width: 48px; height: 48px; border-radius: 14px; background: var(--olive-600); color: var(--pure);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
     }
-    .error-box {
-      background: var(--terra-50);
-      border: 1px solid rgba(201, 122, 87, 0.35);
-      color: var(--terra-600);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Edit Banner */
+    .error-box { background: #FDF2F2; border: 1px solid #E5B8B4; color: #9B433B; border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; }
     .edit-banner {
-      background: var(--terra-50);
-      border: 1px solid rgba(201, 122, 87, 0.35);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
+      background: var(--clay-50); border: 1px solid rgba(140, 109, 83, 0.35); border-radius: 14px;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.86rem;
     }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 60;
-      background: var(--linen-900);
-      color: var(--white);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.2s ease;
+      position: fixed; bottom: 20px; right: 20px; z-index: 60; background: var(--linen-900); color: var(--pure);
+      padding: 12px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -671,7 +260,6 @@
     .text-sm { font-size: 0.86rem; }
     .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -685,7 +273,7 @@
         </div>
         <h2 style="font-size:1.5rem;">Owner Studio Lock</h2>
         <p class="text-xs text-muted mt-2">
-          Sign in with your private GitHub Access Token to unlock <strong>Amazing02sketch/canvas-and-Linen</strong> and auto-publish products directly to your live site.
+          Sign in with your private GitHub Access Token to unlock <strong>Amazing02sketch/canvas-and-Linen</strong>. Nobody else can publish or edit your storefront without your token.
         </p>
       </div>
 
@@ -704,9 +292,7 @@
         <div>
           <label for="auth-token">GitHub Personal Access Token (PAT)</label>
           <input type="password" id="auth-token" placeholder="github_pat_..." required />
-          <p class="text-xs text-muted mt-1">
-            Fine-grained token with <strong>Contents: Read &amp; Write</strong> for this repo. Stored only in your browser.
-          </p>
+          <p class="text-xs text-muted mt-1">Stored privately in your browser only — never saved to GitHub.</p>
         </div>
 
         <p id="auth-error" class="error-box hidden"></p>
@@ -718,7 +304,7 @@
 
       <div style="border-top:1px solid var(--linen-200); padding-top:12px; text-align:center;">
         <button type="button" id="btn-demo-mode" class="btn-link" style="color:var(--linen-600);">
-          Preview in Demo Mode (local only, no live publish)
+          Preview in Demo Mode (local only)
         </button>
       </div>
     </div>
@@ -728,15 +314,13 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-        </div>
+        <div class="brand-icon">C&amp;L</div>
         <div>
           <div class="brand-title-row">
-            <h1 class="brand-title">Canvas &amp; Linen</h1>
+            <h1 class="brand-title">Canvas &amp; Linen Studio</h1>
             <span id="connection-badge" class="badge">Demo Mode</span>
           </div>
-          <p id="header-repo-label" class="brand-sub">Amazing02sketch / canvas-and-Linen &middot; Owner Studio</p>
+          <p id="header-repo-label" class="brand-sub">Digital Editions &middot; Owner Portal</p>
         </div>
       </div>
 
@@ -761,40 +345,39 @@
   <!-- Main Content -->
   <main class="container">
 
-    <!-- ==================== VIEW 1: ADD / EDIT PRODUCT ==================== -->
+    <!-- ==================== VIEW 1: ADD / EDIT DIGITAL EDITION ==================== -->
     <section id="view-add" class="stack">
       <div id="edit-banner" class="edit-banner hidden">
-        <span>Editing product: <strong id="edit-banner-name"></strong></span>
-        <button type="button" id="btn-cancel-edit" class="btn-link" style="color:var(--terra-600);">Cancel &amp; Create New</button>
+        <span>Editing edition: <strong id="edit-banner-name"></strong></span>
+        <button type="button" id="btn-cancel-edit" class="btn-link" style="color:var(--clay-600);">Cancel &amp; Create New</button>
       </div>
 
-      <!-- Systematic Progress Bar -->
+      <!-- Progress Bar -->
       <div class="card">
         <div class="steps-header">
           <div>
-            <h2 style="font-size:1rem;">Systematic Product Entry</h2>
-            <p class="text-xs text-muted mt-1">Complete the 4 structured steps below to publish directly to your live storefront.</p>
+            <h2 style="font-size:1rem;">Systematic Digital Product Entry</h2>
+            <p class="text-xs text-muted mt-1">Tailored 1-to-1 for your Canvas &amp; Linen Studio storefront (Planners, Study Toolkits &amp; Montessori).</p>
           </div>
-          <span id="completion-badge" class="badge badge-sage">0 / 4 steps ready</span>
+          <span id="completion-badge" class="badge badge-olive">0 / 4 steps ready</span>
         </div>
         <div class="steps-grid">
-          <div id="step-pill-1" class="step-pill"><span class="step-num">1</span><span>Media &amp; Files</span></div>
-          <div id="step-pill-2" class="step-pill"><span class="step-num">2</span><span>Core Details</span></div>
-          <div id="step-pill-3" class="step-pill"><span class="step-num">3</span><span>Pricing &amp; Stock</span></div>
-          <div id="step-pill-4" class="step-pill"><span class="step-num">4</span><span>Specs &amp; Story</span></div>
+          <div id="step-pill-1" class="step-pill"><span class="step-num">1</span><span>Cover Image</span></div>
+          <div id="step-pill-2" class="step-pill"><span class="step-num">2</span><span>Title &amp; Category</span></div>
+          <div id="step-pill-3" class="step-pill"><span class="step-num">3</span><span>INR / USD &amp; Link</span></div>
+          <div id="step-pill-4" class="step-pill"><span class="step-num">4</span><span>Overview &amp; Specs</span></div>
         </div>
       </div>
 
       <div class="two-col">
-        <!-- Form Column -->
         <form id="product-form" class="stack" novalidate>
 
-          <!-- Step 1 -->
+          <!-- Step 1: Cover Image -->
           <div class="card">
             <div class="form-section-head">
               <div class="form-section-title">
                 <span class="section-dot">1</span>
-                <h3 style="font-size:1.02rem;">Media &amp; Digital Assets</h3>
+                <h3 style="font-size:1.02rem;">Product Cover Image</h3>
               </div>
               <span class="text-xs text-muted">Auto-uploads to GitHub</span>
             </div>
@@ -805,17 +388,17 @@
                 <div class="dropzone-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                 </div>
-                <p class="text-sm" style="font-weight:600;">Tap or drag product photo here</p>
-                <p class="text-xs text-muted mt-1">Automatically committed to <code>images/</code> when published</p>
+                <p class="text-sm" style="font-weight:600;">Tap or drag cover mockup here</p>
+                <p class="text-xs text-muted mt-1">Committed automatically to <code>images/</code> on publish (optional — fallback mockup shows if blank)</p>
               </div>
               <div id="dropzone-preview-wrap" class="dropzone-preview hidden">
-                <img id="dropzone-preview-img" src="" alt="Product preview" />
+                <img id="dropzone-preview-img" src="" alt="Cover preview" />
                 <div>
-                  <p id="dropzone-file-name" class="text-sm" style="font-weight:600;">Uploaded image</p>
-                  <p class="text-xs text-muted mt-1">Ready to auto-publish to your live repo</p>
+                  <p id="dropzone-file-name" class="text-sm" style="font-weight:600;">Cover ready</p>
+                  <p class="text-xs text-muted mt-1">Will auto-publish with your product</p>
                   <div class="action-group mt-2">
                     <button type="button" id="btn-change-image" class="btn btn-sm">Replace</button>
-                    <button type="button" id="btn-remove-image" class="btn btn-sm" style="color:var(--terra-600);">Remove</button>
+                    <button type="button" id="btn-remove-image" class="btn btn-sm" style="color:#9B433B;">Remove</button>
                   </div>
                 </div>
               </div>
@@ -823,46 +406,44 @@
 
             <div class="grid-2">
               <div>
-                <label for="input-image-path">Repo Image Path (auto-filled)</label>
-                <input type="text" id="input-image-path" placeholder="e.g. images/oatmeal-tote.jpg" />
+                <label for="input-image-path">Or Image / Google Drive Link</label>
+                <input type="text" id="input-image-path" placeholder="e.g. images/deep-focus-planner.jpg" />
               </div>
               <div>
-                <label for="input-download-file">Digital Download File (optional)</label>
-                <input type="text" id="input-download-file" placeholder="e.g. downloads/care-guide.pdf" />
+                <label for="input-sheet-title">Fallback Sheet Title (if no image)</label>
+                <input type="text" id="input-sheet-title" placeholder="e.g. Weekly Focus" />
               </div>
             </div>
           </div>
 
-          <!-- Step 2 -->
+          <!-- Step 2: Core Info -->
           <div class="card stack" style="gap:14px;">
             <div class="form-section-title">
               <span class="section-dot">2</span>
-              <h3 style="font-size:1.02rem;">Core Product Information</h3>
+              <h3 style="font-size:1.02rem;">Title, Category &amp; Badge</h3>
             </div>
 
             <div class="grid-3">
               <div>
                 <label for="input-title">Product Title *</label>
-                <input type="text" id="input-title" required placeholder="e.g. Handwoven Belgian Linen Tote" />
+                <input type="text" id="input-title" required placeholder="e.g. 2026–2027 Deep Focus Digital Planner" />
               </div>
               <div>
                 <div class="label-row">
-                  <label for="input-sku">SKU Code *</label>
-                  <button type="button" id="btn-auto-sku" class="btn-link">Auto-generate</button>
+                  <label for="input-id">Product ID *</label>
+                  <button type="button" id="btn-auto-id" class="btn-link">Auto-generate</button>
                 </div>
-                <input type="text" id="input-sku" required placeholder="CL-LIN-004" style="text-transform:uppercase;" />
+                <input type="text" id="input-id" required placeholder="deep-focus-planner" />
               </div>
             </div>
 
             <div class="grid-2">
               <div>
-                <label for="input-category">Category</label>
+                <label for="input-category">Storefront Category (matches your tabs)</label>
                 <select id="input-category">
-                  <option value="Wall Art &amp; Canvas">Wall Art &amp; Canvas</option>
-                  <option value="Linen Apparel &amp; Bags">Linen Apparel &amp; Bags</option>
-                  <option value="Home &amp; Table Linen">Home &amp; Table Linen</option>
-                  <option value="Digital Downloads">Digital Downloads</option>
-                  <option value="Custom Commissions">Custom Commissions</option>
+                  <option value="planners">Minimalist Planners</option>
+                  <option value="study">Study Toolkits</option>
+                  <option value="montessori">Montessori Essentials</option>
                 </select>
               </div>
               <div>
@@ -870,79 +451,74 @@
                 <select id="input-status">
                   <option value="Published">Published (Live on Store)</option>
                   <option value="Draft">Draft (Hidden)</option>
-                  <option value="Out of Stock">Out of Stock</option>
                 </select>
               </div>
             </div>
 
+            <div class="grid-2">
+              <div>
+                <label for="input-tag">Corner Badge Tag</label>
+                <input type="text" id="input-tag" placeholder="e.g. Bestseller, Student Favorite, Ages 2–6" />
+              </div>
+              <div>
+                <label for="input-short-desc">Short Card Summary</label>
+                <input type="text" id="input-short-desc" maxlength="140" placeholder="e.g. Hyperlinked spreads for GoodNotes & Notability" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Pricing & Cashfree Link -->
+          <div class="card stack" style="gap:14px;">
+            <div class="form-section-title">
+              <span class="section-dot">3</span>
+              <h3 style="font-size:1.02rem;">Pricing (INR &amp; USD) &amp; Cashfree Checkout</h3>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="input-price-inr">Price in INR (&#8377;) *</label>
+                <input type="number" id="input-price-inr" min="0" step="1" required placeholder="499" />
+              </div>
+              <div>
+                <label for="input-price-usd">Price in USD ($) *</label>
+                <input type="number" id="input-price-usd" min="0" step="1" required placeholder="9" />
+              </div>
+            </div>
+
             <div>
-              <label for="input-tagline">Short Tagline / Subtitle</label>
-              <input type="text" id="input-tagline" maxlength="90" placeholder="e.g. Heavyweight unbleached flax linen with reinforced straps" />
+              <label for="input-checkout-url">Cashfree Checkout Payment Link *</label>
+              <input type="url" id="input-checkout-url" required placeholder="https://payments.cashfree.com/forms/..." />
+              <p class="text-xs text-muted mt-1">Used for the <strong>Buy Now — Instant Download</strong> button and Bag Checkout on your live site.</p>
             </div>
           </div>
 
-          <!-- Step 3 -->
-          <div class="card">
-            <div class="form-section-head">
-              <div class="form-section-title">
-                <span class="section-dot">3</span>
-                <h3 style="font-size:1.02rem;">Pricing &amp; Inventory</h3>
-              </div>
-              <span id="discount-calc-pill" class="badge badge-terra hidden">0% OFF</span>
-            </div>
-
-            <div class="grid-4">
-              <div>
-                <label for="input-price">Price (&#8377;) *</label>
-                <input type="number" id="input-price" min="0" step="1" required placeholder="1850" />
-              </div>
-              <div>
-                <label for="input-mrp">Compare MRP (&#8377;)</label>
-                <input type="number" id="input-mrp" min="0" step="1" placeholder="2200" />
-              </div>
-              <div>
-                <label for="input-stock">Stock Qty *</label>
-                <input type="number" id="input-stock" min="0" step="1" value="12" />
-              </div>
-              <div>
-                <label for="input-low-stock">Low-Stock Alert</label>
-                <input type="number" id="input-low-stock" min="0" step="1" value="5" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 4 -->
+          <!-- Step 4: Overview & Digital Specs -->
           <div class="card stack" style="gap:14px;">
             <div class="form-section-title">
               <span class="section-dot">4</span>
-              <h3 style="font-size:1.02rem;">Specifications, Variants &amp; Description</h3>
+              <h3 style="font-size:1.02rem;">Full Overview &amp; Digital Specifications</h3>
             </div>
 
             <div>
-              <label for="input-material">Material &amp; Weight (GSM / Canvas Spec)</label>
-              <input type="text" id="input-material" placeholder="e.g. 100% Belgian Flax Linen · 240 GSM · Pre-washed" />
+              <label for="input-full-desc">What's Included / Full Product Overview</label>
+              <textarea id="input-full-desc" rows="3" placeholder="Describe pages, tabs, compatibility, and what the buyer receives..."></textarea>
             </div>
 
             <div>
-              <label>Available Sizes / Variants</label>
-              <div class="chips-wrap" id="preset-variants">
-                <button type="button" data-variant="12×16 in" class="preset-var-btn chip-btn">+ 12×16 in</button>
-                <button type="button" data-variant="18×24 in" class="preset-var-btn chip-btn">+ 18×24 in</button>
-                <button type="button" data-variant="24×36 in" class="preset-var-btn chip-btn">+ 24×36 in</button>
-                <button type="button" data-variant="Standard" class="preset-var-btn chip-btn">+ Standard</button>
-                <button type="button" data-variant="Natural Oatmeal" class="preset-var-btn chip-btn">+ Natural Oatmeal</button>
-                <button type="button" data-variant="Sage" class="preset-var-btn chip-btn">+ Sage</button>
+              <label>Format &amp; Specifications Checklist (shown in Details Modal)</label>
+              <div class="chips-wrap" id="preset-specs">
+                <button type="button" data-spec="Hyperlinked PDF (120+ Pages)" class="preset-spec-btn chip-btn">+ Hyperlinked PDF</button>
+                <button type="button" data-spec="GoodNotes &amp; Notability Ready" class="preset-spec-btn chip-btn">+ GoodNotes &amp; Notability</button>
+                <button type="button" data-spec="300 DPI A4 &amp; US Letter Print" class="preset-spec-btn chip-btn">+ 300 DPI Print</button>
+                <button type="button" data-spec="Instant Digital Download" class="preset-spec-btn chip-btn">+ Instant Download</button>
+                <button type="button" data-spec="Lifetime File Updates" class="preset-spec-btn chip-btn">+ Lifetime Updates</button>
+                <button type="button" data-spec="Ready for Home Lamination" class="preset-spec-btn chip-btn">+ Home Lamination</button>
               </div>
               <div class="inline-add">
-                <input type="text" id="input-custom-variant" placeholder="Add custom size or color..." />
-                <button type="button" id="btn-add-variant" class="btn btn-sm">Add</button>
+                <input type="text" id="input-custom-spec" placeholder="Add custom spec (e.g. 40+ Study Templates)..." />
+                <button type="button" id="btn-add-spec" class="btn btn-sm">Add</button>
               </div>
-              <div id="selected-variants-list" class="chips-wrap mt-2"></div>
-            </div>
-
-            <div>
-              <label for="input-description">Full Description &amp; Care Notes</label>
-              <textarea id="input-description" rows="3" placeholder="Describe craftsmanship, texture, framing or washing care..."></textarea>
+              <div id="selected-specs-list" class="chips-wrap mt-2"></div>
             </div>
           </div>
 
@@ -957,47 +533,49 @@
           </div>
         </form>
 
-        <!-- Live Preview Column -->
+        <!-- Live Storefront Preview -->
         <aside class="sticky-aside stack">
           <div class="card">
             <div class="form-section-head" style="margin-bottom:0;">
-              <span class="text-xs text-muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Live Storefront Preview</span>
-              <span id="preview-status-pill" class="badge badge-sage">Published</span>
+              <span class="text-xs text-muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Live Storefront Card Preview</span>
+              <span id="preview-status-pill" class="badge badge-olive">Published</span>
             </div>
 
             <div class="preview-box">
               <div class="preview-media">
+                <span id="preview-tag" class="preview-tag">New</span>
                 <img id="preview-img" src="" alt="Preview" class="hidden" />
-                <div id="preview-img-placeholder" class="text-xs text-muted" style="text-align:center; padding:24px;">
-                  Product image appears here
+                <div id="preview-fallback" class="mini-sheet">
+                  <div id="preview-sheet-title" class="mini-sheet-title">Weekly Focus</div>
+                  <div>
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar" style="width:82%;"></div>
+                    <div class="mini-bar" style="width:60%;"></div>
+                  </div>
+                  <div style="font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-500); font-family:Georgia,serif; font-weight:700;">Canvas &amp; Linen</div>
                 </div>
-                <span id="preview-discount-badge" class="preview-badge-left hidden"></span>
-                <span id="preview-category-badge" class="preview-badge-right">Wall Art &amp; Canvas</span>
               </div>
 
               <div class="preview-body">
-                <div>
-                  <p id="preview-sku" class="text-xs text-muted" style="font-family:monospace;">SKU: CL-NEW-001</p>
-                  <h4 id="preview-title" style="font-size:1.1rem; margin-top:2px;">Untitled Product</h4>
-                </div>
-                <p id="preview-tagline" class="text-xs text-muted">Add a short tagline to highlight texture, weave, or craftsmanship.</p>
-                <div id="preview-variants-wrap" class="chips-wrap hidden" style="margin-bottom:0;"></div>
+                <div id="preview-cat" class="preview-cat">Minimalist Planner</div>
+                <h4 id="preview-title" style="font-size:1.25rem; line-height:1.2;">Untitled Digital Edition</h4>
+                <p id="preview-short-desc" class="text-xs text-muted">Add a short summary describing what makes this edition calm and structured.</p>
+                <div id="preview-specs-wrap" class="chips-wrap hidden" style="margin-bottom:0;"></div>
                 <div class="preview-footer">
                   <div>
-                    <span id="preview-price" class="price-now">&#8377;0</span>
-                    <span id="preview-mrp" class="price-old hidden">&#8377;0</span>
+                    <span id="preview-price-inr" class="price-now">&#8377;0</span>
+                    <span id="preview-price-usd" class="text-xs text-muted" style="margin-left:6px;">/ $0</span>
                   </div>
-                  <span id="preview-stock" class="text-xs" style="font-weight:600; color:var(--sage-700);">12 in stock</span>
+                  <span id="preview-link-status" class="badge">No Cashfree link</span>
                 </div>
-                <p id="preview-material" class="text-xs text-muted hidden" style="background:var(--linen-50); padding:6px 10px; border-radius:8px; border:1px solid var(--linen-200);"></p>
               </div>
             </div>
           </div>
 
           <div class="card-soft">
-            <p style="font-weight:700;">Private Owner Auto-Publish</p>
+            <p style="font-weight:700;">100% Private &amp; Automatic</p>
             <p class="mt-1">
-              When unlocked with your GitHub Token, clicking <strong>Save &amp; Publish to Live Site</strong> uploads your photo and updates <code>products.json</code> in your repo automatically.
+              Your GitHub token stays only on your device. Clicking <strong>Save &amp; Publish to Live Site</strong> updates <code>products.json</code> and uploads your cover image so your storefront updates automatically.
             </p>
           </div>
         </aside>
@@ -1007,44 +585,35 @@
     <!-- ==================== VIEW 2: CATALOG ==================== -->
     <section id="view-catalog" class="stack hidden">
       <div class="kpi-grid">
-        <div class="card"><p class="text-xs text-muted">Total Products</p><p id="kpi-total" class="kpi-val">0</p></div>
-        <div class="card"><p class="text-xs text-muted">Published Live</p><p id="kpi-published" class="kpi-val" style="color:var(--sage-600);">0</p></div>
-        <div class="card"><p class="text-xs text-muted">Low / Out of Stock</p><p id="kpi-low-stock" class="kpi-val" style="color:var(--terra-600);">0</p></div>
-        <div class="card"><p class="text-xs text-muted">Inventory Value</p><p id="kpi-value" class="kpi-val">&#8377;0</p></div>
+        <div class="card"><p class="text-xs text-muted">Total Digital Editions</p><p id="kpi-total" class="kpi-val">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Published Live</p><p id="kpi-published" class="kpi-val" style="color:var(--olive-600);">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Cashfree Linked</p><p id="kpi-linked" class="kpi-val" style="color:var(--clay-600);">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Avg Price (INR)</p><p id="kpi-avg" class="kpi-val">&#8377;0</p></div>
       </div>
 
       <div class="card filter-bar">
         <div class="filter-inputs">
-          <input type="text" id="filter-search" placeholder="Search title, SKU, material..." />
+          <input type="text" id="filter-search" placeholder="Search title, tag, specs..." />
           <select id="filter-category">
             <option value="ALL">All Categories</option>
-            <option value="Wall Art &amp; Canvas">Wall Art &amp; Canvas</option>
-            <option value="Linen Apparel &amp; Bags">Linen Apparel &amp; Bags</option>
-            <option value="Home &amp; Table Linen">Home &amp; Table Linen</option>
-            <option value="Digital Downloads">Digital Downloads</option>
-            <option value="Custom Commissions">Custom Commissions</option>
+            <option value="planners">Minimalist Planners</option>
+            <option value="study">Study Toolkits</option>
+            <option value="montessori">Montessori Essentials</option>
           </select>
           <select id="filter-status">
             <option value="ALL">All Statuses</option>
             <option value="Published">Published</option>
             <option value="Draft">Draft</option>
-            <option value="Out of Stock">Out of Stock</option>
-          </select>
-          <select id="filter-sort">
-            <option value="newest">Newest First</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="stock-asc">Stock: Low to High</option>
           </select>
         </div>
-        <button type="button" id="btn-go-add" class="btn btn-primary btn-sm">+ New Product</button>
+        <button type="button" id="btn-go-add" class="btn btn-primary btn-sm">+ New Edition</button>
       </div>
 
       <div id="catalog-grid" class="catalog-grid"></div>
 
       <div id="catalog-empty" class="card hidden" style="text-align:center; padding:40px;">
-        <h3>No matching products</h3>
-        <p class="text-sm text-muted mt-1">Try clearing your filters or add a new product to your Canvas &amp; Linen catalog.</p>
+        <h3>No matching digital editions</h3>
+        <p class="text-sm text-muted mt-1">Clear your filters or add a new planner, toolkit, or Montessori kit.</p>
       </div>
     </section>
 
@@ -1063,20 +632,11 @@
             <button type="button" id="btn-copy-json" class="btn btn-sm btn-full">Copy JSON to Clipboard</button>
           </div>
 
-          <div class="card-soft stack" style="gap:10px;">
-            <div class="label-row">
-              <h3 style="font-size:0.95rem;">One-Time <code>index.html</code> Auto-Loader</h3>
-              <button type="button" id="btn-copy-loader" class="btn-link">Copy Snippet</button>
-            </div>
-            <p class="text-xs">Paste this once into your <code>index.html</code> so every product you publish here appears automatically on your live website:</p>
-            <pre id="loader-snippet-code" class="code-box"></pre>
-          </div>
-
           <div class="card stack" style="gap:10px;">
             <h3 style="font-size:0.95rem;">Import Existing <code>products.json</code></h3>
             <label class="dropzone" style="margin-bottom:0; padding:14px;">
               <input type="file" id="input-import-json" accept=".json,application/json" class="sr-only" />
-              <span class="text-xs" style="font-weight:600; color:var(--sage-700);">Choose products.json file</span>
+              <span class="text-xs" style="font-weight:600; color:var(--olive-700);">Choose products.json file</span>
             </label>
           </div>
         </div>
@@ -1085,7 +645,7 @@
           <div class="steps-header" style="margin-bottom:0;">
             <div>
               <h3 style="font-size:1rem;">Live <code>products.json</code> Output</h3>
-              <p class="text-xs text-muted">Automatically formatted for your storefront</p>
+              <p class="text-xs text-muted">Formatted 1-to-1 for your Canvas &amp; Linen Studio <code>index.html</code></p>
             </div>
             <span id="json-item-count" class="badge">3 items</span>
           </div>
@@ -1100,8 +660,8 @@
   <div id="delete-modal" class="overlay modal-dark hidden">
     <div class="auth-card stack" style="max-width:380px; gap:14px;">
       <div>
-        <h3>Delete product?</h3>
-        <p class="text-xs text-muted mt-1">This removes <strong id="delete-modal-name"></strong> from your catalog.</p>
+        <h3>Delete digital edition?</h3>
+        <p class="text-xs text-muted mt-1">This removes <strong id="delete-modal-name"></strong> from your catalog and live site.</p>
       </div>
       <div class="action-group" style="justify-content:flex-end;">
         <button type="button" id="btn-cancel-delete" class="btn btn-sm">Cancel</button>
@@ -1110,90 +670,75 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast"><span id="toast-message">Saved</span></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'canvas_and_linen_catalog_v1';
+      const STORAGE_KEY = 'canvas_and_linen_digital_catalog_v2';
       const AUTH_STORAGE_KEY = 'canvas_and_linen_gh_auth_v1';
+
+      const CATEGORY_LABELS = {
+        planners: 'Minimalist Planner',
+        study: 'Study Toolkit',
+        montessori: 'Montessori Essentials'
+      };
 
       const DEFAULT_PRODUCTS = [
         {
-          id: 'prod-101',
-          title: 'Oatmeal Woven Linen Studio Tote',
-          sku: 'CL-BAG-001',
-          category: 'Linen Apparel & Bags',
+          id: 'all-in-one-planner',
+          category: 'planners',
+          categoryLabel: 'Minimalist Planner',
+          tag: 'Bestseller',
           status: 'Published',
-          tagline: 'Unbleached heavyweight Belgian flax linen with wide shoulder straps',
-          price: 1650,
-          mrp: 1950,
-          stock: 18,
-          lowStockThreshold: 5,
-          material: '100% Belgian Flax Linen · 260 GSM',
-          variants: ['Standard', 'Natural Oatmeal'],
-          description: 'Hand-stitched studio carryall crafted from pre-washed oatmeal linen.',
-          image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23F3EFE8%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%2275%22%20width%3D%22140%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%23B5A692%22%20opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22135%22%20r%3D%2232%22%20fill%3D%22%23B5A692%22%20opacity%3D%220.45%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2218%22%20fill%3D%22%233D352C%22%3ELinen%20Studio%20Tote%3C/text%3E%0A%20%20%20%20%3C/svg%3E',
-          imagePath: 'images/oatmeal-linen-tote.jpg',
-          downloadFile: '',
+          title: '2026–2027 Deep Focus Digital Planner',
+          shortDesc: 'Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.',
+          fullDesc: 'A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.',
+          specs: ['Hyperlinked PDF (120+ Pages)', 'GoodNotes & Notability', 'Instant Download'],
+          priceINR: 499,
+          priceUSD: 9,
+          sheetTitle: 'Weekly Focus',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-1',
           updatedAt: '2026-12-03T10:00:00Z'
         },
         {
-          id: 'prod-102',
-          title: 'Botanical Study on Raw Linen Canvas',
-          sku: 'CL-ART-002',
-          category: 'Wall Art & Canvas',
+          id: 'academic-study-toolkit',
+          category: 'study',
+          categoryLabel: 'Study Toolkit',
+          tag: 'Student Favorite',
           status: 'Published',
-          tagline: 'Original acrylic botanicals painted on gallery-wrapped raw linen',
-          price: 4200,
-          mrp: 4800,
-          stock: 3,
-          lowStockThreshold: 5,
-          material: 'Archival Raw Linen · 380 GSM · Pinewood Frame',
-          variants: ['12×16 in', '18×24 in'],
-          description: 'Warm terracotta, sage, and charcoal botanical leaves painted directly onto unprimed raw linen canvas.',
-          image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23F2F6F3%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%2275%22%20width%3D%22140%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%234A6B53%22%20opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22135%22%20r%3D%2232%22%20fill%3D%22%234A6B53%22%20opacity%3D%220.45%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2218%22%20fill%3D%22%233D352C%22%3ERaw%20Linen%20Canvas%3C/text%3E%0A%20%20%20%20%3C/svg%3E',
-          imagePath: 'images/botanical-raw-canvas.jpg',
-          downloadFile: '',
+          title: 'The Academic Mastery & Exam Toolkit',
+          shortDesc: 'Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.',
+          fullDesc: 'Built for college students and competitive exam aspirants. Includes 40+ modular study templates.',
+          specs: ['Interactive + Printable A4/US Letter PDF', '300 DPI Crisp Print', 'Lifetime Updates'],
+          priceINR: 399,
+          priceUSD: 7,
+          sheetTitle: 'Spaced Repetition',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-2',
           updatedAt: '2026-12-03T09:30:00Z'
         },
         {
-          id: 'prod-103',
-          title: 'Sage & Cream Linen Table Runner Set',
-          sku: 'CL-HOM-003',
-          category: 'Home & Table Linen',
+          id: 'montessori-sandpaper-cards',
+          category: 'montessori',
+          categoryLabel: 'Montessori Essentials',
+          tag: 'Ages 2–6',
           status: 'Published',
-          tagline: 'Stonewashed dining runner paired with 4 matching mitered napkins',
-          price: 2450,
-          mrp: 0,
-          stock: 11,
-          lowStockThreshold: 4,
-          material: '100% European Flax · 190 GSM · Stonewashed',
-          variants: ['Standard', 'Sage', 'Natural Oatmeal'],
-          description: 'Softly draped sage green table runner and cream napkins finished with classic mitered corners.',
-          image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23FDF5F2%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%2275%22%20width%3D%22140%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%23C97A57%22%20opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22135%22%20r%3D%2232%22%20fill%3D%22%23C97A57%22%20opacity%3D%220.45%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2218%22%20fill%3D%22%233D352C%22%3ETable%20Runner%20Set%3C/text%3E%0A%20%20%20%20%3C/svg%3E',
-          imagePath: 'images/sage-linen-table-set.jpg',
-          downloadFile: 'downloads/linen-care-guide.pdf',
-          updatedAt: '2026-12-02T16:15:00Z'
+          title: 'Montessori Nomenclature & Phonics Kit',
+          shortDesc: '120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.',
+          fullDesc: 'Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.',
+          specs: ['Printable PDF Bundle (A4 & Letter)', 'Ready for Home Lamination', 'Instant Access'],
+          priceINR: 449,
+          priceUSD: 8,
+          sheetTitle: '3-Part Cards',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-3',
+          updatedAt: '2026-12-03T09:00:00Z'
         }
       ];
-
-      const LOADER_SNIPPET = `<div id="products-grid" class="grid"></div>
-<script>
-fetch('./products.json?v=' + Date.now())
-  .then(r => r.json())
-  .then(data => {
-    const grid = document.getElementById('products-grid');
-    const live = (data.products || []).filter(p => p.status === 'Published');
-    grid.innerHTML = live.map(p => \`
-      <article class="product-card">
-        <img src="\${p.image}" alt="\${p.title}" />
-        <h3>\${p.title}</h3>
-        <p>\${p.tagline || ''}</p>
-        <strong>₹\${Number(p.price_inr).toLocaleString('en-IN')}</strong>
-      </article>\`).join('');
-  });
-<\/script>`;
 
       let products = loadProducts();
       let ghAuth = loadAuth();
@@ -1201,7 +746,7 @@ fetch('./products.json?v=' + Date.now())
       let pendingDeleteId = null;
       let currentImageData = '';
       let currentImageExt = 'jpg';
-      let currentVariants = [];
+      let currentSpecs = [];
       let toastTimer = null;
 
       const els = {
@@ -1249,47 +794,43 @@ fetch('./products.json?v=' + Date.now())
         btnChangeImage: document.getElementById('btn-change-image'),
         btnRemoveImage: document.getElementById('btn-remove-image'),
         inputImagePath: document.getElementById('input-image-path'),
-        inputDownloadFile: document.getElementById('input-download-file'),
+        inputSheetTitle: document.getElementById('input-sheet-title'),
         inputTitle: document.getElementById('input-title'),
-        inputSku: document.getElementById('input-sku'),
-        btnAutoSku: document.getElementById('btn-auto-sku'),
+        inputId: document.getElementById('input-id'),
+        btnAutoId: document.getElementById('btn-auto-id'),
         inputCategory: document.getElementById('input-category'),
         inputStatus: document.getElementById('input-status'),
-        inputTagline: document.getElementById('input-tagline'),
-        inputPrice: document.getElementById('input-price'),
-        inputMrp: document.getElementById('input-mrp'),
-        inputStock: document.getElementById('input-stock'),
-        inputLowStock: document.getElementById('input-low-stock'),
-        discountCalcPill: document.getElementById('discount-calc-pill'),
-        inputMaterial: document.getElementById('input-material'),
-        inputCustomVariant: document.getElementById('input-custom-variant'),
-        btnAddVariant: document.getElementById('btn-add-variant'),
-        selectedVariantsList: document.getElementById('selected-variants-list'),
-        inputDescription: document.getElementById('input-description'),
+        inputTag: document.getElementById('input-tag'),
+        inputShortDesc: document.getElementById('input-short-desc'),
+        inputPriceInr: document.getElementById('input-price-inr'),
+        inputPriceUsd: document.getElementById('input-price-usd'),
+        inputCheckoutUrl: document.getElementById('input-checkout-url'),
+        inputFullDesc: document.getElementById('input-full-desc'),
+        inputCustomSpec: document.getElementById('input-custom-spec'),
+        btnAddSpec: document.getElementById('btn-add-spec'),
+        selectedSpecsList: document.getElementById('selected-specs-list'),
         btnResetForm: document.getElementById('btn-reset-form'),
         btnSaveDraft: document.getElementById('btn-save-draft'),
         submitBtnLabel: document.getElementById('submit-btn-label'),
         previewStatusPill: document.getElementById('preview-status-pill'),
+        previewTag: document.getElementById('preview-tag'),
         previewImg: document.getElementById('preview-img'),
-        previewImgPlaceholder: document.getElementById('preview-img-placeholder'),
-        previewDiscountBadge: document.getElementById('preview-discount-badge'),
-        previewCategoryBadge: document.getElementById('preview-category-badge'),
-        previewSku: document.getElementById('preview-sku'),
+        previewFallback: document.getElementById('preview-fallback'),
+        previewSheetTitle: document.getElementById('preview-sheet-title'),
+        previewCat: document.getElementById('preview-cat'),
         previewTitle: document.getElementById('preview-title'),
-        previewTagline: document.getElementById('preview-tagline'),
-        previewVariantsWrap: document.getElementById('preview-variants-wrap'),
-        previewPrice: document.getElementById('preview-price'),
-        previewMrp: document.getElementById('preview-mrp'),
-        previewStock: document.getElementById('preview-stock'),
-        previewMaterial: document.getElementById('preview-material'),
+        previewShortDesc: document.getElementById('preview-short-desc'),
+        previewSpecsWrap: document.getElementById('preview-specs-wrap'),
+        previewPriceInr: document.getElementById('preview-price-inr'),
+        previewPriceUsd: document.getElementById('preview-price-usd'),
+        previewLinkStatus: document.getElementById('preview-link-status'),
         kpiTotal: document.getElementById('kpi-total'),
         kpiPublished: document.getElementById('kpi-published'),
-        kpiLowStock: document.getElementById('kpi-low-stock'),
-        kpiValue: document.getElementById('kpi-value'),
+        kpiLinked: document.getElementById('kpi-linked'),
+        kpiAvg: document.getElementById('kpi-avg'),
         filterSearch: document.getElementById('filter-search'),
         filterCategory: document.getElementById('filter-category'),
         filterStatus: document.getElementById('filter-status'),
-        filterSort: document.getElementById('filter-sort'),
         btnGoAdd: document.getElementById('btn-go-add'),
         catalogGrid: document.getElementById('catalog-grid'),
         catalogEmpty: document.getElementById('catalog-empty'),
@@ -1297,8 +838,6 @@ fetch('./products.json?v=' + Date.now())
         btnDownloadJson: document.getElementById('btn-download-json'),
         btnDownloadCsv: document.getElementById('btn-download-csv'),
         btnCopyJson: document.getElementById('btn-copy-json'),
-        btnCopyLoader: document.getElementById('btn-copy-loader'),
-        loaderSnippetCode: document.getElementById('loader-snippet-code'),
         inputImportJson: document.getElementById('input-import-json'),
         jsonItemCount: document.getElementById('json-item-count'),
         jsonPreviewCode: document.getElementById('json-preview-code'),
@@ -1341,7 +880,7 @@ fetch('./products.json?v=' + Date.now())
       function updateConnectionUI() {
         if (ghAuth && ghAuth.token) {
           els.connectionBadge.textContent = 'Live Connected';
-          els.connectionBadge.className = 'badge badge-sage';
+          els.connectionBadge.className = 'badge badge-olive';
           els.headerRepoLabel.textContent = `${ghAuth.repo} (${ghAuth.branch}) · Auto-Publish Active`;
           els.btnPullGithub.classList.remove('hidden');
           els.lockBtnText.textContent = 'Lock Studio';
@@ -1349,30 +888,19 @@ fetch('./products.json?v=' + Date.now())
         } else {
           els.connectionBadge.textContent = 'Demo Mode';
           els.connectionBadge.className = 'badge';
-          els.headerRepoLabel.textContent = 'Amazing02sketch / canvas-and-Linen · Local Preview';
+          els.headerRepoLabel.textContent = 'Digital Editions · Local Preview';
           els.btnPullGithub.classList.add('hidden');
           els.lockBtnText.textContent = 'Connect Token';
         }
       }
 
       function persistProducts() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch (e) {}
         els.navCount.textContent = String(products.length);
       }
 
-      function formatINR(num) {
-        return '₹' + (Number(num) || 0).toLocaleString('en-IN');
-      }
-
       function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
       function showToast(msg) {
@@ -1422,11 +950,7 @@ fetch('./products.json?v=' + Date.now())
         if (sha) body.sha = sha;
         const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
           method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
           body: JSON.stringify(body)
         });
         if (!res.ok) {
@@ -1443,7 +967,7 @@ fetch('./products.json?v=' + Date.now())
             headers: { Authorization: `Bearer ${ghAuth.token}`, Accept: 'application/vnd.github+json' }
           });
           if (res.status === 404) {
-            if (!silent) showToast('No products.json in repo yet — ready to create it');
+            if (!silent) showToast('No products.json yet — publish your first edition to create it');
             return;
           }
           if (!res.ok) throw new Error(`Sync failed (${res.status})`);
@@ -1451,30 +975,35 @@ fetch('./products.json?v=' + Date.now())
           const parsed = JSON.parse(fromBase64Unicode(data.content));
           const list = Array.isArray(parsed) ? parsed : parsed.products;
           if (Array.isArray(list)) {
-            products = list.map((item, i) => ({
-              id: item.id || 'prod-gh-' + i,
-              sku: item.sku || 'CL-' + (i + 1),
-              title: item.title || 'Untitled',
-              category: item.category || 'Wall Art & Canvas',
-              status: item.status || 'Published',
-              tagline: item.tagline || '',
-              price: Number(item.price_inr ?? item.price) || 0,
-              mrp: Number(item.mrp_inr ?? item.mrp) || 0,
-              stock: Number(item.stock) || 0,
-              lowStockThreshold: Number(item.lowStockThreshold) || 5,
-              material: item.material || '',
-              variants: Array.isArray(item.variants) ? item.variants : [],
-              description: item.description || '',
-              image: item.image && !item.image.startsWith('http') && !item.image.startsWith('data:')
-                ? `https://raw.githubusercontent.com/${ghAuth.repo}/${ghAuth.branch}/${item.image}`
-                : (item.image || ''),
-              imagePath: item.image || '',
-              downloadFile: item.download_file || '',
-              updatedAt: item.updated_at || new Date().toISOString()
-            }));
+            products = list.map((item, i) => {
+              const cat = ['planners', 'study', 'montessori'].includes(item.category) ? item.category : 'planners';
+              const specsArr = Array.isArray(item.specs)
+                ? item.specs
+                : String(item.specs || 'Instant PDF Download').split('|').map((s) => s.trim()).filter(Boolean);
+              return {
+                id: item.id || 'edition-' + (i + 1),
+                category: cat,
+                categoryLabel: item.categoryLabel || CATEGORY_LABELS[cat],
+                tag: item.tag || 'New',
+                status: item.status || 'Published',
+                title: item.title || 'Untitled Edition',
+                shortDesc: item.shortDesc || item.tagline || '',
+                fullDesc: item.fullDesc || item.description || '',
+                specs: specsArr,
+                priceINR: Number(item.priceINR ?? item.price_inr ?? item.price) || 0,
+                priceUSD: Number(item.priceUSD ?? item.price_usd) || 0,
+                sheetTitle: item.sheetTitle || item.title || 'Studio Edition',
+                image: item.image && !item.image.startsWith('http') && !item.image.startsWith('data:')
+                  ? `https://raw.githubusercontent.com/${ghAuth.repo}/${ghAuth.branch}/${item.image}`
+                  : (item.image || ''),
+                imagePath: item.image || '',
+                checkoutUrl: item.checkoutUrl || item.checkout_url || '',
+                updatedAt: item.updated_at || new Date().toISOString()
+              };
+            });
             persistProducts();
             renderCatalog();
-            if (!silent) showToast(`Synced ${products.length} products from GitHub`);
+            if (!silent) showToast(`Synced ${products.length} editions from GitHub`);
           }
         } catch (err) {
           if (!silent) showToast(err.message || 'Could not sync from GitHub');
@@ -1486,14 +1015,7 @@ fetch('./products.json?v=' + Date.now())
           showToast('Saved locally (connect GitHub token to publish live)');
           return false;
         }
-        await ghPutFile(
-          ghAuth.repo,
-          ghAuth.branch,
-          'products.json',
-          toBase64Unicode(getExportPayload()),
-          commitMsg || 'Update products.json via Owner Studio',
-          ghAuth.token
-        );
+        await ghPutFile(ghAuth.repo, ghAuth.branch, 'products.json', toBase64Unicode(getExportPayload()), commitMsg || 'Update products.json via Owner Portal', ghAuth.token);
         return true;
       }
 
@@ -1504,58 +1026,41 @@ fetch('./products.json?v=' + Date.now())
         const token = els.authToken.value.trim();
         els.authError.classList.add('hidden');
         els.authBtnLabel.textContent = 'Verifying...';
-
         try {
           const res = await fetch(`https://api.github.com/repos/${repo}`, {
             headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
           });
           if (!res.ok) throw new Error('Invalid token or repository not found.');
           const info = await res.json();
-          if (!info.permissions || !info.permissions.push) {
-            throw new Error('This token does not have Write/Push permission for this repo.');
-          }
+          if (!info.permissions || !info.permissions.push) throw new Error('Token needs Contents: Read and write permission.');
           saveAuth({ repo, branch, token });
           els.authToken.value = '';
           showToast('Studio unlocked & connected to GitHub');
           await pullFromGitHub(true);
         } catch (err) {
-          const msg = err.message === 'Load failed' || err.message === 'Failed to fetch'
-            ? 'Network blocked by _headers CSP: allow https://api.github.com in connect-src.'
-            : (err.message || 'Verification failed.');
-          els.authError.textContent = msg;
+          els.authError.textContent = err.message || 'Verification failed.';
           els.authError.classList.remove('hidden');
         } finally {
           els.authBtnLabel.textContent = 'Verify & Unlock Studio';
         }
       });
 
-      els.btnDemoMode.addEventListener('click', () => {
-        els.authOverlay.classList.add('hidden');
-        updateConnectionUI();
-      });
-
+      els.btnDemoMode.addEventListener('click', () => { els.authOverlay.classList.add('hidden'); updateConnectionUI(); });
       els.btnLockStudio.addEventListener('click', () => {
-        if (ghAuth && ghAuth.token) {
-          saveAuth(null);
-          showToast('Studio locked — token cleared from browser');
-        }
+        if (ghAuth && ghAuth.token) { saveAuth(null); showToast('Studio locked — token cleared'); }
         els.authOverlay.classList.remove('hidden');
       });
-
       els.btnPullGithub.addEventListener('click', () => pullFromGitHub(false));
 
       function handleImageFile(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select a valid image file.');
-          return;
-        }
+        if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.'); return; }
         const extMatch = file.name.split('.').pop().toLowerCase();
         currentImageExt = ['jpg', 'jpeg', 'png', 'webp'].includes(extMatch) ? extMatch : 'jpg';
         const reader = new FileReader();
         reader.onload = function (ev) {
           currentImageData = ev.target.result;
           if (!els.inputImagePath.value.trim()) {
-            const slug = (els.inputSku.value.trim() || 'product-' + Date.now()).toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+            const slug = (els.inputId.value.trim() || 'edition-' + Date.now()).toLowerCase().replace(/[^a-z0-9-_]/g, '-');
             els.inputImagePath.value = `images/${slug}.${currentImageExt}`;
           }
           updateImageDropzoneUI(file.name);
@@ -1570,7 +1075,7 @@ fetch('./products.json?v=' + Date.now())
           els.dropzoneEmpty.classList.add('hidden');
           els.dropzonePreviewWrap.classList.remove('hidden');
           els.dropzonePreviewImg.src = src;
-          els.dropzoneFileName.textContent = labelText || 'Linked image';
+          els.dropzoneFileName.textContent = labelText || 'Linked cover';
         } else {
           els.dropzoneEmpty.classList.remove('hidden');
           els.dropzonePreviewWrap.classList.add('hidden');
@@ -1578,124 +1083,92 @@ fetch('./products.json?v=' + Date.now())
         }
       }
 
-      function addVariant(val) {
+      function addSpec(val) {
         const clean = val.trim();
-        if (!clean || currentVariants.includes(clean)) return;
-        currentVariants.push(clean);
-        renderVariantChips();
+        if (!clean || currentSpecs.includes(clean)) return;
+        currentSpecs.push(clean);
+        renderSpecChips();
         updatePreviewAndSteps();
       }
 
-      function removeVariant(val) {
-        currentVariants = currentVariants.filter((v) => v !== val);
-        renderVariantChips();
+      function removeSpec(val) {
+        currentSpecs = currentSpecs.filter((s) => s !== val);
+        renderSpecChips();
         updatePreviewAndSteps();
       }
 
-      function renderVariantChips() {
-        els.selectedVariantsList.innerHTML = '';
-        currentVariants.forEach((v) => {
+      function renderSpecChips() {
+        els.selectedSpecsList.innerHTML = '';
+        currentSpecs.forEach((s) => {
           const chip = document.createElement('span');
           chip.className = 'chip-selected';
-          chip.innerHTML = `${escapeHtml(v)} <button type="button" aria-label="Remove ${escapeHtml(v)}">&times;</button>`;
-          chip.querySelector('button').addEventListener('click', () => removeVariant(v));
-          els.selectedVariantsList.appendChild(chip);
+          chip.innerHTML = `${escapeHtml(s)} <button type="button" aria-label="Remove">&times;</button>`;
+          chip.querySelector('button').addEventListener('click', () => removeSpec(s));
+          els.selectedSpecsList.appendChild(chip);
         });
       }
 
-      function generateSku() {
-        const catMap = {
-          'Wall Art & Canvas': 'ART',
-          'Linen Apparel & Bags': 'BAG',
-          'Home & Table Linen': 'HOM',
-          'Digital Downloads': 'DIG',
-          'Custom Commissions': 'CUS'
-        };
-        const prefix = catMap[els.inputCategory.value] || 'GEN';
-        const num = String(products.length + 1).padStart(3, '0');
-        els.inputSku.value = `CL-${prefix}-${num}`;
+      function generateId() {
+        const titleSlug = els.inputTitle.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        els.inputId.value = titleSlug || `studio-edition-${products.length + 1}`;
         updatePreviewAndSteps();
       }
 
       function updatePreviewAndSteps() {
         const title = els.inputTitle.value.trim();
-        const sku = els.inputSku.value.trim().toUpperCase();
-        const category = els.inputCategory.value;
+        const idVal = els.inputId.value.trim();
+        const cat = els.inputCategory.value;
         const status = els.inputStatus.value;
-        const tagline = els.inputTagline.value.trim();
-        const price = Number(els.inputPrice.value) || 0;
-        const mrp = Number(els.inputMrp.value) || 0;
-        const stock = Math.max(0, Number(els.inputStock.value) || 0);
-        const lowStock = Math.max(0, Number(els.inputLowStock.value) || 0);
-        const material = els.inputMaterial.value.trim();
-        const desc = els.inputDescription.value.trim();
+        const tag = els.inputTag.value.trim();
+        const shortDesc = els.inputShortDesc.value.trim();
+        const fullDesc = els.inputFullDesc.value.trim();
+        const priceINR = Number(els.inputPriceInr.value) || 0;
+        const priceUSD = Number(els.inputPriceUsd.value) || 0;
+        const checkoutUrl = els.inputCheckoutUrl.value.trim();
+        const sheetTitle = els.inputSheetTitle.value.trim();
         const imgSrc = currentImageData || els.inputImagePath.value.trim();
 
-        els.previewTitle.textContent = title || 'Untitled Product';
-        els.previewSku.textContent = 'SKU: ' + (sku || 'CL-NEW-001');
-        els.previewCategoryBadge.textContent = category;
-        els.previewTagline.textContent = tagline || 'Add a short tagline to highlight texture, weave, or craftsmanship.';
-        els.previewPrice.textContent = formatINR(price);
+        els.previewCat.textContent = CATEGORY_LABELS[cat] || 'Digital Edition';
+        els.previewTitle.textContent = title || 'Untitled Digital Edition';
+        els.previewTag.textContent = tag || 'New';
+        els.previewShortDesc.textContent = shortDesc || 'Add a short summary describing what makes this edition calm and structured.';
+        els.previewPriceInr.textContent = '₹' + priceINR.toLocaleString('en-IN');
+        els.previewPriceUsd.textContent = '/ $' + priceUSD;
+        els.previewSheetTitle.textContent = sheetTitle || title || 'Weekly Focus';
 
         els.previewStatusPill.textContent = status;
-        els.previewStatusPill.className = status === 'Published' ? 'badge badge-sage' : (status === 'Draft' ? 'badge' : 'badge badge-terra');
+        els.previewStatusPill.className = status === 'Published' ? 'badge badge-olive' : 'badge';
 
-        if (mrp > price && price > 0) {
-          const pct = Math.round(((mrp - price) / mrp) * 100);
-          els.discountCalcPill.textContent = `${pct}% OFF`;
-          els.discountCalcPill.classList.remove('hidden');
-          els.previewDiscountBadge.textContent = `${pct}% OFF`;
-          els.previewDiscountBadge.classList.remove('hidden');
-          els.previewMrp.textContent = formatINR(mrp);
-          els.previewMrp.classList.remove('hidden');
+        if (checkoutUrl && checkoutUrl.startsWith('http')) {
+          els.previewLinkStatus.textContent = 'Cashfree Linked';
+          els.previewLinkStatus.className = 'badge badge-olive';
         } else {
-          els.discountCalcPill.classList.add('hidden');
-          els.previewDiscountBadge.classList.add('hidden');
-          els.previewMrp.classList.add('hidden');
-        }
-
-        if (status === 'Out of Stock' || stock === 0) {
-          els.previewStock.textContent = 'Out of stock';
-          els.previewStock.style.color = 'var(--terra-600)';
-        } else if (stock <= lowStock) {
-          els.previewStock.textContent = `Only ${stock} left`;
-          els.previewStock.style.color = 'var(--terra-600)';
-        } else {
-          els.previewStock.textContent = `${stock} in stock`;
-          els.previewStock.style.color = 'var(--sage-700)';
+          els.previewLinkStatus.textContent = 'Add Cashfree Link';
+          els.previewLinkStatus.className = 'badge badge-clay';
         }
 
         if (imgSrc) {
           els.previewImg.src = imgSrc;
           els.previewImg.classList.remove('hidden');
-          els.previewImgPlaceholder.classList.add('hidden');
+          els.previewFallback.classList.add('hidden');
         } else {
           els.previewImg.classList.add('hidden');
-          els.previewImgPlaceholder.classList.remove('hidden');
+          els.previewFallback.classList.remove('hidden');
         }
 
-        if (currentVariants.length > 0) {
-          els.previewVariantsWrap.classList.remove('hidden');
-          els.previewVariantsWrap.innerHTML = currentVariants
-            .map((v) => `<span class="chip-btn" style="cursor:default;">${escapeHtml(v)}</span>`)
-            .join('');
+        if (currentSpecs.length > 0) {
+          els.previewSpecsWrap.classList.remove('hidden');
+          els.previewSpecsWrap.innerHTML = currentSpecs.map((s) => `<span class="chip-btn" style="cursor:default;">✓ ${escapeHtml(s)}</span>`).join('');
         } else {
-          els.previewVariantsWrap.classList.add('hidden');
-          els.previewVariantsWrap.innerHTML = '';
-        }
-
-        if (material) {
-          els.previewMaterial.textContent = material;
-          els.previewMaterial.classList.remove('hidden');
-        } else {
-          els.previewMaterial.classList.add('hidden');
+          els.previewSpecsWrap.classList.add('hidden');
+          els.previewSpecsWrap.innerHTML = '';
         }
 
         const checks = [
-          Boolean(imgSrc),
-          Boolean(title && sku),
-          price > 0,
-          Boolean(material || desc || currentVariants.length > 0)
+          Boolean(imgSrc || sheetTitle),
+          Boolean(title && idVal),
+          Boolean(priceINR > 0 && checkoutUrl),
+          Boolean(fullDesc || currentSpecs.length > 0)
         ];
         const doneCount = checks.filter(Boolean).length;
         els.completionBadge.textContent = `${doneCount} / 4 steps ready`;
@@ -1705,45 +1178,45 @@ fetch('./products.json?v=' + Date.now())
       function resetForm() {
         editingId = null;
         currentImageData = '';
-        currentVariants = [];
+        currentSpecs = [];
         els.form.reset();
-        els.inputStock.value = '12';
-        els.inputLowStock.value = '5';
         els.editBanner.classList.add('hidden');
         els.submitBtnLabel.textContent = 'Save & Publish to Live Site';
-        renderVariantChips();
+        renderSpecChips();
         updateImageDropzoneUI('');
         updatePreviewAndSteps();
       }
 
       async function saveProduct(forcedStatus) {
         const title = els.inputTitle.value.trim();
-        const sku = els.inputSku.value.trim().toUpperCase();
-        const price = Number(els.inputPrice.value);
+        const idVal = els.inputId.value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+        const priceINR = Number(els.inputPriceInr.value);
+        const priceUSD = Number(els.inputPriceUsd.value) || Math.max(1, Math.round(priceINR / 85));
+        const checkoutUrl = els.inputCheckoutUrl.value.trim();
 
         if (!title) { showToast('Please enter a Product Title.'); els.inputTitle.focus(); return; }
-        if (!sku) { showToast('Please enter or auto-generate a SKU.'); els.inputSku.focus(); return; }
-        if (!price || price <= 0) { showToast('Please enter a valid selling price.'); els.inputPrice.focus(); return; }
+        if (!idVal) { showToast('Please enter or auto-generate a Product ID.'); els.inputId.focus(); return; }
+        if (!priceINR || priceINR <= 0) { showToast('Please enter a valid INR price.'); els.inputPriceInr.focus(); return; }
 
-        const repoImagePath = els.inputImagePath.value.trim() || `images/${sku.toLowerCase()}.${currentImageExt}`;
+        const cat = els.inputCategory.value;
+        const repoImagePath = els.inputImagePath.value.trim() || (currentImageData ? `images/${idVal}.${currentImageExt}` : '');
 
         const item = {
-          id: editingId || 'prod-' + Date.now(),
-          title,
-          sku,
-          category: els.inputCategory.value,
+          id: editingId || idVal,
+          category: cat,
+          categoryLabel: CATEGORY_LABELS[cat] || 'Digital Edition',
+          tag: els.inputTag.value.trim() || 'New',
           status: forcedStatus || els.inputStatus.value,
-          tagline: els.inputTagline.value.trim(),
-          price,
-          mrp: Number(els.inputMrp.value) || 0,
-          stock: Math.max(0, Number(els.inputStock.value) || 0),
-          lowStockThreshold: Math.max(0, Number(els.inputLowStock.value) || 0),
-          material: els.inputMaterial.value.trim(),
-          variants: [...currentVariants],
-          description: els.inputDescription.value.trim(),
+          title,
+          shortDesc: els.inputShortDesc.value.trim(),
+          fullDesc: els.inputFullDesc.value.trim() || els.inputShortDesc.value.trim(),
+          specs: currentSpecs.length ? [...currentSpecs] : ['Instant PDF Download'],
+          priceINR,
+          priceUSD,
+          sheetTitle: els.inputSheetTitle.value.trim() || title,
           image: currentImageData || repoImagePath,
           imagePath: repoImagePath,
-          downloadFile: els.inputDownloadFile.value.trim(),
+          checkoutUrl: checkoutUrl || '#contact',
           updatedAt: new Date().toISOString()
         };
 
@@ -1759,12 +1232,12 @@ fetch('./products.json?v=' + Date.now())
           const prevLabel = els.submitBtnLabel.textContent;
           els.submitBtnLabel.textContent = 'Publishing to GitHub...';
           try {
-            if (currentImageData && currentImageData.startsWith('data:image')) {
+            if (currentImageData && currentImageData.startsWith('data:image') && repoImagePath) {
               const base64Body = currentImageData.split(',')[1];
-              await ghPutFile(ghAuth.repo, ghAuth.branch, repoImagePath, base64Body, `Add product image for ${item.sku}`, ghAuth.token);
+              await ghPutFile(ghAuth.repo, ghAuth.branch, repoImagePath, base64Body, `Add cover image for ${item.id}`, ghAuth.token);
             }
-            await pushCatalogToGitHub(`${editingId ? 'Update' : 'Add'} ${item.title} (${item.sku})`);
-            showToast(`Published "${item.title}" to live GitHub site!`);
+            await pushCatalogToGitHub(`${editingId ? 'Update' : 'Add'} ${item.title}`);
+            showToast(`Published "${item.title}" to live site!`);
           } catch (err) {
             showToast(`Saved locally, GitHub error: ${err.message}`);
           } finally {
@@ -1787,24 +1260,23 @@ fetch('./products.json?v=' + Date.now())
         els.submitBtnLabel.textContent = 'Update & Publish Live';
 
         els.inputTitle.value = p.title || '';
-        els.inputSku.value = p.sku || '';
-        els.inputCategory.value = p.category || 'Wall Art & Canvas';
+        els.inputId.value = p.id || '';
+        els.inputCategory.value = p.category || 'planners';
         els.inputStatus.value = p.status || 'Published';
-        els.inputTagline.value = p.tagline || '';
-        els.inputPrice.value = p.price || '';
-        els.inputMrp.value = p.mrp || '';
-        els.inputStock.value = p.stock ?? 0;
-        els.inputLowStock.value = p.lowStockThreshold ?? 5;
-        els.inputMaterial.value = p.material || '';
-        els.inputDescription.value = p.description || '';
+        els.inputTag.value = p.tag || '';
+        els.inputShortDesc.value = p.shortDesc || '';
+        els.inputPriceInr.value = p.priceINR || '';
+        els.inputPriceUsd.value = p.priceUSD || '';
+        els.inputCheckoutUrl.value = p.checkoutUrl || '';
+        els.inputFullDesc.value = p.fullDesc || '';
+        els.inputSheetTitle.value = p.sheetTitle || '';
         els.inputImagePath.value = p.imagePath || '';
-        els.inputDownloadFile.value = p.downloadFile || '';
 
         currentImageData = p.image || '';
-        currentVariants = Array.isArray(p.variants) ? [...p.variants] : [];
+        currentSpecs = Array.isArray(p.specs) ? [...p.specs] : String(p.specs || '').split('|').map((s) => s.trim()).filter(Boolean);
 
-        renderVariantChips();
-        updateImageDropzoneUI(p.imagePath || 'Current product image');
+        renderSpecChips();
+        updateImageDropzoneUI(p.imagePath || 'Current cover');
         updatePreviewAndSteps();
         switchTab('add');
       }
@@ -1813,105 +1285,81 @@ fetch('./products.json?v=' + Date.now())
         const q = els.filterSearch.value.trim().toLowerCase();
         const cat = els.filterCategory.value;
         const st = els.filterStatus.value;
-        const sort = els.filterSort.value;
 
         els.kpiTotal.textContent = String(products.length);
         els.kpiPublished.textContent = String(products.filter((p) => p.status === 'Published').length);
-        els.kpiLowStock.textContent = String(
-          products.filter((p) => p.status === 'Out of Stock' || p.stock <= (p.lowStockThreshold ?? 5)).length
-        );
-        const totalVal = products.reduce((sum, p) => sum + (Number(p.price) || 0) * (Number(p.stock) || 0), 0);
-        els.kpiValue.textContent = formatINR(totalVal);
+        els.kpiLinked.textContent = String(products.filter((p) => p.checkoutUrl && p.checkoutUrl.startsWith('http')).length);
+        const avg = products.length ? Math.round(products.reduce((s, p) => s + (Number(p.priceINR) || 0), 0) / products.length) : 0;
+        els.kpiAvg.textContent = '₹' + avg.toLocaleString('en-IN');
 
-        let list = products.filter((p) => {
-          const matchesQ = !q || p.title.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || (p.material || '').toLowerCase().includes(q);
+        const list = products.filter((p) => {
+          const matchesQ = !q || p.title.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.shortDesc || '').toLowerCase().includes(q);
           const matchesCat = cat === 'ALL' || p.category === cat;
           const matchesSt = st === 'ALL' || p.status === st;
           return matchesQ && matchesCat && matchesSt;
         });
 
-        if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
-        else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
-        else if (sort === 'stock-asc') list.sort((a, b) => a.stock - b.stock);
-        else list.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
-
         els.catalogGrid.innerHTML = '';
-        if (list.length === 0) {
-          els.catalogEmpty.classList.remove('hidden');
-          return;
-        }
+        if (list.length === 0) { els.catalogEmpty.classList.remove('hidden'); return; }
         els.catalogEmpty.classList.add('hidden');
 
         list.forEach((p) => {
-          const isLow = p.stock <= (p.lowStockThreshold ?? 5);
-          const statusClass = p.status === 'Published' ? 'badge badge-sage' : (p.status === 'Draft' ? 'badge' : 'badge badge-terra');
-
           const card = document.createElement('article');
           card.className = 'prod-card';
           card.innerHTML = `
             <div class="preview-media">
-              ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" />` : `<div class="text-xs text-muted">No Image</div>`}
-              <span class="${statusClass}" style="position:absolute; top:12px; left:12px;">${escapeHtml(p.status)}</span>
-              <span class="preview-badge-right">${escapeHtml(p.category)}</span>
+              <span class="preview-tag">${escapeHtml(p.tag || 'New')}</span>
+              ${
+                p.image
+                  ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" />`
+                  : `<div class="mini-sheet"><div class="mini-sheet-title">${escapeHtml(p.sheetTitle || p.title)}</div><div class="mini-bar"></div><div style="font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay-500);font-weight:700;">Canvas &amp; Linen</div></div>`
+              }
             </div>
             <div class="prod-body">
               <div>
-                <p class="text-xs text-muted" style="font-family:monospace;">${escapeHtml(p.sku)}</p>
-                <h3 style="font-size:1.05rem; margin-top:4px;">${escapeHtml(p.title)}</h3>
-                <p class="text-xs text-muted mt-1">${escapeHtml(p.tagline || p.material || '')}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="preview-cat">${escapeHtml(p.categoryLabel || CATEGORY_LABELS[p.category] || 'Digital')}</span>
+                  <span class="badge ${p.status === 'Published' ? 'badge-olive' : ''}">${escapeHtml(p.status)}</span>
+                </div>
+                <h3 style="font-size:1.1rem; margin-top:6px;">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-muted mt-1">${escapeHtml(p.shortDesc || '')}</p>
               </div>
               <div>
                 <div class="preview-footer">
                   <div>
-                    <span class="price-now">${formatINR(p.price)}</span>
-                    ${p.mrp > p.price ? `<span class="price-old">${formatINR(p.mrp)}</span>` : ''}
+                    <span class="price-now">&#8377;${(Number(p.priceINR) || 0).toLocaleString('en-IN')}</span>
+                    <span class="text-xs text-muted" style="margin-left:5px;">/ $${Number(p.priceUSD) || 0}</span>
                   </div>
-                  <div class="stock-stepper">
-                    <button type="button" class="btn-stock-dec">-</button>
-                    <span class="text-xs" style="font-weight:700; color:${isLow ? 'var(--terra-600)' : 'var(--linen-900)'};">${p.stock}</span>
-                    <button type="button" class="btn-stock-inc">+</button>
-                  </div>
+                  <span class="text-xs" style="color:${p.checkoutUrl && p.checkoutUrl.startsWith('http') ? 'var(--olive-600)' : 'var(--clay-600)'}; font-weight:600;">
+                    ${p.checkoutUrl && p.checkoutUrl.startsWith('http') ? 'Cashfree Ready' : 'No Link'}
+                  </span>
                 </div>
                 <div class="card-actions">
                   <button type="button" class="btn btn-sm btn-edit" style="flex:1; background:var(--linen-100);">Edit</button>
                   <button type="button" class="btn btn-sm btn-duplicate">Duplicate</button>
-                  <button type="button" class="btn btn-sm btn-delete" style="color:var(--terra-600);">Delete</button>
+                  <button type="button" class="btn btn-sm btn-delete" style="color:#9B433B;">Delete</button>
                 </div>
               </div>
             </div>
           `;
 
-          card.querySelector('.btn-stock-dec').addEventListener('click', () => {
-            p.stock = Math.max(0, p.stock - 1);
-            if (p.stock === 0) p.status = 'Out of Stock';
-            persistProducts();
-            renderCatalog();
-          });
-          card.querySelector('.btn-stock-inc').addEventListener('click', () => {
-            p.stock += 1;
-            if (p.status === 'Out of Stock' && p.stock > 0) p.status = 'Published';
-            persistProducts();
-            renderCatalog();
-          });
           card.querySelector('.btn-edit').addEventListener('click', () => loadProductIntoForm(p.id));
           card.querySelector('.btn-duplicate').addEventListener('click', () => {
             const copy = JSON.parse(JSON.stringify(p));
-            copy.id = 'prod-' + Date.now();
+            copy.id = p.id + '-copy-' + Date.now().toString().slice(-4);
             copy.title = p.title + ' (Copy)';
-            copy.sku = p.sku + '-COPY';
             copy.status = 'Draft';
             copy.updatedAt = new Date().toISOString();
             products.unshift(copy);
             persistProducts();
             renderCatalog();
-            showToast('Product duplicated as Draft');
+            showToast('Duplicated as Draft');
           });
           card.querySelector('.btn-delete').addEventListener('click', () => {
             pendingDeleteId = p.id;
             els.deleteModalName.textContent = p.title;
             els.deleteModal.classList.remove('hidden');
           });
-
           els.catalogGrid.appendChild(card);
         });
       }
@@ -1919,60 +1367,51 @@ fetch('./products.json?v=' + Date.now())
       function getExportPayload() {
         const cleanItems = products.map((p) => ({
           id: p.id,
-          sku: p.sku,
-          title: p.title,
           category: p.category,
-          status: p.status,
-          tagline: p.tagline,
-          price_inr: p.price,
-          mrp_inr: p.mrp,
-          stock: p.stock,
-          material: p.material,
-          variants: p.variants,
-          description: p.description,
-          image: p.imagePath || (p.image && !p.image.startsWith('data:') ? p.image : `images/${p.sku.toLowerCase()}.jpg`),
-          download_file: p.downloadFile || null,
+          categoryLabel: p.categoryLabel || CATEGORY_LABELS[p.category] || 'Digital Edition',
+          tag: p.tag || 'New',
+          status: p.status || 'Published',
+          title: p.title,
+          shortDesc: p.shortDesc || '',
+          fullDesc: p.fullDesc || p.shortDesc || '',
+          specs: Array.isArray(p.specs) ? p.specs.join(' | ') : String(p.specs || 'Instant PDF Download'),
+          priceINR: Number(p.priceINR) || 0,
+          priceUSD: Number(p.priceUSD) || 0,
+          sheetTitle: p.sheetTitle || p.title,
+          image: p.imagePath || (p.image && !p.image.startsWith('data:') ? p.image : ''),
+          checkoutUrl: p.checkoutUrl || '#contact',
           updated_at: p.updatedAt
         }));
-        return JSON.stringify({ store: 'Canvas & Linen', currency: 'INR', products: cleanItems }, null, 2);
+        return JSON.stringify({ store: 'Canvas & Linen Studio', products: cleanItems }, null, 2);
       }
 
       function renderSyncView() {
         els.jsonItemCount.textContent = `${products.length} item${products.length === 1 ? '' : 's'}`;
         els.jsonPreviewCode.textContent = getExportPayload();
-        els.loaderSnippetCode.textContent = LOADER_SNIPPET;
       }
 
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a); URL.revokeObjectURL(url);
       }
 
       function copyText(text, msg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-        } else {
-          fallbackCopy(text, msg);
-        }
+        } else { fallbackCopy(text, msg); }
       }
 
       function fallbackCopy(text, msg) {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(msg);
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
       }
 
+      // Listeners
       els.tabs.add.addEventListener('click', () => switchTab('add'));
       els.tabs.catalog.addEventListener('click', () => switchTab('catalog'));
       els.tabs.sync.addEventListener('click', () => switchTab('sync'));
@@ -1981,39 +1420,35 @@ fetch('./products.json?v=' + Date.now())
       els.dropzone.addEventListener('click', (e) => { if (!e.target.closest('button')) els.inputImageFile.click(); });
       els.btnChangeImage.addEventListener('click', () => els.inputImageFile.click());
       els.btnRemoveImage.addEventListener('click', () => {
-        currentImageData = '';
-        els.inputImageFile.value = '';
-        els.inputImagePath.value = '';
-        updateImageDropzoneUI('');
-        updatePreviewAndSteps();
+        currentImageData = ''; els.inputImageFile.value = ''; els.inputImagePath.value = '';
+        updateImageDropzoneUI(''); updatePreviewAndSteps();
       });
       els.inputImageFile.addEventListener('change', (e) => { if (e.target.files[0]) handleImageFile(e.target.files[0]); });
       els.dropzone.addEventListener('dragover', (e) => { e.preventDefault(); els.dropzone.classList.add('dropzone-active'); });
       els.dropzone.addEventListener('dragleave', () => els.dropzone.classList.remove('dropzone-active'));
       els.dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        els.dropzone.classList.remove('dropzone-active');
+        e.preventDefault(); els.dropzone.classList.remove('dropzone-active');
         if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
       });
 
-      document.querySelectorAll('.preset-var-btn').forEach((btn) => {
-        btn.addEventListener('click', () => addVariant(btn.dataset.variant));
+      document.querySelectorAll('.preset-spec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => addSpec(btn.dataset.spec));
       });
-      els.btnAddVariant.addEventListener('click', () => { addVariant(els.inputCustomVariant.value); els.inputCustomVariant.value = ''; });
-      els.inputCustomVariant.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); addVariant(els.inputCustomVariant.value); els.inputCustomVariant.value = ''; }
+      els.btnAddSpec.addEventListener('click', () => { addSpec(els.inputCustomSpec.value); els.inputCustomSpec.value = ''; });
+      els.inputCustomSpec.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addSpec(els.inputCustomSpec.value); els.inputCustomSpec.value = ''; }
       });
 
-      els.btnAutoSku.addEventListener('click', generateSku);
+      els.btnAutoId.addEventListener('click', generateId);
       els.btnCancelEdit.addEventListener('click', resetForm);
       els.btnResetForm.addEventListener('click', () => { resetForm(); showToast('Form cleared'); });
       els.btnSaveDraft.addEventListener('click', () => saveProduct('Draft'));
       els.form.addEventListener('submit', (e) => { e.preventDefault(); saveProduct(); });
 
       [
-        els.inputImagePath, els.inputTitle, els.inputSku, els.inputCategory,
-        els.inputStatus, els.inputTagline, els.inputPrice, els.inputMrp,
-        els.inputStock, els.inputLowStock, els.inputMaterial, els.inputDescription
+        els.inputImagePath, els.inputSheetTitle, els.inputTitle, els.inputId,
+        els.inputCategory, els.inputStatus, els.inputTag, els.inputShortDesc,
+        els.inputPriceInr, els.inputPriceUsd, els.inputCheckoutUrl, els.inputFullDesc
       ].forEach((el) => {
         el.addEventListener('input', () => {
           if (el === els.inputImagePath && !currentImageData) updateImageDropzoneUI(els.inputImagePath.value.trim());
@@ -2022,7 +1457,7 @@ fetch('./products.json?v=' + Date.now())
         el.addEventListener('change', updatePreviewAndSteps);
       });
 
-      [els.filterSearch, els.filterCategory, els.filterStatus, els.filterSort].forEach((el) => {
+      [els.filterSearch, els.filterCategory, els.filterStatus].forEach((el) => {
         el.addEventListener('input', renderCatalog);
         el.addEventListener('change', renderCatalog);
       });
@@ -2034,47 +1469,32 @@ fetch('./products.json?v=' + Date.now())
           persistProducts();
           renderCatalog();
           if (ghAuth && ghAuth.token) {
-            try {
-              await pushCatalogToGitHub('Remove product via Owner Studio');
-              showToast('Deleted & synced to live site');
-            } catch (err) {
-              showToast('Deleted locally, GitHub sync failed');
-            }
-          } else {
-            showToast('Product deleted');
-          }
+            try { await pushCatalogToGitHub('Delete edition via Owner Portal'); showToast('Deleted & synced to live site'); }
+            catch (err) { showToast('Deleted locally, GitHub sync failed'); }
+          } else { showToast('Edition deleted'); }
         }
         pendingDeleteId = null;
         els.deleteModal.classList.add('hidden');
       });
 
       els.btnPushGithub.addEventListener('click', async () => {
-        if (!ghAuth || !ghAuth.token) {
-          els.authOverlay.classList.remove('hidden');
-          showToast('Connect your GitHub token to push live');
-          return;
-        }
-        try {
-          await pushCatalogToGitHub('Sync full catalog via Owner Studio');
-          showToast('Catalog pushed to live GitHub repo!');
-        } catch (err) {
-          showToast(err.message || 'Push failed');
-        }
+        if (!ghAuth || !ghAuth.token) { els.authOverlay.classList.remove('hidden'); showToast('Connect your GitHub token first'); return; }
+        try { await pushCatalogToGitHub('Sync full catalog via Owner Portal'); showToast('Catalog pushed to live GitHub repo!'); }
+        catch (err) { showToast(err.message || 'Push failed'); }
       });
 
       els.btnDownloadJson.addEventListener('click', () => { downloadFile('products.json', getExportPayload(), 'application/json'); showToast('Downloaded products.json'); });
       els.btnDownloadCsv.addEventListener('click', () => {
-        const headers = ['SKU', 'Title', 'Category', 'Status', 'Price_INR', 'MRP_INR', 'Stock', 'Material', 'Variants'];
+        const headers = ['id', 'category', 'categoryLabel', 'tag', 'title', 'shortDesc', 'fullDesc', 'specs', 'priceINR', 'priceUSD', 'sheetTitle', 'image', 'checkoutUrl'];
         const rows = products.map((p) =>
-          [p.sku, p.title, p.category, p.status, p.price, p.mrp || '', p.stock, p.material || '', (p.variants || []).join(' | ')]
-            .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+          [p.id, p.category, p.categoryLabel, p.tag, p.title, p.shortDesc, p.fullDesc, Array.isArray(p.specs) ? p.specs.join(' | ') : p.specs, p.priceINR, p.priceUSD, p.sheetTitle, p.imagePath || '', p.checkoutUrl]
+            .map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`)
             .join(',')
         );
-        downloadFile('canvas-and-linen-catalog.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
-        showToast('Downloaded CSV catalog');
+        downloadFile('canvas-and-linen-products.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
+        showToast('Downloaded CSV');
       });
-      els.btnCopyJson.addEventListener('click', () => copyText(getExportPayload(), 'Copied products.json to clipboard'));
-      els.btnCopyLoader.addEventListener('click', () => copyText(LOADER_SNIPPET, 'Copied index.html loader snippet'));
+      els.btnCopyJson.addEventListener('click', () => copyText(getExportPayload(), 'Copied products.json'));
 
       els.inputImportJson.addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -2086,30 +1506,27 @@ fetch('./products.json?v=' + Date.now())
             const list = Array.isArray(parsed) ? parsed : parsed.products;
             if (!Array.isArray(list)) throw new Error('Invalid format');
             products = list.map((item, i) => ({
-              id: item.id || 'prod-imp-' + i + '-' + Date.now(),
-              sku: item.sku || 'CL-IMP-' + (i + 1),
-              title: item.title || 'Imported Product',
-              category: item.category || 'Wall Art & Canvas',
+              id: item.id || 'edition-' + (i + 1),
+              category: ['planners', 'study', 'montessori'].includes(item.category) ? item.category : 'planners',
+              categoryLabel: item.categoryLabel || CATEGORY_LABELS[item.category] || 'Digital Edition',
+              tag: item.tag || 'New',
               status: item.status || 'Published',
-              tagline: item.tagline || '',
-              price: Number(item.price_inr ?? item.price) || 0,
-              mrp: Number(item.mrp_inr ?? item.mrp) || 0,
-              stock: Number(item.stock) || 0,
-              lowStockThreshold: Number(item.lowStockThreshold) || 5,
-              material: item.material || '',
-              variants: Array.isArray(item.variants) ? item.variants : [],
-              description: item.description || '',
+              title: item.title || 'Imported Edition',
+              shortDesc: item.shortDesc || item.tagline || '',
+              fullDesc: item.fullDesc || item.description || '',
+              specs: Array.isArray(item.specs) ? item.specs : String(item.specs || 'Instant PDF Download').split('|').map((s) => s.trim()).filter(Boolean),
+              priceINR: Number(item.priceINR ?? item.price_inr) || 0,
+              priceUSD: Number(item.priceUSD ?? item.price_usd) || 0,
+              sheetTitle: item.sheetTitle || item.title || 'Studio Edition',
               image: item.image || '',
               imagePath: item.image || '',
-              downloadFile: item.download_file || item.downloadFile || '',
+              checkoutUrl: item.checkoutUrl || item.checkout_url || '',
               updatedAt: item.updated_at || new Date().toISOString()
             }));
             persistProducts();
             renderSyncView();
-            showToast(`Imported ${products.length} products`);
-          } catch (err) {
-            showToast('Could not parse JSON file');
-          }
+            showToast(`Imported ${products.length} editions`);
+          } catch (err) { showToast('Could not parse JSON file'); }
         };
         reader.readAsText(file);
       });
