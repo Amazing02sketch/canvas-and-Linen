@@ -1,0 +1,73 @@
+{
+  "store": "Canvas & Linen Studio",
+  "products": [
+    {
+      "id": "2027-academic-semester-hub",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "2027 Edition",
+      "status": "Published",
+      "title": "2027 Academic & College Semester Hub",
+      "shortDesc": "Priority-weighted assignment matrix, dual-scale 4.0 & 10.0 GPA calculator, active recall tracker, and 52-book reading ledger.",
+      "fullDesc": "Designed for university and college students who want a calm, high-output 2027 term. Includes a clickable hyperlinked contents index, 2027 Semester Blueprint & Cognitive Load Balance, Priority-Weighted Assignment Matrix with Pre-Submission Quality Gate, Dual-Scale (4.0 International & 10.0 Indian CGPA) Weighted Grade Calculator + \"What Do I Need on the Final?\" worksheet, 1-3-7-21 Active Recall Exam War Room, complete 52-Book University Reading Ledger, and Deep-Reading Synthesis Sheet.",
+      "specs": "Hyperlinked PDF (120+ Pages)",
+      "priceINR": 499,
+      "priceUSD": 8,
+      "sheetTitle": "2027 Academic & College Semester Hub",
+      "image": "images/edition-1796381660692.jpeg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=55tryyhuhuhuhugyguh5",
+      "updated_at": "2026-12-04T10:59:30.605Z"
+    },
+    {
+      "id": "all-in-one-planner",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "Bestseller",
+      "status": "Published",
+      "title": "2026–2027 Deep Focus Digital Planner",
+      "shortDesc": "Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.",
+      "fullDesc": "A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.",
+      "specs": "Hyperlinked PDF (120+ Pages) | GoodNotes & Notability | Instant Download",
+      "priceINR": 499,
+      "priceUSD": 9,
+      "sheetTitle": "Weekly Focus",
+      "image": "",
+      "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-1",
+      "updated_at": "2026-12-03T10:00:00Z"
+    },
+    {
+      "id": "academic-study-toolkit",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "Student Favorite",
+      "status": "Published",
+      "title": "The Academic Mastery & Exam Toolkit",
+      "shortDesc": "Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.",
+      "fullDesc": "Built for college students and competitive exam aspirants. Includes 40+ modular study templates.",
+      "specs": "Interactive + Printable A4/US Letter PDF | 300 DPI Crisp Print | Lifetime Updates",
+      "priceINR": 399,
+      "priceUSD": 7,
+      "sheetTitle": "Spaced Repetition",
+      "image": "",
+      "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-2",
+      "updated_at": "2026-12-03T09:30:00Z"
+    },
+    {
+      "id": "montessori-sandpaper-cards",
+      "category": "montessori",
+      "categoryLabel": "Montessori Essentials",
+      "tag": "Ages 2–6",
+      "status": "Published",
+      "title": "Montessori Nomenclature & Phonics Kit",
+      "shortDesc": "120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.",
+      "fullDesc": "Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.",
+      "specs": "Printable PDF Bundle (A4 & Letter) | Ready for Home Lamination | Instant Access",
+      "priceINR": 449,
+      "priceUSD": 8,
+      "sheetTitle": "3-Part Cards",
+      "image": "",
+      "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-3",
+      "updated_at": "2026-12-03T09:00:00Z"
+    }
+  ]
+}
