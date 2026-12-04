@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-semester-hub",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "New",
+      "status": "Published",
+      "title": "2027 Academic & College Semester Hub — Instant PDF Download",
+      "shortDesc": "",
+      "fullDesc": "A deep-focus 9-page university semester organizer crafted for calm, high-output college terms. Includes a 2027 Semester Blueprint & Cognitive Load Balance, Priority-Weighted Assignment Matrix with Pre-Submission Gate, Weighted Grade & Dual-Scale GPA Calculator (4.0 International & 10.0 Indian CGPA + \"What Do I Need on the Final?\"), Exam War Room with 1-3-7-21 Active Recall Tracker, a complete 52-Book University Reading Ledger (Books 01–52), and a Deep-Reading Synthesis & Essay Connection Sheet. Print at 300 DPI or duplicate pages across semesters in GoodNotes, Notability, Samsung Notes, or Xodo.",
+      "specs": "Instant PDF Download",
+      "priceINR": 499,
+      "priceUSD": 9,
+      "sheetTitle": "2027 Academic & College Semester Hub — Instant PDF Download",
+      "image": "images/edition-1796399003310.jpeg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=dmdmdnbdH",
+      "updated_at": "2026-12-04T15:57:00.773Z"
+    },
+    {
       "id": "2027-academic-semester-hub",
       "category": "study",
       "categoryLabel": "Study Toolkit",
