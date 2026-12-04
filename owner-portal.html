@@ -332,6 +332,7 @@
             <span id="nav-catalog-count" class="nav-count">3</span>
           </button>
           <button type="button" id="tab-sync" class="nav-tab">Live Sync</button>
+          <button type="button" id="tab-trends" class="nav-tab">Trends</button>
         </nav>
 
         <button type="button" id="btn-pull-github" class="btn btn-sm hidden">Sync</button>
@@ -654,6 +655,91 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 4: GOOGLE TRENDS VALIDATOR ==================== -->
+    <section id="view-trends" class="stack hidden">
+      <div class="two-col">
+        <div class="card stack" style="gap:14px;">
+          <div>
+            <h2 style="font-size:1.25rem;">Google Trends Quick Validator</h2>
+            <p class="text-xs text-muted mt-1">Compare up to 3 product ideas on Google Trends before you design, then jump straight into publishing.</p>
+          </div>
+
+          <div>
+            <label>1-Click Studio Niche Presets</label>
+            <div class="chips-wrap">
+              <button type="button" class="trend-preset chip-btn" data-k1="2027 digital planner" data-k2="goodnotes planner 2027" data-k3="2027 vision board printable" data-cat="planners">2027 Planners</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="IELTS study planner" data-k2="cornell notes template" data-k3="exam revision tracker" data-cat="study">Study &amp; Exam Kits</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="montessori printable" data-k2="homeschool planner 2027" data-k3="kids routine chart printable" data-cat="montessori">Montessori &amp; Kids</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="adhd daily planner" data-k2="2027 budget planner" data-k3="habit tracker printable" data-cat="planners">Budget &amp; Focus</button>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:10px;">
+            <div>
+              <label for="trend-k1">Keyword 1 (Primary Idea) *</label>
+              <input type="text" id="trend-k1" value="2027 digital planner" placeholder="e.g. 2027 digital planner" />
+            </div>
+            <div>
+              <label for="trend-k2">Keyword 2 (Compare)</label>
+              <input type="text" id="trend-k2" value="goodnotes planner 2027" placeholder="e.g. IELTS study planner" />
+            </div>
+            <div>
+              <label for="trend-k3">Keyword 3 (Compare)</label>
+              <input type="text" id="trend-k3" value="montessori printable" placeholder="e.g. montessori 3 part cards" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="trend-geo">Target Market</label>
+              <select id="trend-geo">
+                <option value="">Worldwide (Global USD + INR)</option>
+                <option value="IN">India (INR)</option>
+                <option value="US">United States (USD)</option>
+                <option value="GB">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+              </select>
+            </div>
+            <div>
+              <label for="trend-date">Timeframe</label>
+              <select id="trend-date">
+                <option value="today 12-m">Past 12 Months</option>
+                <option value="today 3-m">Past 90 Days (Seasonal Spike)</option>
+                <option value="today 1-m">Past 30 Days (Hot Now)</option>
+                <option value="today 5-y">Past 5 Years (Evergreen Check)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <a id="btn-open-trends" href="https://trends.google.com/trends/explore" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Open Live Google Trends &rarr;</a>
+            <button type="button" id="btn-trend-to-product" class="btn btn-soft">Turn Keyword 1 into Product</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card-soft stack" style="gap:10px;">
+            <h3 style="font-size:1rem;">30-Second Validation Checklist</h3>
+            <p class="text-xs">When Google Trends opens in a new tab, check these 3 signals:</p>
+            <ol class="text-xs" style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Rising Curve:</strong> Look for steady interest or a sharp December–January spike on the 12-month graph.</li>
+              <li><strong>Related Queries &rarr; Rising:</strong> Any keyword labeled <strong>Breakout</strong> (+5000%) is a fast-growing sub-niche with lower competition.</li>
+              <li><strong>Top Regions:</strong> If US/UK/CA lead, price strongly in <strong>USD ($7–$15)</strong>; if India leads, lead with <strong>INR (&#8377;299–&#8377;599)</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="card stack" style="gap:10px;">
+            <div class="label-row">
+              <h3 style="font-size:0.95rem;">Generated Google Trends Link</h3>
+              <button type="button" id="btn-copy-trend-url" class="btn-link">Copy Link</button>
+            </div>
+            <p id="trend-url-preview" class="text-xs text-muted" style="word-break:break-all; font-family:monospace; background:var(--linen-50); padding:10px; border-radius:10px; border:1px solid var(--linen-200);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Delete Confirmation Modal -->
@@ -766,13 +852,24 @@
         tabs: {
           add: document.getElementById('tab-add'),
           catalog: document.getElementById('tab-catalog'),
-          sync: document.getElementById('tab-sync')
+          sync: document.getElementById('tab-sync'),
+          trends: document.getElementById('tab-trends')
         },
         views: {
           add: document.getElementById('view-add'),
           catalog: document.getElementById('view-catalog'),
-          sync: document.getElementById('view-sync')
+          sync: document.getElementById('view-sync'),
+          trends: document.getElementById('view-trends')
         },
+        trendK1: document.getElementById('trend-k1'),
+        trendK2: document.getElementById('trend-k2'),
+        trendK3: document.getElementById('trend-k3'),
+        trendGeo: document.getElementById('trend-geo'),
+        trendDate: document.getElementById('trend-date'),
+        btnOpenTrends: document.getElementById('btn-open-trends'),
+        btnTrendToProduct: document.getElementById('btn-trend-to-product'),
+        btnCopyTrendUrl: document.getElementById('btn-copy-trend-url'),
+        trendUrlPreview: document.getElementById('trend-url-preview'),
         navCount: document.getElementById('nav-catalog-count'),
         form: document.getElementById('product-form'),
         editBanner: document.getElementById('edit-banner'),
@@ -1415,6 +1512,51 @@
       els.tabs.add.addEventListener('click', () => switchTab('add'));
       els.tabs.catalog.addEventListener('click', () => switchTab('catalog'));
       els.tabs.sync.addEventListener('click', () => switchTab('sync'));
+      els.tabs.trends.addEventListener('click', () => { switchTab('trends'); updateTrendsUrl(); });
+
+      let activeTrendCat = 'planners';
+      function updateTrendsUrl() {
+        const keys = [els.trendK1.value, els.trendK2.value, els.trendK3.value].map((k) => k.trim()).filter(Boolean);
+        const params = new URLSearchParams();
+        if (els.trendDate.value) params.set('date', els.trendDate.value);
+        if (els.trendGeo.value) params.set('geo', els.trendGeo.value);
+        if (keys.length) params.set('q', keys.join(','));
+        const url = 'https://trends.google.com/trends/explore?' + params.toString();
+        els.btnOpenTrends.href = url;
+        els.trendUrlPreview.textContent = url;
+      }
+
+      [els.trendK1, els.trendK2, els.trendK3, els.trendGeo, els.trendDate].forEach((el) => {
+        el.addEventListener('input', updateTrendsUrl);
+        el.addEventListener('change', updateTrendsUrl);
+      });
+
+      document.querySelectorAll('.trend-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          els.trendK1.value = btn.dataset.k1 || '';
+          els.trendK2.value = btn.dataset.k2 || '';
+          els.trendK3.value = btn.dataset.k3 || '';
+          activeTrendCat = btn.dataset.cat || 'planners';
+          updateTrendsUrl();
+          showToast('Loaded trend comparison preset');
+        });
+      });
+
+      els.btnCopyTrendUrl.addEventListener('click', () => copyText(els.btnOpenTrends.href, 'Copied Google Trends link'));
+
+      els.btnTrendToProduct.addEventListener('click', () => {
+        const kw = els.trendK1.value.trim();
+        if (!kw) { showToast('Enter Keyword 1 first'); return; }
+        resetForm();
+        const titleCase = kw.replace(/\b\w/g, (c) => c.toUpperCase());
+        els.inputTitle.value = titleCase;
+        els.inputCategory.value = activeTrendCat;
+        generateId();
+        updatePreviewAndSteps();
+        switchTab('add');
+        showToast('Pre-filled new product from trend keyword');
+      });
+      updateTrendsUrl();
       els.btnGoAdd.addEventListener('click', () => { resetForm(); switchTab('add'); });
 
       els.dropzone.addEventListener('click', (e) => { if (!e.target.closest('button')) els.inputImageFile.click(); });
