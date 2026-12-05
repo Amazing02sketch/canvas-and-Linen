@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-senior-secondary-planner",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "Grades 11–12 · 2027",
+      "status": "Published",
+      "title": "The 2027 Senior Secondary Student Planner — 23-Page Hyperlinked Edition",
+      "shortDesc": "23-Page Hyperlinked PDF · A4 Landscape · GoodNotes, Notability, Samsung Notes & Xodo Ready · Instant Download",
+      "fullDesc": "A calm, 23-page hyperlinked landscape digital planner built for Grades 11–12, CBSE/ISC, A-Level, IB Diploma, and board or entrance exam students worldwide. Features clickable right-edge tabs on every page, a Master Dashboard, 2027 Year-at-a-Glance, all 12 dated ISO Monday-start 2027 monthly calendars (Jan–Dec), Subject & Syllabus Mastery Hub, Weekly School & Self-Study Grid (06:00–20:00), Practicals & Homework Log, 4-Pass Board & Mock Revision Matrix, plus duplicatable Weekly Study Spread, Daily Deep-Work Sheet, Cornell Revision Notes, and Open Formula & Diagram Grid pages. Works in GoodNotes, Notability, Samsung Notes, Penly, Xodo, and A4 print.",
+      "specs": "Instant Digital Download",
+      "priceINR": 549,
+      "priceUSD": 9,
+      "sheetTitle": "The 2027 Senior Secondary Student Planner — 23-Page Hyperlinked Edition",
+      "image": "images/2027-senior-secondary-planner.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=gvgvhG",
+      "updated_at": "2026-12-05T15:32:16.196Z"
+    },
+    {
       "id": "2027-universal-student-planner",
       "category": "study",
       "categoryLabel": "Study Toolkit",
