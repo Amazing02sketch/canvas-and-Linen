@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-weekly-planner-48",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "48 Pages · 12 Colour Themes",
+      "status": "Published",
+      "title": "2027 Colour-Coded Weekly Planner — 48-Page Hyperlinked Edition",
+      "shortDesc": "48-Page Hyperlinked PDF · A4 Portrait Printable · GoodNotes, Notability & Samsung Notes Ready · Instant Downl",
+      "fullDesc": "A clean, full-year 48-page A4 portrait weekly planner for 2027 with 12 distinct monthly colour themes, clickable right-edge month tabs, Week 1–4 navigation pills, and full PDF bookmarks. Each page includes a mini monthly calendar, Top 3 Priorities, Appointments & Deadlines, spacious ruled day rows, and bottom Notes or extra-day boxes. Ready for GoodNotes, Notability, and crisp home printing.",
+      "specs": "Instant Digital Download",
+      "priceINR": 499,
+      "priceUSD": 9,
+      "sheetTitle": "2027 Colour-Coded Weekly Planner — 48-Page Hyperlinked Edition",
+      "image": "images/edition-1796496183149.jpeg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=Fvhgff",
+      "updated_at": "2026-12-05T18:46:49.633Z"
+    },
+    {
       "id": "2027-class-11-12-planner",
       "category": "study",
       "categoryLabel": "Study Toolkit",
