@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-universal-student-planner",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "23-Page Hyperlinked · 2027",
+      "status": "Published",
+      "title": "The 2027 Universal Student Planner — 23-Page Hyperlinked Edition",
+      "shortDesc": "23-Page Hyperlinked PDF · A4 Landscape · GoodNotes, Notability, Samsung Notes & Xodo Ready · Instant Download",
+      "fullDesc": "A full-year 23-page hyperlinked landscape digital planner built for high school, college, university, and self-study students worldwide. Features clickable right-edge index tabs on every page, a Master Dashboard, 2027 Year-at-a-Glance, all 12 dated ISO Monday-start 2027 monthly calendars (Jan–Dec), Term & Course Hub (any grading scale), 24-hour Weekly Timetable, Assignment & Submission Tracker, 4-Pass Exam Revision Matrix, plus duplicatable Weekly Study Spread, Daily Deep-Work Sheet, Cornell Lecture Notes, and Open Dot-Grid pages. Works in GoodNotes, Notability, Samsung Notes, Penly, Xodo, and A4 landscape print.",
+      "specs": "Instant Digital Download",
+      "priceINR": 599,
+      "priceUSD": 10,
+      "sheetTitle": "The 2027 Universal Student Planner — 23-Page Hyperlinked Edition",
+      "image": "images/2027-universal-student-planner.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=ndmfmdH",
+      "updated_at": "2026-12-05T15:23:09.264Z"
+    },
+    {
       "id": "2027-the-scholar",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
