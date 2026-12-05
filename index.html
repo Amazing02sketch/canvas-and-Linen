@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -929,7 +930,7 @@
         products = liveItems.map(function (p) {
           const priceINR = Number(p.price_inr ?? p.priceINR ?? p.price) || 0;
           const mrpINR = Number(p.mrp_inr ?? p.mrp) || 0;
-          const priceUSD = Number(p.price_usd ?? p.priceUSD) || Math.max(1, Math.round(priceINR / 85));
+          const priceUSD = priceINR === 0 ? 0 : (Number(p.price_usd ?? p.priceUSD) || Math.max(1, Math.round(priceINR / 85)));
           const discountTag = mrpINR > priceINR && priceINR > 0
             ? Math.round(((mrpINR - priceINR) / mrpINR) * 100) + "% OFF"
             : "New";
@@ -1023,7 +1024,7 @@
       renderProducts();
     }
 
-    function formatPrice(item) { return currentCurrency === "INR" ? "₹" + item.priceINR : "$" + item.priceUSD; }
+    function formatPrice(item) { if (Number(item.priceINR) === 0) return "FREE"; return currentCurrency === "INR" ? "₹" + item.priceINR : "$" + item.priceUSD; }
 
     function setCurrency(curr, btn) {
       currentCurrency = curr;
@@ -1066,8 +1067,11 @@
               <div class="product-footer">
                 <span class="product-price">${formatPrice(item)}</span>
                 <div class="card-actions">
-                  <button type="button" class="details-btn" onclick="event.stopPropagation();openModal('${esc(item.id)}')">View Full Details</button>
-                  <button type="button" class="add-btn" onclick="event.stopPropagation();addToCart('${esc(item.id)}')">+ Bag</button>
+                  <button type="button" class="details-btn" onclick="event.stopPropagation();openModal('${esc(item.id)}')">View Details</button>
+                  ${Number(item.priceINR) === 0
+                    ? `<a href="${esc(item.checkoutUrl)}" target="_blank" rel="noopener noreferrer" class="add-btn" style="text-decoration:none;" onclick="event.stopPropagation();">Free Download</a>`
+                    : `<button type="button" class="add-btn" onclick="event.stopPropagation();addToCart('${esc(item.id)}')">+ Bag</button>`
+                  }
                 </div>
               </div>
             </div>
@@ -1126,8 +1130,8 @@
         return `<li><span class="chk">✓</span><span>${esc(sp)}</span></li>`;
       }).join("");
 
-      document.getElementById("modalBuyNow").href = item.checkoutUrl;
-      document.getElementById("modalAddCart").onclick = function () { closeModal(); addToCart(item.id); };
+      const buyBtn = document.getElementById("modalBuyNow"); buyBtn.href = item.checkoutUrl || "#contact"; buyBtn.querySelector("span").textContent = Number(item.priceINR) === 0 ? "Free Instant Download" : "Buy Now — Instant Download"; const trustEl = document.querySelector(".modal-trust-note"); if (trustEl) trustEl.textContent = Number(item.priceINR) === 0 ? "✨ Free Digital PDF — Opens immediately for instant download" : "🔒 Instant Digital PDF Delivery right after successful payment via Cashfree";
+      const addCartBtn = document.getElementById("modalAddCart"); addCartBtn.style.display = Number(item.priceINR) === 0 ? "none" : ""; addCartBtn.onclick = function () { closeModal(); addToCart(item.id); };
       document.getElementById("productModal").classList.add("open");
     }
 
@@ -1165,3 +1169,4 @@
   </script>
 </body>
 </html>
+```
