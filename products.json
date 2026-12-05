@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-the-scholar",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "2027 Universal Student Edition",
+      "status": "Published",
+      "title": "The 2027 Scholar — Editorial Digital Student Planner",
+      "shortDesc": "7-Page Hyperlinked PDF · 300 DPI A4 Printable · GoodNotes, Notability & Samsung Notes Ready · Instant Download",
+      "fullDesc": "An editorial 7-page digital student planner crafted for high school, college, and exam-prep students seeking calm clarity in 2027. Includes a Student Balance Wheel & Academic Manifesto, 2027 Year-at-a-Glance, Weekly Study Spread with Study Habits, Daily Deep-Work Architecture with Pomodoro Focus Rings & Dot-Grid Recall, 90-Day Exam Sprint (Syllabus, Active Recall, Timed Mocks), and Cornell Lecture Notes with dot-grid workspace. Print at 300 DPI on A4 or duplicate pages all year in GoodNotes, Notability, and Samsung Notes.",
+      "specs": "Instant Digital Download",
+      "priceINR": 449,
+      "priceUSD": 8,
+      "sheetTitle": "The 2027 Scholar — Editorial Digital Student Planner",
+      "image": "images/edition-1796482637430.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=gfmYmmmnvhG",
+      "updated_at": "2026-12-05T15:02:02.445Z"
+    },
+    {
       "id": "2027-quiet-reset",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
