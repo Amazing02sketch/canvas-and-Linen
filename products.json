@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-class-11-12-planner",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "Class 11 & 12 · 2027",
+      "status": "Published",
+      "title": "2027 Class 11 & 12 Senior Secondary Student Planner — Oxford Indigo Edition",
+      "shortDesc": "23-Page Hyperlinked PDF · A4 Landscape · GoodNotes, Notability, Samsung Notes & Xodo Ready · Instant Download",
+      "fullDesc": "A modern, distraction-free 23-page hyperlinked landscape digital planner built for Class 11 and Class 12 students across Science, Commerce, and Humanities. Features a clickable top navigation ribbon on every page, a Command Dashboard with Class 11 & Class 12 Focus strategies, 2027 Year-at-a-Glance, all 12 dated ISO Monday-start 2027 monthly calendars (Jan–Dec), Subject & Syllabus Tracker, School/Coaching/Self-Study Timetable (06:00–20:00), Practicals & Lab Files Log, Mock Test Score & 4-Pass PYQ Revision Matrix, plus duplicatable Weekly Study Sprint, Daily Pomodoro Sheet, Smart Cornell Revision Notes, and Open Dot-Grid pages. Works in GoodNotes, Notability, Samsung Notes, Penly, Xodo, and A4 print",
+      "specs": "Instant Digital Download",
+      "priceINR": 549,
+      "priceUSD": 9,
+      "sheetTitle": "2027 Class 11 & 12 Senior Secondary Student Planner — Oxford Indigo Edition",
+      "image": "images/edition-1796494100031.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=nbgfY",
+      "updated_at": "2026-12-05T18:18:48.747Z"
+    },
+    {
       "id": "2027-senior-secondary-planner",
       "category": "study",
       "categoryLabel": "Study Toolkit",
