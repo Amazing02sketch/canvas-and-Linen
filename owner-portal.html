@@ -1,3 +1,5 @@
+
+       ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -364,4 +366,1369 @@
         </div>
         <div class="steps-grid">
           <div id="step-pill-1" class="step-pill"><span class="step-num">1</span><span>Cover Image</span></div>
-          <div id="step-pill-2" class="step-pill"><span cl
+          <div id="step-pill-2" class="step-pill"><span class="step-num">2</span><span>Title &amp; Category</span></div>
+          <div id="step-pill-3" class="step-pill"><span class="step-num">3</span><span>INR / USD &amp; Link</span></div>
+          <div id="step-pill-4" class="step-pill"><span class="step-num">4</span><span>Overview &amp; Specs</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <form id="product-form" class="stack" novalidate>
+
+          <!-- Step 1: Cover Image -->
+          <div class="card">
+            <div class="form-section-head">
+              <div class="form-section-title">
+                <span class="section-dot">1</span>
+                <h3 style="font-size:1.02rem;">Product Cover Image</h3>
+              </div>
+              <span class="text-xs text-muted">Auto-uploads to GitHub</span>
+            </div>
+
+            <div id="image-dropzone" class="dropzone">
+              <input type="file" id="input-image-file" accept="image/*" class="sr-only" />
+              <div id="dropzone-empty">
+                <div class="dropzone-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                </div>
+                <p class="text-sm" style="font-weight:600;">Tap or drag cover mockup here</p>
+                <p class="text-xs text-muted mt-1">Committed automatically to <code>images/</code> on publish (optional — fallback mockup shows if blank)</p>
+              </div>
+              <div id="dropzone-preview-wrap" class="dropzone-preview hidden">
+                <img id="dropzone-preview-img" src="" alt="Cover preview" />
+                <div>
+                  <p id="dropzone-file-name" class="text-sm" style="font-weight:600;">Cover ready</p>
+                  <p class="text-xs text-muted mt-1">Will auto-publish with your product</p>
+                  <div class="action-group mt-2">
+                    <button type="button" id="btn-change-image" class="btn btn-sm">Replace</button>
+                    <button type="button" id="btn-remove-image" class="btn btn-sm" style="color:#9B433B;">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="input-image-path">Or Image / Google Drive Link</label>
+                <input type="text" id="input-image-path" placeholder="e.g. images/deep-focus-planner.jpg" />
+              </div>
+              <div>
+                <label for="input-sheet-title">Fallback Sheet Title (if no image)</label>
+                <input type="text" id="input-sheet-title" placeholder="e.g. Weekly Focus" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Core Info -->
+          <div class="card stack" style="gap:14px;">
+            <div class="form-section-title">
+              <span class="section-dot">2</span>
+              <h3 style="font-size:1.02rem;">Title, Category &amp; Badge</h3>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label for="input-title">Product Title *</label>
+                <input type="text" id="input-title" required placeholder="e.g. 2026–2027 Deep Focus Digital Planner" />
+              </div>
+              <div>
+                <div class="label-row">
+                  <label for="input-id">Product ID *</label>
+                  <button type="button" id="btn-auto-id" class="btn-link">Auto-generate</button>
+                </div>
+                <input type="text" id="input-id" required placeholder="deep-focus-planner" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="input-category">Storefront Category (matches your tabs)</label>
+                <select id="input-category">
+                  <option value="planners">Minimalist Planners</option>
+                  <option value="study">Study Toolkits</option>
+                  <option value="montessori">Montessori Essentials</option>
+                </select>
+              </div>
+              <div>
+                <label for="input-status">Visibility Status</label>
+                <select id="input-status">
+                  <option value="Published">Published (Live on Store)</option>
+                  <option value="Draft">Draft (Hidden)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="input-tag">Corner Badge Tag</label>
+                <input type="text" id="input-tag" placeholder="e.g. Bestseller, Student Favorite, Ages 2–6" />
+              </div>
+              <div>
+                <label for="input-short-desc">Short Card Summary</label>
+                <input type="text" id="input-short-desc" maxlength="140" placeholder="e.g. Hyperlinked spreads for GoodNotes & Notability" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Pricing & Cashfree Link -->
+          <div class="card stack" style="gap:14px;">
+            <div class="form-section-head" style="margin-bottom:0;">
+              <div class="form-section-title">
+                <span class="section-dot">3</span>
+                <h3 style="font-size:1.02rem;">Pricing &amp; Download / Checkout Link</h3>
+              </div>
+              <div class="nav-tabs" id="pricing-mode-toggle" role="group" aria-label="Product pricing mode">
+                <button type="button" class="nav-tab active" id="mode-paid-btn" data-mode="paid">Paid (Cashfree)</button>
+                <button type="button" class="nav-tab" id="mode-free-btn" data-mode="free">Free (&#8377;0)</button>
+              </div>
+            </div>
+
+            <div class="grid-2" id="price-fields-wrap">
+              <div>
+                <label for="input-price-inr">Price in INR (&#8377;) *</label>
+                <input type="number" id="input-price-inr" min="0" step="1" required placeholder="499" />
+              </div>
+              <div>
+                <label for="input-price-usd">Price in USD ($) *</label>
+                <input type="number" id="input-price-usd" min="0" step="1" required placeholder="9" />
+              </div>
+            </div>
+
+            <div>
+              <label for="input-checkout-url" id="checkout-url-label">Cashfree Checkout Payment Link *</label>
+              <input type="url" id="input-checkout-url" required placeholder="https://payments.cashfree.com/forms/..." />
+              <p class="text-xs text-muted mt-1" id="checkout-url-hint">Used for the <strong>Buy Now — Instant Download</strong> button and Bag Checkout on your live site.</p>
+            </div>
+          </div>
+
+          <!-- Step 4: Overview & Digital Specs -->
+          <div class="card stack" style="gap:14px;">
+            <div class="form-section-title">
+              <span class="section-dot">4</span>
+              <h3 style="font-size:1.02rem;">Full Overview &amp; Digital Specifications</h3>
+            </div>
+
+            <div>
+              <label for="input-full-desc">What's Included / Full Product Overview</label>
+              <textarea id="input-full-desc" rows="3" placeholder="Describe pages, tabs, compatibility, and what the buyer receives..."></textarea>
+            </div>
+
+            <div>
+              <label>Format &amp; Specifications Checklist (shown in Details Modal)</label>
+              <div class="chips-wrap" id="preset-specs">
+                <button type="button" data-spec="Hyperlinked PDF (120+ Pages)" class="preset-spec-btn chip-btn">+ Hyperlinked PDF</button>
+                <button type="button" data-spec="GoodNotes &amp; Notability Ready" class="preset-spec-btn chip-btn">+ GoodNotes &amp; Notability</button>
+                <button type="button" data-spec="300 DPI A4 &amp; US Letter Print" class="preset-spec-btn chip-btn">+ 300 DPI Print</button>
+                <button type="button" data-spec="Instant Digital Download" class="preset-spec-btn chip-btn">+ Instant Download</button>
+                <button type="button" data-spec="Lifetime File Updates" class="preset-spec-btn chip-btn">+ Lifetime Updates</button>
+                <button type="button" data-spec="Ready for Home Lamination" class="preset-spec-btn chip-btn">+ Home Lamination</button>
+              </div>
+              <div class="inline-add">
+                <input type="text" id="input-custom-spec" placeholder="Add custom spec (e.g. 40+ Study Templates)..." />
+                <button type="button" id="btn-add-spec" class="btn btn-sm">Add</button>
+              </div>
+              <div id="selected-specs-list" class="chips-wrap mt-2"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-reset-form" class="btn">Clear Form</button>
+            <div class="action-group">
+              <button type="button" id="btn-save-draft" class="btn btn-soft">Save as Draft</button>
+              <button type="submit" id="btn-submit-product" class="btn btn-primary">
+                <span id="submit-btn-label">Save &amp; Publish to Live Site</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Live Storefront Preview -->
+        <aside class="sticky-aside stack">
+          <div class="card">
+            <div class="form-section-head" style="margin-bottom:0;">
+              <span class="text-xs text-muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Live Storefront Card Preview</span>
+              <span id="preview-status-pill" class="badge badge-olive">Published</span>
+            </div>
+
+            <div class="preview-box">
+              <div class="preview-media">
+                <span id="preview-tag" class="preview-tag">New</span>
+                <img id="preview-img" src="" alt="Preview" class="hidden" />
+                <div id="preview-fallback" class="mini-sheet">
+                  <div id="preview-sheet-title" class="mini-sheet-title">Weekly Focus</div>
+                  <div>
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar" style="width:82%;"></div>
+                    <div class="mini-bar" style="width:60%;"></div>
+                  </div>
+                  <div style="font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-500); font-family:Georgia,serif; font-weight:700;">Canvas &amp; Linen</div>
+                </div>
+              </div>
+
+              <div class="preview-body">
+                <div id="preview-cat" class="preview-cat">Minimalist Planner</div>
+                <h4 id="preview-title" style="font-size:1.25rem; line-height:1.2;">Untitled Digital Edition</h4>
+                <p id="preview-short-desc" class="text-xs text-muted">Add a short summary describing what makes this edition calm and structured.</p>
+                <div id="preview-specs-wrap" class="chips-wrap hidden" style="margin-bottom:0;"></div>
+                <div class="preview-footer">
+                  <div>
+                    <span id="preview-price-inr" class="price-now">&#8377;0</span>
+                    <span id="preview-price-usd" class="text-xs text-muted" style="margin-left:6px;">/ $0</span>
+                  </div>
+                  <span id="preview-link-status" class="badge">No Cashfree link</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <p style="font-weight:700;">100% Private &amp; Automatic</p>
+            <p class="mt-1">
+              Your GitHub token stays only on your device. Clicking <strong>Save &amp; Publish to Live Site</strong> updates <code>products.json</code> and uploads your cover image so your storefront updates automatically.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CATALOG ==================== -->
+    <section id="view-catalog" class="stack hidden">
+      <div class="kpi-grid">
+        <div class="card"><p class="text-xs text-muted">Total Digital Editions</p><p id="kpi-total" class="kpi-val">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Published Live</p><p id="kpi-published" class="kpi-val" style="color:var(--olive-600);">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Cashfree Linked</p><p id="kpi-linked" class="kpi-val" style="color:var(--clay-600);">0</p></div>
+        <div class="card"><p class="text-xs text-muted">Avg Price (INR)</p><p id="kpi-avg" class="kpi-val">&#8377;0</p></div>
+      </div>
+
+      <div class="card filter-bar">
+        <div class="filter-inputs">
+          <input type="text" id="filter-search" placeholder="Search title, tag, specs..." />
+          <select id="filter-category">
+            <option value="ALL">All Categories</option>
+            <option value="planners">Minimalist Planners</option>
+            <option value="study">Study Toolkits</option>
+            <option value="montessori">Montessori Essentials</option>
+          </select>
+          <select id="filter-status">
+            <option value="ALL">All Statuses</option>
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+        <button type="button" id="btn-go-add" class="btn btn-primary btn-sm">+ New Edition</button>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+
+      <div id="catalog-empty" class="card hidden" style="text-align:center; padding:40px;">
+        <h3>No matching digital editions</h3>
+        <p class="text-sm text-muted mt-1">Clear your filters or add a new planner, toolkit, or Montessori kit.</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE SYNC ==================== -->
+    <section id="view-sync" class="stack hidden">
+      <div class="two-col">
+        <div class="stack">
+          <div class="card stack" style="gap:12px;">
+            <h2 style="font-size:1.25rem;">Direct GitHub Auto-Sync</h2>
+            <p class="text-sm text-muted">Push your entire catalog to <code>products.json</code> in one click, or download backups anytime.</p>
+            <button type="button" id="btn-push-github" class="btn btn-primary btn-full">Push Catalog to Live GitHub Repo</button>
+            <div class="grid-2">
+              <button type="button" id="btn-download-json" class="btn btn-sm">Download JSON</button>
+              <button type="button" id="btn-download-csv" class="btn btn-sm">Download CSV</button>
+            </div>
+            <button type="button" id="btn-copy-json" class="btn btn-sm btn-full">Copy JSON to Clipboard</button>
+          </div>
+
+          <div class="card stack" style="gap:10px;">
+            <h3 style="font-size:0.95rem;">Import Existing <code>products.json</code></h3>
+            <label class="dropzone" style="margin-bottom:0; padding:14px;">
+              <input type="file" id="input-import-json" accept=".json,application/json" class="sr-only" />
+              <span class="text-xs" style="font-weight:600; color:var(--olive-700);">Choose products.json file</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:12px;">
+          <div class="steps-header" style="margin-bottom:0;">
+            <div>
+              <h3 style="font-size:1rem;">Live <code>products.json</code> Output</h3>
+              <p class="text-xs text-muted">Formatted 1-to-1 for your Canvas &amp; Linen Studio <code>index.html</code></p>
+            </div>
+            <span id="json-item-count" class="badge">3 items</span>
+          </div>
+          <pre id="json-preview-code" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: GOOGLE TRENDS VALIDATOR ==================== -->
+    <section id="view-trends" class="stack hidden">
+      <div class="two-col">
+        <div class="card stack" style="gap:14px;">
+          <div>
+            <h2 style="font-size:1.25rem;">Google Trends Quick Validator</h2>
+            <p class="text-xs text-muted mt-1">Compare up to 3 product ideas on Google Trends before you design, then jump straight into publishing.</p>
+          </div>
+
+          <div>
+            <label>1-Click Studio Niche Presets</label>
+            <div class="chips-wrap">
+              <button type="button" class="trend-preset chip-btn" data-k1="2027 digital planner" data-k2="goodnotes planner 2027" data-k3="2027 vision board printable" data-cat="planners">2027 Planners</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="IELTS study planner" data-k2="cornell notes template" data-k3="exam revision tracker" data-cat="study">Study &amp; Exam Kits</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="montessori printable" data-k2="homeschool planner 2027" data-k3="kids routine chart printable" data-cat="montessori">Montessori &amp; Kids</button>
+              <button type="button" class="trend-preset chip-btn" data-k1="adhd daily planner" data-k2="2027 budget planner" data-k3="habit tracker printable" data-cat="planners">Budget &amp; Focus</button>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:10px;">
+            <div>
+              <label for="trend-k1">Keyword 1 (Primary Idea) *</label>
+              <input type="text" id="trend-k1" value="2027 digital planner" placeholder="e.g. 2027 digital planner" />
+            </div>
+            <div>
+              <label for="trend-k2">Keyword 2 (Compare)</label>
+              <input type="text" id="trend-k2" value="goodnotes planner 2027" placeholder="e.g. IELTS study planner" />
+            </div>
+            <div>
+              <label for="trend-k3">Keyword 3 (Compare)</label>
+              <input type="text" id="trend-k3" value="montessori printable" placeholder="e.g. montessori 3 part cards" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="trend-geo">Target Market</label>
+              <select id="trend-geo">
+                <option value="">Worldwide (Global USD + INR)</option>
+                <option value="IN">India (INR)</option>
+                <option value="US">United States (USD)</option>
+                <option value="GB">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+              </select>
+            </div>
+            <div>
+              <label for="trend-date">Timeframe</label>
+              <select id="trend-date">
+                <option value="today 12-m">Past 12 Months</option>
+                <option value="today 3-m">Past 90 Days (Seasonal Spike)</option>
+                <option value="today 1-m">Past 30 Days (Hot Now)</option>
+                <option value="today 5-y">Past 5 Years (Evergreen Check)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <a id="btn-open-trends" href="https://trends.google.com/trends/explore" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Open Live Google Trends &rarr;</a>
+            <button type="button" id="btn-trend-to-product" class="btn btn-soft">Turn Keyword 1 into Product</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card-soft stack" style="gap:10px;">
+            <h3 style="font-size:1rem;">30-Second Validation Checklist</h3>
+            <p class="text-xs">When Google Trends opens in a new tab, check these 3 signals:</p>
+            <ol class="text-xs" style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Rising Curve:</strong> Look for steady interest or a sharp December–January spike on the 12-month graph.</li>
+              <li><strong>Related Queries &rarr; Rising:</strong> Any keyword labeled <strong>Breakout</strong> (+5000%) is a fast-growing sub-niche with lower competition.</li>
+              <li><strong>Top Regions:</strong> If US/UK/CA lead, price strongly in <strong>USD ($7–$15)</strong>; if India leads, lead with <strong>INR (&#8377;299–&#8377;599)</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="card stack" style="gap:10px;">
+            <div class="label-row">
+              <h3 style="font-size:0.95rem;">Generated Google Trends Link</h3>
+              <button type="button" id="btn-copy-trend-url" class="btn-link">Copy Link</button>
+            </div>
+            <p id="trend-url-preview" class="text-xs text-muted" style="word-break:break-all; font-family:monospace; background:var(--linen-50); padding:10px; border-radius:10px; border:1px solid var(--linen-200);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="overlay modal-dark hidden">
+    <div class="auth-card stack" style="max-width:380px; gap:14px;">
+      <div>
+        <h3>Delete digital edition?</h3>
+        <p class="text-xs text-muted mt-1">This removes <strong id="delete-modal-name"></strong> from your catalog and live site.</p>
+      </div>
+      <div class="action-group" style="justify-content:flex-end;">
+        <button type="button" id="btn-cancel-delete" class="btn btn-sm">Cancel</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-sm btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"><span id="toast-message">Saved</span></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'canvas_and_linen_digital_catalog_v2';
+      const AUTH_STORAGE_KEY = 'canvas_and_linen_gh_auth_v1';
+
+      const CATEGORY_LABELS = {
+        planners: 'Minimalist Planner',
+        study: 'Study Toolkit',
+        montessori: 'Montessori Essentials'
+      };
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'all-in-one-planner',
+          category: 'planners',
+          categoryLabel: 'Minimalist Planner',
+          tag: 'Bestseller',
+          status: 'Published',
+          title: '2026–2027 Deep Focus Digital Planner',
+          shortDesc: 'Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.',
+          fullDesc: 'A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.',
+          specs: ['Hyperlinked PDF (120+ Pages)', 'GoodNotes & Notability', 'Instant Download'],
+          priceINR: 499,
+          priceUSD: 9,
+          sheetTitle: 'Weekly Focus',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-1',
+          updatedAt: '2026-12-03T10:00:00Z'
+        },
+        {
+          id: 'academic-study-toolkit',
+          category: 'study',
+          categoryLabel: 'Study Toolkit',
+          tag: 'Student Favorite',
+          status: 'Published',
+          title: 'The Academic Mastery & Exam Toolkit',
+          shortDesc: 'Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.',
+          fullDesc: 'Built for college students and competitive exam aspirants. Includes 40+ modular study templates.',
+          specs: ['Interactive + Printable A4/US Letter PDF', '300 DPI Crisp Print', 'Lifetime Updates'],
+          priceINR: 399,
+          priceUSD: 7,
+          sheetTitle: 'Spaced Repetition',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-2',
+          updatedAt: '2026-12-03T09:30:00Z'
+        },
+        {
+          id: 'montessori-sandpaper-cards',
+          category: 'montessori',
+          categoryLabel: 'Montessori Essentials',
+          tag: 'Ages 2–6',
+          status: 'Published',
+          title: 'Montessori Nomenclature & Phonics Kit',
+          shortDesc: '120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.',
+          fullDesc: 'Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.',
+          specs: ['Printable PDF Bundle (A4 & Letter)', 'Ready for Home Lamination', 'Instant Access'],
+          priceINR: 449,
+          priceUSD: 8,
+          sheetTitle: '3-Part Cards',
+          image: '',
+          imagePath: '',
+          checkoutUrl: 'https://payments.cashfree.com/forms/YOUR-LINK-3',
+          updatedAt: '2026-12-03T09:00:00Z'
+        }
+      ];
+
+      let products = loadProducts();
+      let ghAuth = loadAuth();
+      let editingId = null;
+      let pendingDeleteId = null;
+      let currentImageData = '';
+      let currentImageExt = 'jpg';
+      let currentSpecs = [];
+      let toastTimer = null;
+
+      const els = {
+        authOverlay: document.getElementById('auth-overlay'),
+        authForm: document.getElementById('auth-form'),
+        authRepo: document.getElementById('auth-repo'),
+        authBranch: document.getElementById('auth-branch'),
+        authToken: document.getElementById('auth-token'),
+        authError: document.getElementById('auth-error'),
+        authBtnLabel: document.getElementById('auth-btn-label'),
+        btnDemoMode: document.getElementById('btn-demo-mode'),
+        connectionBadge: document.getElementById('connection-badge'),
+        headerRepoLabel: document.getElementById('header-repo-label'),
+        btnPullGithub: document.getElementById('btn-pull-github'),
+        btnLockStudio: document.getElementById('btn-lock-studio'),
+        lockBtnText: document.getElementById('lock-btn-text'),
+        tabs: {
+          add: document.getElementById('tab-add'),
+          catalog: document.getElementById('tab-catalog'),
+          sync: document.getElementById('tab-sync'),
+          trends: document.getElementById('tab-trends')
+        },
+        views: {
+          add: document.getElementById('view-add'),
+          catalog: document.getElementById('view-catalog'),
+          sync: document.getElementById('view-sync'),
+          trends: document.getElementById('view-trends')
+        },
+        trendK1: document.getElementById('trend-k1'),
+        trendK2: document.getElementById('trend-k2'),
+        trendK3: document.getElementById('trend-k3'),
+        trendGeo: document.getElementById('trend-geo'),
+        trendDate: document.getElementById('trend-date'),
+        btnOpenTrends: document.getElementById('btn-open-trends'),
+        btnTrendToProduct: document.getElementById('btn-trend-to-product'),
+        btnCopyTrendUrl: document.getElementById('btn-copy-trend-url'),
+        trendUrlPreview: document.getElementById('trend-url-preview'),
+        navCount: document.getElementById('nav-catalog-count'),
+        form: document.getElementById('product-form'),
+        editBanner: document.getElementById('edit-banner'),
+        editBannerName: document.getElementById('edit-banner-name'),
+        btnCancelEdit: document.getElementById('btn-cancel-edit'),
+        completionBadge: document.getElementById('completion-badge'),
+        stepPills: [
+          document.getElementById('step-pill-1'),
+          document.getElementById('step-pill-2'),
+          document.getElementById('step-pill-3'),
+          document.getElementById('step-pill-4')
+        ],
+        dropzone: document.getElementById('image-dropzone'),
+        inputImageFile: document.getElementById('input-image-file'),
+        dropzoneEmpty: document.getElementById('dropzone-empty'),
+        dropzonePreviewWrap: document.getElementById('dropzone-preview-wrap'),
+        dropzonePreviewImg: document.getElementById('dropzone-preview-img'),
+        dropzoneFileName: document.getElementById('dropzone-file-name'),
+        btnChangeImage: document.getElementById('btn-change-image'),
+        btnRemoveImage: document.getElementById('btn-remove-image'),
+        inputImagePath: document.getElementById('input-image-path'),
+        inputSheetTitle: document.getElementById('input-sheet-title'),
+        inputTitle: document.getElementById('input-title'),
+        inputId: document.getElementById('input-id'),
+        btnAutoId: document.getElementById('btn-auto-id'),
+        inputCategory: document.getElementById('input-category'),
+        inputStatus: document.getElementById('input-status'),
+        inputTag: document.getElementById('input-tag'),
+        inputShortDesc: document.getElementById('input-short-desc'),
+        inputPriceInr: document.getElementById('input-price-inr'),
+        inputPriceUsd: document.getElementById('input-price-usd'),
+        inputCheckoutUrl: document.getElementById('input-checkout-url'),
+        modePaidBtn: document.getElementById('mode-paid-btn'),
+        modeFreeBtn: document.getElementById('mode-free-btn'),
+        priceFieldsWrap: document.getElementById('price-fields-wrap'),
+        checkoutUrlLabel: document.getElementById('checkout-url-label'),
+        checkoutUrlHint: document.getElementById('checkout-url-hint'),
+        inputFullDesc: document.getElementById('input-full-desc'),
+        inputCustomSpec: document.getElementById('input-custom-spec'),
+        btnAddSpec: document.getElementById('btn-add-spec'),
+        selectedSpecsList: document.getElementById('selected-specs-list'),
+        btnResetForm: document.getElementById('btn-reset-form'),
+        btnSaveDraft: document.getElementById('btn-save-draft'),
+        submitBtnLabel: document.getElementById('submit-btn-label'),
+        previewStatusPill: document.getElementById('preview-status-pill'),
+        previewTag: document.getElementById('preview-tag'),
+        previewImg: document.getElementById('preview-img'),
+        previewFallback: document.getElementById('preview-fallback'),
+        previewSheetTitle: document.getElementById('preview-sheet-title'),
+        previewCat: document.getElementById('preview-cat'),
+        previewTitle: document.getElementById('preview-title'),
+        previewShortDesc: document.getElementById('preview-short-desc'),
+        previewSpecsWrap: document.getElementById('preview-specs-wrap'),
+        previewPriceInr: document.getElementById('preview-price-inr'),
+        previewPriceUsd: document.getElementById('preview-price-usd'),
+        previewLinkStatus: document.getElementById('preview-link-status'),
+        kpiTotal: document.getElementById('kpi-total'),
+        kpiPublished: document.getElementById('kpi-published'),
+        kpiLinked: document.getElementById('kpi-linked'),
+        kpiAvg: document.getElementById('kpi-avg'),
+        filterSearch: document.getElementById('filter-search'),
+        filterCategory: document.getElementById('filter-category'),
+        filterStatus: document.getElementById('filter-status'),
+        btnGoAdd: document.getElementById('btn-go-add'),
+        catalogGrid: document.getElementById('catalog-grid'),
+        catalogEmpty: document.getElementById('catalog-empty'),
+        btnPushGithub: document.getElementById('btn-push-github'),
+        btnDownloadJson: document.getElementById('btn-download-json'),
+        btnDownloadCsv: document.getElementById('btn-download-csv'),
+        btnCopyJson: document.getElementById('btn-copy-json'),
+        inputImportJson: document.getElementById('input-import-json'),
+        jsonItemCount: document.getElementById('json-item-count'),
+        jsonPreviewCode: document.getElementById('json-preview-code'),
+        deleteModal: document.getElementById('delete-modal'),
+        deleteModalName: document.getElementById('delete-modal-name'),
+        btnCancelDelete: document.getElementById('btn-cancel-delete'),
+        btnConfirmDelete: document.getElementById('btn-confirm-delete'),
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toast-message')
+      };
+
+      function loadProducts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      }
+
+      function loadAuth() {
+        try {
+          const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return null;
+      }
+
+      function saveAuth(authObj) {
+        ghAuth = authObj;
+        try {
+          if (authObj) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authObj));
+          else localStorage.removeItem(AUTH_STORAGE_KEY);
+        } catch (e) {}
+        updateConnectionUI();
+      }
+
+      function updateConnectionUI() {
+        if (ghAuth && ghAuth.token) {
+          els.connectionBadge.textContent = 'Live Connected';
+          els.connectionBadge.className = 'badge badge-olive';
+          els.headerRepoLabel.textContent = `${ghAuth.repo} (${ghAuth.branch}) · Auto-Publish Active`;
+          els.btnPullGithub.classList.remove('hidden');
+          els.lockBtnText.textContent = 'Lock Studio';
+          els.authOverlay.classList.add('hidden');
+        } else {
+          els.connectionBadge.textContent = 'Demo Mode';
+          els.connectionBadge.className = 'badge';
+          els.headerRepoLabel.textContent = 'Digital Editions · Local Preview';
+          els.btnPullGithub.classList.add('hidden');
+          els.lockBtnText.textContent = 'Connect Token';
+        }
+      }
+
+      function persistProducts() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch (e) {}
+        els.navCount.textContent = String(products.length);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2800);
+      }
+
+      function switchTab(tabName) {
+        Object.keys(els.tabs).forEach((key) => {
+          const active = key === tabName;
+          els.views[key].classList.toggle('hidden', !active);
+          els.tabs[key].classList.toggle('active', active);
+        });
+        if (tabName === 'catalog') renderCatalog();
+        if (tabName === 'sync') renderSyncView();
+      }
+
+      function toBase64Unicode(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+
+      function fromBase64Unicode(b64) {
+        const bin = atob(b64.replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function ghGetFileSha(repo, branch, path, token) {
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`GitHub lookup failed (${res.status})`);
+        const data = await res.json();
+        return data.sha || null;
+      }
+
+      async function ghPutFile(repo, branch, path, base64Content, message, token) {
+        const sha = await ghGetFileSha(repo, branch, path, token);
+        const body = { message, content: base64Content, branch };
+        if (sha) body.sha = sha;
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub upload failed (${res.status})`);
+        }
+        return res.json();
+      }
+
+      async function pullFromGitHub(silent) {
+        if (!ghAuth || !ghAuth.token) return;
+        try {
+          const res = await fetch(`https://api.github.com/repos/${ghAuth.repo}/contents/products.json?ref=${encodeURIComponent(ghAuth.branch)}`, {
+            headers: { Authorization: `Bearer ${ghAuth.token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (res.status === 404) {
+            if (!silent) showToast('No products.json yet — publish your first edition to create it');
+            return;
+          }
+          if (!res.ok) throw new Error(`Sync failed (${res.status})`);
+          const data = await res.json();
+          const parsed = JSON.parse(fromBase64Unicode(data.content));
+          const list = Array.isArray(parsed) ? parsed : parsed.products;
+          if (Array.isArray(list)) {
+            products = list.map((item, i) => {
+              const cat = ['planners', 'study', 'montessori'].includes(item.category) ? item.category : 'planners';
+              const specsArr = Array.isArray(item.specs)
+                ? item.specs
+                : String(item.specs || 'Instant PDF Download').split('|').map((s) => s.trim()).filter(Boolean);
+              return {
+                id: item.id || 'edition-' + (i + 1),
+                category: cat,
+                categoryLabel: item.categoryLabel || CATEGORY_LABELS[cat],
+                tag: item.tag || 'New',
+                status: item.status || 'Published',
+                title: item.title || 'Untitled Edition',
+                shortDesc: item.shortDesc || item.tagline || '',
+                fullDesc: item.fullDesc || item.description || '',
+                specs: specsArr,
+                priceINR: Number(item.priceINR ?? item.price_inr ?? item.price) || 0,
+                priceUSD: Number(item.priceUSD ?? item.price_usd) || 0,
+                sheetTitle: item.sheetTitle || item.title || 'Studio Edition',
+                image: item.image && !item.image.startsWith('http') && !item.image.startsWith('data:')
+                  ? `https://raw.githubusercontent.com/${ghAuth.repo}/${ghAuth.branch}/${item.image}`
+                  : (item.image || ''),
+                imagePath: item.image || '',
+                checkoutUrl: item.checkoutUrl || item.checkout_url || '',
+                updatedAt: item.updated_at || new Date().toISOString()
+              };
+            });
+            persistProducts();
+            renderCatalog();
+            if (!silent) showToast(`Synced ${products.length} editions from GitHub`);
+          }
+        } catch (err) {
+          if (!silent) showToast(err.message || 'Could not sync from GitHub');
+        }
+      }
+
+      async function pushCatalogToGitHub(commitMsg) {
+        if (!ghAuth || !ghAuth.token) {
+          showToast('Saved locally (connect GitHub token to publish live)');
+          return false;
+        }
+        await ghPutFile(ghAuth.repo, ghAuth.branch, 'products.json', toBase64Unicode(getExportPayload()), commitMsg || 'Update products.json via Owner Portal', ghAuth.token);
+        return true;
+      }
+
+      els.authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const repo = els.authRepo.value.trim();
+        const branch = els.authBranch.value.trim() || 'main';
+        const token = els.authToken.value.trim();
+        els.authError.classList.add('hidden');
+        els.authBtnLabel.textContent = 'Verifying...';
+        try {
+          if (!token || token.length < 10) throw new Error('Please paste your full GitHub Personal Access Token (github_pat_...).');
+          const res = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+          });
+          if (res.status === 401) throw new Error('Token rejected (401) — check that you copied the full key without extra spaces or generate a new PAT.');
+          if (res.status === 404) throw new Error('Repository not found (404) — check Amazing02sketch/canvas-and-Linen.');
+          if (!res.ok) throw new Error(`GitHub returned error ${res.status}. Please check your token permissions.`);
+          const info = await res.json();
+          if (info.permissions && info.permissions.push === false) {
+            throw new Error('Token is read-only — enable Contents: Read and write in GitHub PAT settings.');
+          }
+          saveAuth({ repo, branch, token });
+          els.authToken.value = '';
+          showToast('Studio unlocked & connected to GitHub');
+          await pullFromGitHub(true);
+        } catch (err) {
+          els.authError.textContent = err.message || 'Verification failed.';
+          els.authError.classList.remove('hidden');
+        } finally {
+          els.authBtnLabel.textContent = 'Verify & Unlock Studio';
+        }
+      });
+
+      els.btnDemoMode.addEventListener('click', () => { els.authOverlay.classList.add('hidden'); updateConnectionUI(); });
+      els.btnLockStudio.addEventListener('click', () => {
+        if (ghAuth && ghAuth.token) { saveAuth(null); showToast('Studio locked — token cleared'); }
+        els.authOverlay.classList.remove('hidden');
+      });
+      els.btnPullGithub.addEventListener('click', () => pullFromGitHub(false));
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.'); return; }
+        const extMatch = file.name.split('.').pop().toLowerCase();
+        currentImageExt = ['jpg', 'jpeg', 'png', 'webp'].includes(extMatch) ? extMatch : 'jpg';
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          currentImageData = ev.target.result;
+          if (!els.inputImagePath.value.trim()) {
+            const slug = (els.inputId.value.trim() || 'edition-' + Date.now()).toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+            els.inputImagePath.value = `images/${slug}.${currentImageExt}`;
+          }
+          updateImageDropzoneUI(file.name);
+          updatePreviewAndSteps();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updateImageDropzoneUI(labelText) {
+        const src = currentImageData || els.inputImagePath.value.trim();
+        if (src) {
+          els.dropzoneEmpty.classList.add('hidden');
+          els.dropzonePreviewWrap.classList.remove('hidden');
+          els.dropzonePreviewImg.src = src;
+          els.dropzoneFileName.textContent = labelText || 'Linked cover';
+        } else {
+          els.dropzoneEmpty.classList.remove('hidden');
+          els.dropzonePreviewWrap.classList.add('hidden');
+          els.dropzonePreviewImg.src = '';
+        }
+      }
+
+      function addSpec(val) {
+        const clean = val.trim();
+        if (!clean || currentSpecs.includes(clean)) return;
+        currentSpecs.push(clean);
+        renderSpecChips();
+        updatePreviewAndSteps();
+      }
+
+      function removeSpec(val) {
+        currentSpecs = currentSpecs.filter((s) => s !== val);
+        renderSpecChips();
+        updatePreviewAndSteps();
+      }
+
+      function renderSpecChips() {
+        els.selectedSpecsList.innerHTML = '';
+        currentSpecs.forEach((s) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip-selected';
+          chip.innerHTML = `${escapeHtml(s)} <button type="button" aria-label="Remove">&times;</button>`;
+          chip.querySelector('button').addEventListener('click', () => removeSpec(s));
+          els.selectedSpecsList.appendChild(chip);
+        });
+      }
+
+      function generateId() {
+        const titleSlug = els.inputTitle.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        els.inputId.value = titleSlug || `studio-edition-${products.length + 1}`;
+        updatePreviewAndSteps();
+      }
+
+      function updatePreviewAndSteps() {
+        const title = els.inputTitle.value.trim();
+        const idVal = els.inputId.value.trim();
+        const cat = els.inputCategory.value;
+        const status = els.inputStatus.value;
+        const tag = els.inputTag.value.trim();
+        const shortDesc = els.inputShortDesc.value.trim();
+        const fullDesc = els.inputFullDesc.value.trim();
+        const priceINR = Number(els.inputPriceInr.value) || 0;
+        const priceUSD = Number(els.inputPriceUsd.value) || 0;
+        const checkoutUrl = els.inputCheckoutUrl.value.trim();
+        const sheetTitle = els.inputSheetTitle.value.trim();
+        const imgSrc = currentImageData || els.inputImagePath.value.trim();
+
+        els.previewCat.textContent = CATEGORY_LABELS[cat] || 'Digital Edition';
+        els.previewTitle.textContent = title || 'Untitled Digital Edition';
+        els.previewTag.textContent = tag || 'New';
+        els.previewShortDesc.textContent = shortDesc || 'Add a short summary describing what makes this edition calm and structured.';
+        els.previewPriceInr.textContent = priceINR === 0 ? 'FREE' : '₹' + priceINR.toLocaleString('en-IN');
+        els.previewPriceUsd.textContent = priceINR === 0 ? '· Free Download' : '/ $' + priceUSD;
+        els.previewSheetTitle.textContent = sheetTitle || title || 'Weekly Focus';
+
+        els.previewStatusPill.textContent = status;
+        els.previewStatusPill.className = status === 'Published' ? 'badge badge-olive' : 'badge';
+
+        if (checkoutUrl && checkoutUrl.startsWith('http')) {
+          els.previewLinkStatus.textContent = 'Cashfree Linked';
+          els.previewLinkStatus.className = 'badge badge-olive';
+        } else {
+          els.previewLinkStatus.textContent = 'Add Cashfree Link';
+          els.previewLinkStatus.className = 'badge badge-clay';
+        }
+
+        if (imgSrc) {
+          els.previewImg.src = imgSrc;
+          els.previewImg.classList.remove('hidden');
+          els.previewFallback.classList.add('hidden');
+        } else {
+          els.previewImg.classList.add('hidden');
+          els.previewFallback.classList.remove('hidden');
+        }
+
+        if (currentSpecs.length > 0) {
+          els.previewSpecsWrap.classList.remove('hidden');
+          els.previewSpecsWrap.innerHTML = currentSpecs.map((s) => `<span class="chip-btn" style="cursor:default;">✓ ${escapeHtml(s)}</span>`).join('');
+        } else {
+          els.previewSpecsWrap.classList.add('hidden');
+          els.previewSpecsWrap.innerHTML = '';
+        }
+
+        const checks = [
+          Boolean(imgSrc || sheetTitle),
+          Boolean(title && idVal),
+          Boolean(els.inputPriceInr.value !== '' && priceINR >= 0 && checkoutUrl),
+          Boolean(fullDesc || currentSpecs.length > 0)
+        ];
+        const doneCount = checks.filter(Boolean).length;
+        els.completionBadge.textContent = `${doneCount} / 4 steps ready`;
+        checks.forEach((done, idx) => els.stepPills[idx].classList.toggle('done', done));
+      }
+
+      let isFreeMode = false;
+      function setPricingMode(mode) {
+        isFreeMode = (mode === 'free');
+        if (els.modePaidBtn) els.modePaidBtn.classList.toggle('active', !isFreeMode);
+        if (els.modeFreeBtn) els.modeFreeBtn.classList.toggle('active', isFreeMode);
+        if (isFreeMode) {
+          els.inputPriceInr.value = '0';
+          els.inputPriceUsd.value = '0';
+          els.inputPriceInr.readOnly = true;
+          els.inputPriceUsd.readOnly = true;
+          if (els.priceFieldsWrap) els.priceFieldsWrap.style.opacity = '0.6';
+          if (els.checkoutUrlLabel) els.checkoutUrlLabel.textContent = 'Direct Free PDF Link (Google Drive) *';
+          els.inputCheckoutUrl.placeholder = 'https://drive.google.com/file/d/.../view';
+          if (els.checkoutUrlHint) els.checkoutUrlHint.innerHTML = 'Used for the <strong>Free Download</strong> button on your live storefront (no Cashfree needed).';
+        } else {
+          els.inputPriceInr.readOnly = false;
+          els.inputPriceUsd.readOnly = false;
+          if (els.priceFieldsWrap) els.priceFieldsWrap.style.opacity = '1';
+          if (els.inputPriceInr.value === '0') els.inputPriceInr.value = '';
+          if (els.inputPriceUsd.value === '0') els.inputPriceUsd.value = '';
+          if (els.checkoutUrlLabel) els.checkoutUrlLabel.textContent = 'Cashfree Checkout Payment Link *';
+          els.inputCheckoutUrl.placeholder = 'https://payments.cashfree.com/forms/...';
+          if (els.checkoutUrlHint) els.checkoutUrlHint.innerHTML = 'Used for the <strong>Buy Now — Instant Download</strong> button and Bag Checkout on your live site.';
+        }
+        updatePreviewAndSteps();
+      }
+
+      if (els.modePaidBtn) els.modePaidBtn.addEventListener('click', () => setPricingMode('paid'));
+      if (els.modeFreeBtn) els.modeFreeBtn.addEventListener('click', () => setPricingMode('free'));
+
+      function resetForm() {
+        editingId = null;
+        currentImageData = '';
+        currentSpecs = [];
+        els.form.reset();
+        els.editBanner.classList.add('hidden');
+        els.submitBtnLabel.textContent = 'Save & Publish to Live Site';
+        renderSpecChips();
+        updateImageDropzoneUI('');
+        updatePreviewAndSteps();
+      }
+
+      async function saveProduct(forcedStatus) {
+        const title = els.inputTitle.value.trim();
+        const idVal = els.inputId.value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+        const rawInr = els.inputPriceInr.value.trim();
+        const priceINR = rawInr === '' ? NaN : Number(rawInr);
+        const priceUSD = priceINR === 0 ? 0 : (Number(els.inputPriceUsd.value) || Math.max(1, Math.round(priceINR / 85)));
+        const checkoutUrl = els.inputCheckoutUrl.value.trim();
+
+        if (!title) { showToast('Please enter a Product Title.'); els.inputTitle.focus(); return; }
+        if (!idVal) { showToast('Please enter or auto-generate a Product ID.'); els.inputId.focus(); return; }
+        if (Number.isNaN(priceINR) || priceINR < 0) { showToast('Please enter 0 for Free or a valid INR price.'); els.inputPriceInr.focus(); return; }
+
+        const cat = els.inputCategory.value;
+        const repoImagePath = els.inputImagePath.value.trim() || (currentImageData ? `images/${idVal}.${currentImageExt}` : '');
+
+        const item = {
+          id: editingId || idVal,
+          category: cat,
+          categoryLabel: CATEGORY_LABELS[cat] || 'Digital Edition',
+          tag: els.inputTag.value.trim() || 'New',
+          status: forcedStatus || els.inputStatus.value,
+          title,
+          shortDesc: els.inputShortDesc.value.trim(),
+          fullDesc: els.inputFullDesc.value.trim() || els.inputShortDesc.value.trim(),
+          specs: currentSpecs.length ? [...currentSpecs] : ['Instant PDF Download'],
+          priceINR,
+          priceUSD,
+          sheetTitle: els.inputSheetTitle.value.trim() || title,
+          image: currentImageData || repoImagePath,
+          imagePath: repoImagePath,
+          checkoutUrl: checkoutUrl || '#contact',
+          updatedAt: new Date().toISOString()
+        };
+
+        if (editingId) {
+          const idx = products.findIndex((p) => p.id === editingId);
+          if (idx !== -1) products[idx] = item;
+        } else {
+          products.unshift(item);
+        }
+        persistProducts();
+
+        if (ghAuth && ghAuth.token) {
+          const prevLabel = els.submitBtnLabel.textContent;
+          els.submitBtnLabel.textContent = 'Publishing to GitHub...';
+          try {
+            if (currentImageData && currentImageData.startsWith('data:image') && repoImagePath) {
+              const base64Body = currentImageData.split(',')[1];
+              await ghPutFile(ghAuth.repo, ghAuth.branch, repoImagePath, base64Body, `Add cover image for ${item.id}`, ghAuth.token);
+            }
+            await pushCatalogToGitHub(`${editingId ? 'Update' : 'Add'} ${item.title}`);
+            showToast(`Published "${item.title}" to live site!`);
+          } catch (err) {
+            showToast(`Saved locally, GitHub error: ${err.message}`);
+          } finally {
+            els.submitBtnLabel.textContent = prevLabel;
+          }
+        } else {
+          showToast(`Saved "${item.title}" locally (Demo Mode)`);
+        }
+
+        resetForm();
+        switchTab('catalog');
+      }
+
+      function loadProductIntoForm(id) {
+        const p = products.find((item) => item.id === id);
+        if (!p) return;
+        editingId = p.id;
+        els.editBanner.classList.remove('hidden');
+        els.editBannerName.textContent = p.title;
+        els.submitBtnLabel.textContent = 'Update & Publish Live';
+
+        els.inputTitle.value = p.title || '';
+        els.inputId.value = p.id || '';
+        els.inputCategory.value = p.category || 'planners';
+        els.inputStatus.value = p.status || 'Published';
+        els.inputTag.value = p.tag || '';
+        els.inputShortDesc.value = p.shortDesc || '';
+        setPricingMode(Number(p.priceINR) === 0 ? 'free' : 'paid');
+        els.inputPriceInr.value = p.priceINR ?? '';
+        els.inputPriceUsd.value = p.priceUSD ?? '';
+        els.inputCheckoutUrl.value = p.checkoutUrl || '';
+        els.inputFullDesc.value = p.fullDesc || '';
+        els.inputSheetTitle.value = p.sheetTitle || '';
+        els.inputImagePath.value = p.imagePath || '';
+
+        currentImageData = p.image || '';
+        currentSpecs = Array.isArray(p.specs) ? [...p.specs] : String(p.specs || '').split('|').map((s) => s.trim()).filter(Boolean);
+
+        renderSpecChips();
+        updateImageDropzoneUI(p.imagePath || 'Current cover');
+        updatePreviewAndSteps();
+        switchTab('add');
+      }
+
+      function renderCatalog() {
+        const q = els.filterSearch.value.trim().toLowerCase();
+        const cat = els.filterCategory.value;
+        const st = els.filterStatus.value;
+
+        els.kpiTotal.textContent = String(products.length);
+        els.kpiPublished.textContent = String(products.filter((p) => p.status === 'Published').length);
+        els.kpiLinked.textContent = String(products.filter((p) => p.checkoutUrl && p.checkoutUrl.startsWith('http')).length);
+        const avg = products.length ? Math.round(products.reduce((s, p) => s + (Number(p.priceINR) || 0), 0) / products.length) : 0;
+        els.kpiAvg.textContent = '₹' + avg.toLocaleString('en-IN');
+
+        const list = products.filter((p) => {
+          const matchesQ = !q || p.title.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.shortDesc || '').toLowerCase().includes(q);
+          const matchesCat = cat === 'ALL' || p.category === cat;
+          const matchesSt = st === 'ALL' || p.status === st;
+          return matchesQ && matchesCat && matchesSt;
+        });
+
+        els.catalogGrid.innerHTML = '';
+        if (list.length === 0) { els.catalogEmpty.classList.remove('hidden'); return; }
+        els.catalogEmpty.classList.add('hidden');
+
+        list.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'prod-card';
+          card.innerHTML = `
+            <div class="preview-media">
+              <span class="preview-tag">${escapeHtml(p.tag || 'New')}</span>
+              ${
+                p.image
+                  ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" />`
+                  : `<div class="mini-sheet"><div class="mini-sheet-title">${escapeHtml(p.sheetTitle || p.title)}</div><div class="mini-bar"></div><div style="font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay-500);font-weight:700;">Canvas &amp; Linen</div></div>`
+              }
+            </div>
+            <div class="prod-body">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="preview-cat">${escapeHtml(p.categoryLabel || CATEGORY_LABELS[p.category] || 'Digital')}</span>
+                  <span class="badge ${p.status === 'Published' ? 'badge-olive' : ''}">${escapeHtml(p.status)}</span>
+                </div>
+                <h3 style="font-size:1.1rem; margin-top:6px;">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-muted mt-1">${escapeHtml(p.shortDesc || '')}</p>
+              </div>
+              <div>
+                <div class="preview-footer">
+                  <div>
+                    <span class="price-now">&#8377;${(Number(p.priceINR) || 0).toLocaleString('en-IN')}</span>
+                    <span class="text-xs text-muted" style="margin-left:5px;">/ $${Number(p.priceUSD) || 0}</span>
+                  </div>
+                  <span class="text-xs" style="color:${p.checkoutUrl && p.checkoutUrl.startsWith('http') ? 'var(--olive-600)' : 'var(--clay-600)'}; font-weight:600;">
+                    ${p.checkoutUrl && p.checkoutUrl.startsWith('http') ? 'Cashfree Ready' : 'No Link'}
+                  </span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-sm btn-edit" style="flex:1; background:var(--linen-100);">Edit</button>
+                  <button type="button" class="btn btn-sm btn-duplicate">Duplicate</button>
+                  <button type="button" class="btn btn-sm btn-delete" style="color:#9B433B;">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.btn-edit').addEventListener('click', () => loadProductIntoForm(p.id));
+          card.querySelector('.btn-duplicate').addEventListener('click', () => {
+            const copy = JSON.parse(JSON.stringify(p));
+            copy.id = p.id + '-copy-' + Date.now().toString().slice(-4);
+            copy.title = p.title + ' (Copy)';
+            copy.status = 'Draft';
+            copy.updatedAt = new Date().toISOString();
+            products.unshift(copy);
+            persistProducts();
+            renderCatalog();
+            showToast('Duplicated as Draft');
+          });
+          card.querySelector('.btn-delete').addEventListener('click', () => {
+            pendingDeleteId = p.id;
+            els.deleteModalName.textContent = p.title;
+            els.deleteModal.classList.remove('hidden');
+          });
+          els.catalogGrid.appendChild(card);
+        });
+      }
+
+      function getExportPayload() {
+        const cleanItems = products.map((p) => ({
+          id: p.id,
+          category: p.category,
+          categoryLabel: p.categoryLabel || CATEGORY_LABELS[p.category] || 'Digital Edition',
+          tag: p.tag || 'New',
+          status: p.status || 'Published',
+          title: p.title,
+          shortDesc: p.shortDesc || '',
+          fullDesc: p.fullDesc || p.shortDesc || '',
+          specs: Array.isArray(p.specs) ? p.specs.join(' | ') : String(p.specs || 'Instant PDF Download'),
+          priceINR: Number(p.priceINR) || 0,
+          priceUSD: Number(p.priceUSD) || 0,
+          sheetTitle: p.sheetTitle || p.title,
+          image: p.imagePath || (p.image && !p.image.startsWith('data:') ? p.image : ''),
+          checkoutUrl: p.checkoutUrl || '#contact',
+          updated_at: p.updatedAt
+        }));
+        return JSON.stringify({ store: 'Canvas & Linen Studio', products: cleanItems }, null, 2);
+      }
+
+      function renderSyncView() {
+        els.jsonItemCount.textContent = `${products.length} item${products.length === 1 ? '' : 's'}`;
+        els.jsonPreviewCode.textContent = getExportPayload();
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a); URL.revokeObjectURL(url);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else { fallbackCopy(text, msg); }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
+      }
+
+      // Listeners
+      els.tabs.add.addEventListener('click', () => switchTab('add'));
+      els.tabs.catalog.addEventListener('click', () => switchTab('catalog'));
+      els.tabs.sync.addEventListener('click', () => switchTab('sync'));
+      els.tabs.trends.addEventListener('click', () => { switchTab('trends'); updateTrendsUrl(); });
+
+      let activeTrendCat = 'planners';
+      function updateTrendsUrl() {
+        const keys = [els.trendK1.value, els.trendK2.value, els.trendK3.value].map((k) => k.trim()).filter(Boolean);
+        const params = new URLSearchParams();
+        if (els.trendDate.value) params.set('date', els.trendDate.value);
+        if (els.trendGeo.value) params.set('geo', els.trendGeo.value);
+        if (keys.length) params.set('q', keys.join(','));
+        const url = 'https://trends.google.com/trends/explore?' + params.toString();
+        els.btnOpenTrends.href = url;
+        els.trendUrlPreview.textContent = url;
+      }
+
+      [els.trendK1, els.trendK2, els.trendK3, els.trendGeo, els.trendDate].forEach((el) => {
+        el.addEventListener('input', updateTrendsUrl);
+        el.addEventListener('change', updateTrendsUrl);
+      });
+
+      document.querySelectorAll('.trend-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          els.trendK1.value = btn.dataset.k1 || '';
+          els.trendK2.value = btn.dataset.k2 || '';
+          els.trendK3.value = btn.dataset.k3 || '';
+          activeTrendCat = btn.dataset.cat || 'planners';
+          updateTrendsUrl();
+          showToast('Loaded trend comparison preset');
+        });
+      });
+
+      els.btnCopyTrendUrl.addEventListener('click', () => copyText(els.btnOpenTrends.href, 'Copied Google Trends link'));
+
+      els.btnTrendToProduct.addEventListener('click', () => {
+        const kw = els.trendK1.value.trim();
+        if (!kw) { showToast('Enter Keyword 1 first'); return; }
+        resetForm();
+        const titleCase = kw.replace(/\b\w/g, (c) => c.toUpperCase());
+        els.inputTitle.value = titleCase;
+        els.inputCategory.value = activeTrendCat;
+        generateId();
+        updatePreviewAndSteps();
+        switchTab('add');
+        showToast('Pre-filled new product from trend keyword');
+      });
+      updateTrendsUrl();
+      els.btnGoAdd.addEventListener('click', () => { resetForm(); switchTab('add'); });
+
+      els.dropzone.addEventListener('click', (e) => { if (!e.target.closest('button')) els.inputImageFile.click(); });
+      els.btnChangeImage.addEventListener('click', () => els.inputImageFile.click());
+      els.btnRemoveImage.addEventListener('click', () => {
+        currentImageData = ''; els.inputImageFile.value = ''; els.inputImagePath.value = '';
+        updateImageDropzoneUI(''); updatePreviewAndSteps();
+      });
+      els.inputImageFile.addEventListener('change', (e) => { if (e.target.files[0]) handleImageFile(e.target.files[0]); });
+      els.dropzone.addEventListener('dragover', (e) => { e.preventDefault(); els.dropzone.classList.add('dropzone-active'); });
+      els.dropzone.addEventListener('dragleave', () => els.dropzone.classList.remove('dropzone-active'));
+      els.dropzone.addEventListener('drop', (e) => {
+        e.preventDefault(); els.dropzone.classList.remove('dropzone-active');
+        if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+      });
+
+      document.querySelectorAll('.preset-spec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => addSpec(btn.dataset.spec));
+      });
+      els.btnAddSpec.addEventListener('click', () => { addSpec(els.inputCustomSpec.value); els.inputCustomSpec.value = ''; });
+      els.inputCustomSpec.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addSpec(els.inputCustomSpec.value); els.inputCustomSpec.value = ''; }
+      });
+
+      els.btnAutoId.addEventListener('click', generateId);
+      els.btnCancelEdit.addEventListener('click', resetForm);
+      els.btnResetForm.addEventListener('click', () => { resetForm(); showToast('Form cleared'); });
+      els.btnSaveDraft.addEventListener('click', () => saveProduct('Draft'));
+      els.form.addEventListener('submit', (e) => { e.preventDefault(); saveProduct(); });
+
+      [
+        els.inputImagePath, els.inputSheetTitle, els.inputTitle, els.inputId,
+        els.inputCategory, els.inputStatus, els.inputTag, els.inputShortDesc,
+        els.inputPriceInr, els.inputPriceUsd, els.inputCheckoutUrl, els.inputFullDesc
+      ].forEach((el) => {
+        el.addEventListener('input', () => {
+          if (el === els.inputImagePath && !currentImageData) updateImageDropzoneUI(els.inputImagePath.value.trim());
+          updatePreviewAndSteps();
+        });
+        el.addEventListener('change', updatePreviewAndSteps);
+      });
+
+      [els.filterSearch, els.filterCategory, els.filterStatus].forEach((el) => {
+        el.addEventListener('input', renderCatalog);
+        el.addEventListener('change', renderCatalog);
+      });
+
+      els.btnCancelDelete.addEventListener('click', () => { pendingDeleteId = null; els.deleteModal.classList.add('hidden'); });
+      els.btnConfirmDelete.addEventListener('click', async () => {
+        if (pendingDeleteId) {
+          products = products.filter((p) => p.id !== pendingDeleteId);
+          persistProducts();
+          renderCatalog();
+          if (ghAuth && ghAuth.token) {
+            try { await pushCatalogToGitHub('Delete edition via Owner Portal'); showToast('Deleted & synced to live site'); }
+            catch (err) { showToast('Deleted locally, GitHub sync failed'); }
+          } else { showToast('Edition deleted'); }
+        }
+        pendingDeleteId = null;
+        els.deleteModal.classList.add('hidden');
+      });
+
+      els.btnPushGithub.addEventListener('click', async () => {
+        if (!ghAuth || !ghAuth.token) { els.authOverlay.classList.remove('hidden'); showToast('Connect your GitHub token first'); return; }
+        try { await pushCatalogToGitHub('Sync full catalog via Owner Portal'); showToast('Catalog pushed to live GitHub repo!'); }
+        catch (err) { showToast(err.message || 'Push failed'); }
+      });
+
+      els.btnDownloadJson.addEventListener('click', () => { downloadFile('products.json', getExportPayload(), 'application/json'); showToast('Downloaded products.json'); });
+      els.btnDownloadCsv.addEventListener('click', () => {
+        const headers = ['id', 'category', 'categoryLabel', 'tag', 'title', 'shortDesc', 'fullDesc', 'specs', 'priceINR', 'priceUSD', 'sheetTitle', 'image', 'checkoutUrl'];
+        const rows = products.map((p) =>
+          [p.id, p.category, p.categoryLabel, p.tag, p.title, p.shortDesc, p.fullDesc, Array.isArray(p.specs) ? p.specs.join(' | ') : p.specs, p.priceINR, p.priceUSD, p.sheetTitle, p.imagePath || '', p.checkoutUrl]
+            .map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`)
+            .join(',')
+        );
+        downloadFile('canvas-and-linen-products.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
+        showToast('Downloaded CSV');
+      });
+      els.btnCopyJson.addEventListener('click', () => copyText(getExportPayload(), 'Copied products.json'));
+
+      els.inputImportJson.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const list = Array.isArray(parsed) ? parsed : parsed.products;
+            if (!Array.isArray(list)) throw new Error('Invalid format');
+            products = list.map((item, i) => ({
+              id: item.id || 'edition-' + (i + 1),
+              category: ['planners', 'study', 'montessori'].includes(item.category) ? item.category : 'planners',
+              categoryLabel: item.categoryLabel || CATEGORY_LABELS[item.category] || 'Digital Edition',
+              tag: item.tag || 'New',
+              status: item.status || 'Published',
+              title: item.title || 'Imported Edition',
+              shortDesc: item.shortDesc || item.tagline || '',
+              fullDesc: item.fullDesc || item.description || '',
+              specs: Array.isArray(item.specs) ? item.specs : String(item.specs || 'Instant PDF Download').split('|').map((s) => s.trim()).filter(Boolean),
+              priceINR: Number(item.priceINR ?? item.price_inr) || 0,
+              priceUSD: Number(item.priceUSD ?? item.price_usd) || 0,
+              sheetTitle: item.sheetTitle || item.title || 'Studio Edition',
+              image: item.image || '',
+              imagePath: item.image || '',
+              checkoutUrl: item.checkoutUrl || item.checkout_url || '',
+              updatedAt: item.updated_at || new Date().toISOString()
+            }));
+            persistProducts();
+            renderSyncView();
+            showToast(`Imported ${products.length} editions`);
+          } catch (err) { showToast('Could not parse JSON file'); }
+        };
+        reader.readAsText(file);
+      });
+
+      persistProducts();
+      updateConnectionUI();
+      updatePreviewAndSteps();
+      if (ghAuth && ghAuth.token) pullFromGitHub(true);
+    })();
+  </script>
+</body>
+</html>
+```
