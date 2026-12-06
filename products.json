@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-monthly-budget-planner",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "New",
+      "status": "Published",
+      "title": "2027 Monthly Budget & Paycheck Planner",
+      "shortDesc": "",
+      "fullDesc": "A calm, currency-neutral 6-page hyperlinked A4 finance planner for 2027—combining a 12-month overview, zero-based paycheck budget, 22-row daily expense log, visual sinking funds, and a subscription & debt audit.",
+      "specs": "Instant Digital Download",
+      "priceINR": 399,
+      "priceUSD": 7,
+      "sheetTitle": "2027 Monthly Budget & Paycheck Planner",
+      "image": "images/edition-1796557444523.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=hjgG",
+      "updated_at": "2026-12-06T11:45:32.559Z"
+    },
+    {
       "id": "2027-ielts-band-8-5-pack",
       "category": "study",
       "categoryLabel": "Study Toolkit",
