@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "2027-ielts-band-8-5-pack",
+      "category": "study",
+      "categoryLabel": "Study Toolkit",
+      "tag": "2027 Exam Prep",
+      "status": "Published",
+      "title": "IELTS Mastery · Band 8.5 Study Pack (2027)",
+      "shortDesc": "",
+      "fullDesc": "A calm, hyperlinked 7-page A4 IELTS toolkit built for Band 8.5 targets—featuring a 6-week 4-skill roadmap, Reading /40 score log, Task 2 essay blueprint, Band 8+ vocab flashcards, Speaking cue-card studio, and mock test ledger.",
+      "specs": "Instant Digital Download",
+      "priceINR": 449,
+      "priceUSD": 8,
+      "sheetTitle": "IELTS Mastery · Band 8.5 Study Pack (2027)",
+      "image": "images/edition-1796556707108.jpg",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=bbbnbfjhGnjggJbhfhbnjgU",
+      "updated_at": "2026-12-06T11:34:41.526Z"
+    },
+    {
       "id": "the-slow-daily-folio---undated-editorial-edition",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
