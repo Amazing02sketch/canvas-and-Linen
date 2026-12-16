@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Canvas &amp; Linen Studio — Minimalist Digital Planners &amp; Learning Essentials</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F4EFE6' stroke='%23C8A464' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='25.5' fill='none' stroke='%234A533E' stroke-opacity='0.35' stroke-width='1'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%231E1E1C'%3EC%3Ctspan font-style='italic' font-size='16' fill='%234A533E'%3E %26amp; %3C/tspan%3EL%3C/text%3E%3C/svg%3E" />
   <script>
     // =========================================================================
     // CONNECTED DATA SOURCES:
@@ -63,8 +64,8 @@
     header { position: sticky; top: 0; z-index: 50; background: rgba(247, 244, 239, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-hairline); }
     .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-monogram { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-canvas); display: grid; place-items: center; border: 1px solid var(--border-hairline); flex-shrink: 0; transition: var(--transition); }
-    .brand:hover .brand-monogram { transform: rotate(8deg); box-shadow: 0 0 16px rgba(200, 164, 100, 0.35); }
+    .brand-monogram { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FAF7F1, #E6DFD3); display: grid; place-items: center; border: 1px solid rgba(200, 164, 100, 0.72); box-shadow: inset 0 0 0 3px rgba(247, 244, 239, 0.85), 0 4px 12px rgba(30, 30, 28, 0.07); flex-shrink: 0; transition: var(--transition); }
+    .brand:hover .brand-monogram { transform: translateY(-1px) scale(1.04); box-shadow: inset 0 0 0 3px rgba(247, 244, 239, 0.9), 0 6px 18px rgba(200, 164, 100, 0.32); }
     .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-name { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dark); }
     .brand-sub { font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-clay); margin-top: 2px; font-weight: 600; }
@@ -370,10 +371,9 @@
     <div class="nav-wrap">
       <a href="#" class="brand">
         <div class="brand-monogram" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
-            <text x="6" y="25" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" fill="#1E1E1C">C</text>
-            <text x="19" y="30" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" fill="#1E1E1C">L</text>
-            <text x="15" y="22" font-family="Cormorant Garamond, Georgia, serif" font-size="11" font-style="italic" fill="#4A533E">&amp;</text>
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="19.5" stroke="#4A533E" stroke-opacity="0.28" stroke-width="0.8" />
+            <text x="22" y="27" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600" letter-spacing="0.5" fill="#1E1E1C">C<tspan font-size="12" font-style="italic" font-weight="500" fill="#8C6D53"> &amp; </tspan>L</text>
           </svg>
         </div>
         <div class="brand-text">
@@ -694,7 +694,9 @@
               <div>
                 <div class="detail-label">Follow the Studio</div>
                 <div class="social-pills">
+                  <a href="https://www.instagram.com/canvaslinenstudio/" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram • @canvaslinenstudio</a>
                   <a href="https://www.pinterest.com/canvasandlinen/" target="_blank" rel="noopener noreferrer" class="social-pill">Pinterest • @canvasandlinen</a>
+                  <a href="https://www.threads.net/@canvaslinenstudio" target="_blank" rel="noopener noreferrer" class="social-pill">Threads • @canvaslinenstudio</a>
                   <a href="https://x.com/TejasParmaarth" target="_blank" rel="noopener noreferrer" class="social-pill">X • @TejasParmaarth</a>
                 </div>
               </div>
@@ -764,8 +766,10 @@
           <span><strong>Email:</strong> <a href="mailto:support@canvasandlinenstudio.com" style="text-decoration:underline;">support@canvasandlinenstudio.com</a></span>
           <span><strong>Support Hours:</strong> Mon – Sat, 10 AM – 6 PM IST</span>
           <div class="footer-socials">
+            <a href="https://www.instagram.com/canvaslinenstudio/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Instagram</a>
             <a href="https://www.pinterest.com/canvasandlinen/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Pinterest</a>
-            <a href="https://x.com/TejasParmaarth" target="_blank" rel="noopener noreferrer" class="footer-social-link">X / Twitter</a>
+            <a href="https://www.threads.net/@canvaslinenstudio" target="_blank" rel="noopener noreferrer" class="footer-social-link">Threads</a>
+            <a href="https://x.com/TejasParmaarth" target="_blank" rel="noopener noreferrer" class="footer-social-link">X</a>
           </div>
         </div>
       </div>
