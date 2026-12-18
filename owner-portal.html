@@ -171,6 +171,10 @@
     }
     .dropzone-preview { display: flex; align-items: center; gap: 14px; text-align: left; }
     .dropzone-preview img { width: 96px; height: 76px; object-fit: cover; border-radius: 12px; border: 1px solid var(--linen-200); background: var(--pure); flex-shrink: 0; }
+    .upload-btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+    .btn-label { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 0; cursor: pointer; }
+    .upload-notice { background: var(--clay-50); border: 1px solid rgba(140, 109, 83, 0.35); color: var(--clay-600); border-radius: 12px; padding: 10px 12px; font-size: 0.78rem; margin-bottom: 14px; line-height: 1.45; }
+    .upload-meta { font-size: 0.72rem; color: var(--olive-700); margin-top: 2px; }
 
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip-btn {
@@ -384,26 +388,34 @@
             </div>
 
             <div id="image-dropzone" class="dropzone">
-              <input type="file" id="input-image-file" accept="image/*" class="sr-only" />
+              <input type="file" id="input-image-photos" accept="image/*" class="sr-only" />
+              <input type="file" id="input-image-files" class="sr-only" />
               <div id="dropzone-empty">
                 <div class="dropzone-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                 </div>
-                <p class="text-sm" style="font-weight:600;">Tap or drag cover mockup here</p>
-                <p class="text-xs text-muted mt-1">Committed automatically to <code>images/</code> on publish (optional — fallback mockup shows if blank)</p>
+                <p class="text-sm" style="font-weight:600;">Upload cover image from Photos or Files</p>
+                <p class="text-xs text-muted mt-1">Supports PNG, JPG &amp; WEBP &middot; Auto-uploads to <code>images/</code> on publish</p>
+                <div class="upload-btn-row">
+                  <label for="input-image-photos" class="btn btn-primary btn-sm btn-label">Choose from Photos</label>
+                  <label for="input-image-files" class="btn btn-sm btn-label">Browse Files (iPad / Drive)</label>
+                </div>
               </div>
               <div id="dropzone-preview-wrap" class="dropzone-preview hidden">
                 <img id="dropzone-preview-img" src="" alt="Cover preview" />
                 <div>
                   <p id="dropzone-file-name" class="text-sm" style="font-weight:600;">Cover ready</p>
-                  <p class="text-xs text-muted mt-1">Will auto-publish with your product</p>
+                  <p id="dropzone-file-meta" class="upload-meta">Will auto-publish with your product</p>
                   <div class="action-group mt-2">
-                    <button type="button" id="btn-change-image" class="btn btn-sm">Replace</button>
+                    <label for="input-image-photos" class="btn btn-sm btn-label">Photos</label>
+                    <label for="input-image-files" class="btn btn-sm btn-label">Files</label>
                     <button type="button" id="btn-remove-image" class="btn btn-sm" style="color:#9B433B;">Remove</button>
                   </div>
                 </div>
               </div>
             </div>
+
+            <div id="image-upload-notice" class="upload-notice hidden"></div>
 
             <div class="grid-2">
               <div>
@@ -889,12 +901,14 @@
           document.getElementById('step-pill-4')
         ],
         dropzone: document.getElementById('image-dropzone'),
-        inputImageFile: document.getElementById('input-image-file'),
+        inputImagePhotos: document.getElementById('input-image-photos'),
+        inputImageFiles: document.getElementById('input-image-files'),
         dropzoneEmpty: document.getElementById('dropzone-empty'),
         dropzonePreviewWrap: document.getElementById('dropzone-preview-wrap'),
         dropzonePreviewImg: document.getElementById('dropzone-preview-img'),
         dropzoneFileName: document.getElementById('dropzone-file-name'),
-        btnChangeImage: document.getElementById('btn-change-image'),
+        dropzoneFileMeta: document.getElementById('dropzone-file-meta'),
+        imageUploadNotice: document.getElementById('image-upload-notice'),
         btnRemoveImage: document.getElementById('btn-remove-image'),
         inputImagePath: document.getElementById('input-image-path'),
         inputSheetTitle: document.getElementById('input-sheet-title'),
@@ -1165,30 +1179,134 @@
       });
       els.btnPullGithub.addEventListener('click', () => pullFromGitHub(false));
 
+      function normalizeImageUrl(rawUrl) {
+        const val = String(rawUrl || '').trim();
+        if (!val) return '';
+        const driveFileMatch = val.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveFileMatch) return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
+        const driveOpenMatch = val.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+        if (driveOpenMatch) return `https://lh3.googleusercontent.com/d/${driveOpenMatch[1]}`;
+        return val;
+      }
+
+      function setImageNotice(msg) {
+        if (!els.imageUploadNotice) return;
+        if (msg) {
+          els.imageUploadNotice.textContent = msg;
+          els.imageUploadNotice.classList.remove('hidden');
+        } else {
+          els.imageUploadNotice.textContent = '';
+          els.imageUploadNotice.classList.add('hidden');
+        }
+      }
+
       function handleImageFile(file) {
-        if (!file || !file.type.startsWith('image/')) { showToast('Please select a valid image file.'); return; }
-        const extMatch = file.name.split('.').pop().toLowerCase();
-        currentImageExt = ['jpg', 'jpeg', 'png', 'webp'].includes(extMatch) ? extMatch : 'jpg';
+        if (!file) return;
+        setImageNotice('');
+        const fileName = file.name || 'cover.jpg';
+        const extMatch = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : '';
+        const mime = (file.type || '').toLowerCase();
+
+        if (extMatch === 'pdf' || mime === 'application/pdf') {
+          setImageNotice('You picked a PDF file. Step 1 is only for your cover mockup image (PNG, JPG, or WEBP). Paste your PDF download or Cashfree checkout link in Step 3 below.');
+          showToast('Step 1 is for cover images — put PDF links in Step 3');
+          return;
+        }
+
+        const allowedImageExts = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'avif', 'heic', 'heif'];
+        const isImage = mime.startsWith('image/') || allowedImageExts.includes(extMatch);
+        if (!isImage) {
+          setImageNotice(`"${fileName}" is not an image file. Please choose a PNG, JPG, or WEBP cover mockup.`);
+          showToast('Please select a PNG, JPG, or WEBP image.');
+          return;
+        }
+
         const reader = new FileReader();
+        reader.onerror = function () {
+          setImageNotice('Could not read that file. If it is stored in iCloud/Drive, tap it once in Files so it downloads locally, then try again.');
+          showToast('Could not read file — please try again');
+        };
         reader.onload = function (ev) {
-          currentImageData = ev.target.result;
-          if (!els.inputImagePath.value.trim()) {
-            const slug = (els.inputId.value.trim() || 'edition-' + Date.now()).toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-            els.inputImagePath.value = `images/${slug}.${currentImageExt}`;
+          let dataUrl = ev.target.result;
+          // Fix empty or generic MIME prefix from iPad Files / Google Drive picker
+          if (typeof dataUrl === 'string' && !dataUrl.startsWith('data:image/')) {
+            const fallbackMime = extMatch === 'png' ? 'image/png' : (extMatch === 'webp' ? 'image/webp' : (extMatch === 'gif' ? 'image/gif' : 'image/jpeg'));
+            const commaIdx = dataUrl.indexOf(',');
+            if (commaIdx !== -1) dataUrl = `data:${fallbackMime};base64,${dataUrl.slice(commaIdx + 1)}`;
           }
-          updateImageDropzoneUI(file.name);
-          updatePreviewAndSteps();
+
+          const finishWithData = (finalDataUrl, finalExt, metaText) => {
+            currentImageData = finalDataUrl;
+            currentImageExt = finalExt;
+            const slug = (els.inputId.value.trim() || 'edition-' + Date.now()).toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+            if (!els.inputImagePath.value.trim() || els.inputImagePath.value.trim().startsWith('images/')) {
+              els.inputImagePath.value = `images/${slug}.${currentImageExt}`;
+            }
+            updateImageDropzoneUI(fileName, metaText);
+            updatePreviewAndSteps();
+            showToast('Cover image ready!');
+          };
+
+          // Keep SVG as-is; optimize large raster images so GitHub upload stays fast on iPad
+          if (extMatch === 'svg' || mime === 'image/svg+xml') {
+            finishWithData(dataUrl, 'svg', 'SVG ready · Auto-uploads on publish');
+            return;
+          }
+
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 1500;
+            const needsResize = img.width > maxDim || img.height > maxDim || file.size > 1600000;
+            if (!needsResize && ['jpg', 'jpeg', 'png', 'webp'].includes(extMatch)) {
+              const kb = Math.round(file.size / 1024);
+              finishWithData(dataUrl, extMatch === 'jpeg' ? 'jpg' : extMatch, `${img.width}×${img.height}px · ${kb} KB · Ready to publish`);
+              return;
+            }
+            try {
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              const keepPng = (extMatch === 'png' && file.size <= 1600000);
+              if (!keepPng) {
+                ctx.fillStyle = '#F7F4EF';
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.drawImage(img, 0, 0, w, h);
+              const outMime = keepPng ? 'image/png' : 'image/jpeg';
+              const outExt = keepPng ? 'png' : 'jpg';
+              const optimized = keepPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.9);
+              finishWithData(optimized, outExt, `${w}×${h}px · Optimized for fast storefront loading`);
+            } catch (err) {
+              const fallbackExt = ['jpg', 'jpeg', 'png', 'webp'].includes(extMatch) ? (extMatch === 'jpeg' ? 'jpg' : extMatch) : 'jpg';
+              finishWithData(dataUrl, fallbackExt, 'Ready to auto-publish with your product');
+            }
+          };
+          img.onerror = function () {
+            if (extMatch === 'heic' || extMatch === 'heif') {
+              setImageNotice('HEIC files from Files cannot preview directly in Chrome. Tap "Choose from Photos" instead — iPad Photos converts it to JPG automatically!');
+              showToast('Use "Choose from Photos" for HEIC images');
+              return;
+            }
+            setImageNotice('Could not preview this image file. Please save it as PNG or JPG and try again.');
+            showToast('Image format not supported in browser');
+          };
+          img.src = dataUrl;
         };
         reader.readAsDataURL(file);
       }
 
-      function updateImageDropzoneUI(labelText) {
-        const src = currentImageData || els.inputImagePath.value.trim();
+      function updateImageDropzoneUI(labelText, metaText) {
+        const src = currentImageData || normalizeImageUrl(els.inputImagePath.value.trim());
         if (src) {
           els.dropzoneEmpty.classList.add('hidden');
           els.dropzonePreviewWrap.classList.remove('hidden');
           els.dropzonePreviewImg.src = src;
           els.dropzoneFileName.textContent = labelText || 'Linked cover';
+          if (els.dropzoneFileMeta) els.dropzoneFileMeta.textContent = metaText || 'Will auto-publish with your product';
         } else {
           els.dropzoneEmpty.classList.remove('hidden');
           els.dropzonePreviewWrap.classList.add('hidden');
@@ -1239,7 +1357,7 @@
         const priceUSD = Number(els.inputPriceUsd.value) || 0;
         const checkoutUrl = els.inputCheckoutUrl.value.trim();
         const sheetTitle = els.inputSheetTitle.value.trim();
-        const imgSrc = currentImageData || els.inputImagePath.value.trim();
+        const imgSrc = currentImageData || normalizeImageUrl(els.inputImagePath.value.trim());
 
         els.previewCat.textContent = CATEGORY_LABELS[cat] || 'Digital Edition';
         els.previewTitle.textContent = title || 'Untitled Digital Edition';
@@ -1253,10 +1371,10 @@
         els.previewStatusPill.className = status === 'Published' ? 'badge badge-olive' : 'badge';
 
         if (checkoutUrl && checkoutUrl.startsWith('http')) {
-          els.previewLinkStatus.textContent = 'Cashfree Linked';
+          els.previewLinkStatus.textContent = priceINR === 0 ? 'Free Link Ready' : 'Cashfree Linked';
           els.previewLinkStatus.className = 'badge badge-olive';
         } else {
-          els.previewLinkStatus.textContent = 'Add Cashfree Link';
+          els.previewLinkStatus.textContent = priceINR === 0 ? 'Add Free PDF Link' : 'Add Cashfree Link';
           els.previewLinkStatus.className = 'badge badge-clay';
         }
 
@@ -1322,6 +1440,9 @@
         editingId = null;
         currentImageData = '';
         currentSpecs = [];
+        setImageNotice('');
+        if (els.inputImagePhotos) els.inputImagePhotos.value = '';
+        if (els.inputImageFiles) els.inputImageFiles.value = '';
         els.form.reset();
         els.editBanner.classList.add('hidden');
         els.submitBtnLabel.textContent = 'Save & Publish to Live Site';
@@ -1343,7 +1464,8 @@
         if (Number.isNaN(priceINR) || priceINR < 0) { showToast('Please enter 0 for Free or a valid INR price.'); els.inputPriceInr.focus(); return; }
 
         const cat = els.inputCategory.value;
-        const repoImagePath = els.inputImagePath.value.trim() || (currentImageData ? `images/${idVal}.${currentImageExt}` : '');
+        const rawPath = els.inputImagePath.value.trim();
+        const repoImagePath = rawPath ? (rawPath.startsWith('http') ? normalizeImageUrl(rawPath) : rawPath) : (currentImageData ? `images/${idVal}.${currentImageExt}` : '');
 
         const item = {
           id: editingId || idVal,
@@ -1607,13 +1729,26 @@
       updateTrendsUrl();
       els.btnGoAdd.addEventListener('click', () => { resetForm(); switchTab('add'); });
 
-      els.dropzone.addEventListener('click', (e) => { if (!e.target.closest('button')) els.inputImageFile.click(); });
-      els.btnChangeImage.addEventListener('click', () => els.inputImageFile.click());
-      els.btnRemoveImage.addEventListener('click', () => {
-        currentImageData = ''; els.inputImageFile.value = ''; els.inputImagePath.value = '';
-        updateImageDropzoneUI(''); updatePreviewAndSteps();
+      els.dropzone.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('label') || e.target.tagName === 'INPUT') return;
+        els.inputImageFiles.click();
       });
-      els.inputImageFile.addEventListener('change', (e) => { if (e.target.files[0]) handleImageFile(e.target.files[0]); });
+      els.btnRemoveImage.addEventListener('click', () => {
+        currentImageData = '';
+        els.inputImagePhotos.value = '';
+        els.inputImageFiles.value = '';
+        els.inputImagePath.value = '';
+        setImageNotice('');
+        updateImageDropzoneUI('');
+        updatePreviewAndSteps();
+      });
+      [els.inputImagePhotos, els.inputImageFiles].forEach((inputEl) => {
+        inputEl.addEventListener('change', (e) => {
+          const picked = e.target.files && e.target.files[0];
+          if (picked) handleImageFile(picked);
+          e.target.value = '';
+        });
+      });
       els.dropzone.addEventListener('dragover', (e) => { e.preventDefault(); els.dropzone.classList.add('dropzone-active'); });
       els.dropzone.addEventListener('dragleave', () => els.dropzone.classList.remove('dropzone-active'));
       els.dropzone.addEventListener('drop', (e) => {
