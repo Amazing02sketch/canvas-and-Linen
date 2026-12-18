@@ -223,23 +223,6 @@
       "updated_at": "2026-12-04T15:57:00.773Z"
     },
     {
-      "id": "all-in-one-planner",
-      "category": "planners",
-      "categoryLabel": "Minimalist Planner",
-      "tag": "Bestseller",
-      "status": "Published",
-      "title": "2026–2027 Deep Focus Digital Planner",
-      "shortDesc": "Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.",
-      "fullDesc": "A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.",
-      "specs": "Hyperlinked PDF (120+ Pages) | GoodNotes & Notability | Instant Download",
-      "priceINR": 499,
-      "priceUSD": 9,
-      "sheetTitle": "Weekly Focus",
-      "image": "",
-      "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-1",
-      "updated_at": "2026-12-03T10:00:00Z"
-    },
-    {
       "id": "academic-study-toolkit",
       "category": "study",
       "categoryLabel": "Study Toolkit",
@@ -255,6 +238,23 @@
       "image": "",
       "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-2",
       "updated_at": "2026-12-03T09:30:00Z"
+    },
+    {
+      "id": "montessori-sandpaper-cards",
+      "category": "montessori",
+      "categoryLabel": "Montessori Essentials",
+      "tag": "Ages 2–6",
+      "status": "Published",
+      "title": "Montessori Nomenclature & Phonics Kit",
+      "shortDesc": "120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.",
+      "fullDesc": "Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.",
+      "specs": "Printable PDF Bundle (A4 & Letter) | Ready for Home Lamination | Instant Access",
+      "priceINR": 449,
+      "priceUSD": 8,
+      "sheetTitle": "3-Part Cards",
+      "image": "",
+      "checkoutUrl": "https://payments.cashfree.com/forms/YOUR-LINK-3",
+      "updated_at": "2026-12-03T09:00:00Z"
     }
   ]
 }
