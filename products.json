@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "blood-pressure-medication-log-book",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "Large Print · 2 Years",
+      "status": "Published",
+      "title": "Large-Print Blood Pressure & Medication Log Book (120-Page Printable PDF)",
+      "shortDesc": "120-page large-print AM/PM blood pressure, heart rate & medication log with 106 weekly spreads and doctor visit notes.",
+      "fullDesc": "Stop squinting at cramped notebooks. This 120-page Large-Print Blood Pressure & Medication Log Book (8.5 × 11 in) gives you spacious morning and evening rows to track readings clearly and bring organized records to every doctor visit. Includes a Blood Pressure Category Reference Guide & 6 Home Accuracy Tips, Medical Contacts & Emergency Info page, 2-page Medication & Daily Dosage Schedule (AM/Noon/PM/Bed), 106 Weekly Large-Print AM & PM Log Spreads (over 2 full years of tracking), and 8 Doctor Visit Note pages. Print at home or use digitally on iPad.",
+      "specs": "300 DPI A4 & US Letter Print | Instant Digital Download | Lifetime File Updates | 120 Large-Print Pages (8.5 × 11 in) | 106 Weekly AM & PM Spreads (2 Full Years) | Medication Schedule & 8 Doctor Visit Pages",
+      "priceINR": 249,
+      "priceUSD": 5,
+      "sheetTitle": "Large-Print Blood Pressure & Medication Log Book (120-Page Printable PDF)",
+      "image": "images/edition-1797587450787.png",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=gvggggH",
+      "updated_at": "2026-12-18T09:57:11.546Z"
+    },
+    {
       "id": "2027-monthly-budget-planner",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
