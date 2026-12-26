@@ -4,12 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Canvas &amp; Linen Studio — Minimalist Digital Planners &amp; Study Toolkits</title>
-  <script>
-    // =========================================================================
-    // YOUR CONNECTED GOOGLE SHEET CSV LINK (LINE 10):
-    window.GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1-aXE5UeQWrHtYrR1GfF_RjZIsowvLix5v2Sf4g1RZlE/gviz/tq?tqx=out:csv";
-    // =========================================================================
-  </script>
   <meta name="description" content="Minimalist planners, study toolkits &amp; Montessori learning essentials by Canvas &amp; Linen Studio (Tejas Parmaarth). Instant digital download." />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -148,7 +142,7 @@
     .planner-tab:hover { background-color: var(--olive-hover); }
     .planner-tab.active { background-color: var(--bronze); color: #FFFFFF; }
 
-    /* Existing Full Storefront Sections Below Page 2 */
+    /* Storefront Sections Below Page 2 */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -187,10 +181,11 @@
     .mini-bar.short { width: 65%; } .mini-bar.med { width: 85%; }
     .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
     .product-cat { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; font-weight: 600; }
-    .product-title { font-family: var(--serif); font-size: 1.48rem; font-weight: 600; line-height: 1.18; margin-bottom: 8px; color: var(--ink-charcoal); }
+    .product-title { font-family: var(--serif); font-size: 1.44rem; font-weight: 600; line-height: 1.2; margin-bottom: 8px; color: var(--ink-charcoal); }
     .product-desc { font-size: 0.84rem; color: var(--ink-body); margin-bottom: 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border-hairline); flex-wrap: wrap; }
-    .product-price { font-size: 1.1rem; font-weight: 600; color: var(--ink-charcoal); }
+    .product-price { font-size: 1.08rem; font-weight: 600; color: var(--ink-charcoal); }
+    .product-price.is-free { color: var(--olive-primary); letter-spacing: 0.06em; }
     .card-actions { display: flex; align-items: center; gap: 8px; }
     .details-btn { padding: 8px 13px; border-radius: 999px; background: var(--olive-primary); color: #F7F5F0; font-size: 0.74rem; font-weight: 600; border: none; cursor: pointer; transition: var(--transition); }
     .details-btn:hover { background: var(--olive-hover); }
@@ -535,7 +530,7 @@
       </div>
     </section>
 
-    <!-- Live Google Sheets Product Collection -->
+    <!-- Live Product Collection (Synced Live From products.json / owner-portal.html) -->
     <section class="section" id="catalog">
       <div class="section-head reveal">
         <div><div class="section-eyebrow">Curated Digital Editions</div><h2 class="section-title">Studio Collection</h2></div>
@@ -544,20 +539,21 @@
           <button type="button" class="filter-btn" onclick="filterProducts('planners', this)">Minimalist Planners</button>
           <button type="button" class="filter-btn" onclick="filterProducts('study', this)">Study Toolkits</button>
           <button type="button" class="filter-btn" onclick="filterProducts('montessori', this)">Montessori Essentials</button>
+          <button type="button" class="filter-btn" onclick="filterProducts('free', this)">Free Downloads</button>
         </div>
       </div>
       <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- Free Sample -->
+    <!-- Free Sample (Linked to Your Real Free Starter PDF) -->
     <section class="section" id="free-sample" style="padding-top: 0;">
       <div class="sample-banner reveal">
         <div>
           <div class="section-eyebrow">Try Before You Buy</div>
-          <h2>Test a Free Sample Page First</h2>
-          <p>Download a complimentary Deep Focus Daily Sheet for free and experience our typography and layout firsthand.</p>
+          <h2>Test a Free 7-Page Starter Planner First</h2>
+          <p>Download our complimentary 2027 Senior Secondary Student Planner (Slate Blue Edition) completely free and experience our typography, hyperlinked layout, and 300 DPI print crispness firsthand.</p>
         </div>
-        <a href="#catalog" onclick="showToast('Replace this link with your free sample PDF URL!'); return false;" class="btn-primary">Download Free Sample PDF</a>
+        <a href="https://drive.google.com/file/d/1ue7LRLW9km_w4YemOfuN7Eh4z2taK1G4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-primary">Download Free Starter PDF &rarr;</a>
       </div>
     </section>
 
@@ -749,7 +745,7 @@
           <li><a href="#catalog">Minimalist Planners</a></li>
           <li><a href="#catalog">Study Toolkits</a></li>
           <li><a href="#catalog">Montessori Essentials</a></li>
-          <li><a href="#free-sample">Free Sample</a></li>
+          <li><a href="#free-sample">Free Starter</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -807,12 +803,12 @@
         <div class="modal-section-label">Specifications &amp; Format</div>
         <ul class="modal-specs-list" id="modalSpecsList"></ul>
       </div>
-      <div class="modal-trust-note">
+      <div class="modal-trust-note" id="modalTrustNote">
         🔒 Instant Digital PDF Delivery right after successful payment via Cashfree
       </div>
       <div class="modal-actions">
         <a href="#" id="modalBuyNow" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <span>Buy Now — Instant Download</span>
+          <span id="modalBuyText">Buy Now — Instant Download</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <button type="button" class="btn-secondary" id="modalAddCart">+ Add to Bag</button>
@@ -954,14 +950,9 @@
     });
 
     // =========================================================================
-    // 2. LIVE STOREFRONT, GOOGLE SHEETS CSV, BAG & PRODUCT DETAILS MODAL
+    // 2. LIVE PRODUCTS FROM products.json (SYNCED WITH owner-portal.html)
     // =========================================================================
-    let products = [
-      { id: "all-in-one-planner", category: "planners", categoryLabel: "Minimalist Planner", tag: "Bestseller", title: "2026–2027 Deep Focus Digital Planner", shortDesc: "Hyperlinked spreads for GoodNotes & Notability with daily time-blocking.", fullDesc: "A calm, linen-toned digital planner featuring monthly, weekly, and daily hyperlinked tabs.", specs: "Hyperlinked PDF (120+ Pages) | GoodNotes & Notability | Instant Download", priceINR: 499, priceUSD: 9, sheetTitle: "Weekly Focus", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-1" },
-      { id: "academic-study-toolkit", category: "study", categoryLabel: "Study Toolkit", tag: "Student Favorite", title: "The Academic Mastery & Exam Toolkit", shortDesc: "Cornell note sheets, spaced-repetition trackers, Pomodoro logs & assignment matrices.", fullDesc: "Built for college students and competitive exam aspirants. Includes 40+ modular study templates.", specs: "Interactive + Printable A4/US Letter PDF | 300 DPI Crisp Print | Lifetime Updates", priceINR: 399, priceUSD: 7, sheetTitle: "Spaced Repetition", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-2" },
-      { id: "montessori-sandpaper-cards", category: "montessori", categoryLabel: "Montessori Essentials", tag: "Ages 2–6", title: "Montessori Nomenclature & Phonics Kit", shortDesc: "120+ warm-toned 3-part Montessori cards, tracing sheets & sensory guides.", fullDesc: "Authentic Montessori-aligned printable cards in calm tones for early literacy and focus.", specs: "Printable PDF Bundle (A4 & Letter) | Ready for Home Lamination | Instant Access", priceINR: 449, priceUSD: 8, sheetTitle: "3-Part Cards", image: "", checkoutUrl: "https://payments.cashfree.com/forms/YOUR-LINK-3" }
-    ];
-
+    let products = [];
     let currentCurrency = "INR", currentFilter = "all", cart = [], activeModalId = null, toastTimer = null;
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -990,73 +981,50 @@
       if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("visible"); }); return; }
       const io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); } });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.06 });
       els.forEach(function (el) { io.observe(el); });
     }
 
-    function parseCSV(text) {
-      const rows = []; let row = [], val = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i], next = text[i + 1];
-        if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
-        else if (c === '"') { inQuotes = !inQuotes; }
-        else if (c === "," && !inQuotes) { row.push(val.trim()); val = ""; }
-        else if ((c === "\n" || c === "\r") && !inQuotes) {
-          if (c === "\r" && next === "\n") i++;
-          if (val !== "" || row.length) { row.push(val.trim()); rows.push(row); }
-          row = []; val = "";
-        } else { val += c; }
-      }
-      if (val !== "" || row.length) { row.push(val.trim()); rows.push(row); }
-      return rows;
-    }
-
-    async function loadProductsFromSheet() {
-      const csvUrl = (window.GOOGLE_SHEET_CSV_URL || "").trim();
-      if (!csvUrl) { renderProducts(); return; }
+    async function loadProductsFromJson() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = '<p style="color:var(--ink-muted);grid-column:1/-1;">Loading studio editions...</p>';
       try {
-        const res = await fetch(csvUrl);
-        const csvText = await res.text();
-        if (!res.ok || csvText.trim().startsWith("<")) { renderProducts(); return; }
-        const rows = parseCSV(csvText);
-        if (rows.length < 2) { renderProducts(); return; }
-
-        const headers = rows[0].map(function (h) { return h.toLowerCase().replace(/[^a-z0-9]/g, ""); });
-        function col(names, fallbackIdx) {
-          for (let i = 0; i < names.length; i++) {
-            const idx = headers.indexOf(names[i]);
-            if (idx !== -1) return idx;
-          }
-          return fallbackIdx;
-        }
-        const idxMap = {
-          id: col(["id"], 0), category: col(["category"], 1), categoryLabel: col(["categorylabel"], 2),
-          tag: col(["tag"], 3), title: col(["title", "name", "productname"], 4),
-          shortDesc: col(["shortdesc", "summary"], 5), fullDesc: col(["fulldesc", "description", "overview"], 6),
-          specs: col(["specs", "specifications", "format"], 7), priceINR: col(["priceinr", "inr"], 8),
-          priceUSD: col(["priceusd", "usd"], 9), sheetTitle: col(["sheettitle"], 10),
-          image: col(["image", "imageurl", "cover", "coverimage"], 11), checkoutUrl: col(["checkouturl", "paymentlink", "link"], 12)
-        };
-
-        const parsed = rows.slice(1).filter(function (r) { return r[idxMap.title]; }).map(function (r) {
-          const title = r[idxMap.title];
-          const shortDesc = r[idxMap.shortDesc] || "";
-          return {
-            id: r[idxMap.id] || Math.random().toString(36).slice(2, 8),
-            category: (r[idxMap.category] || "planners").toLowerCase(),
-            categoryLabel: r[idxMap.categoryLabel] || "Digital Download",
-            tag: r[idxMap.tag] || "New", title: title, shortDesc: shortDesc,
-            fullDesc: r[idxMap.fullDesc] || shortDesc, specs: r[idxMap.specs] || "Instant PDF Download",
-            priceINR: Number(r[idxMap.priceINR]) || 0, priceUSD: Number(r[idxMap.priceUSD]) || 0,
-            sheetTitle: r[idxMap.sheetTitle] || title, image: r[idxMap.image] || "", checkoutUrl: r[idxMap.checkoutUrl] || "#"
-          };
-        });
-        if (parsed.length > 0) products = parsed;
-      } catch (err) { console.error("Could not load Google Sheet.", err); }
+        const res = await fetch("products.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to fetch products.json");
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+        products = list
+          .filter(function (p) { return p && p.title && (!p.status || String(p.status).toLowerCase() === "published"); })
+          .map(function (p) {
+            return {
+              id: p.id || Math.random().toString(36).slice(2, 8),
+              category: String(p.category || "planners").toLowerCase(),
+              categoryLabel: p.categoryLabel || "Digital Download",
+              tag: p.tag || "New",
+              title: p.title,
+              shortDesc: p.shortDesc || "",
+              fullDesc: p.fullDesc || p.shortDesc || "",
+              specs: p.specs || "Instant Digital Download",
+              priceINR: Number(p.priceINR) || 0,
+              priceUSD: Number(p.priceUSD) || 0,
+              sheetTitle: p.sheetTitle || p.title,
+              image: p.image || p.imageUrl || p.cover || "",
+              checkoutUrl: p.checkoutUrl || "#"
+            };
+          });
+      } catch (err) {
+        console.error("Could not load products.json:", err);
+        grid.innerHTML = '<p style="color:var(--ink-muted);grid-column:1/-1;">Unable to load products right now. Please refresh the page.</p>';
+        return;
+      }
       renderProducts();
     }
 
-    function formatPrice(item) { return currentCurrency === "INR" ? "\u20B9" + item.priceINR : "$" + item.priceUSD; }
+    function isFreeItem(item) { return Number(item.priceINR) === 0 && Number(item.priceUSD) === 0; }
+    function formatPrice(item) {
+      if (isFreeItem(item)) return "FREE";
+      return currentCurrency === "INR" ? "\u20B9" + item.priceINR : "$" + item.priceUSD;
+    }
 
     function setCurrency(curr, btn) {
       currentCurrency = curr;
@@ -1080,20 +1048,26 @@
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const visible = currentFilter === "all" ? products : products.filter(function (p) {
+        if (currentFilter === "free") return isFreeItem(p);
         if (currentFilter === "study") return p.category === "study" || p.category.indexOf("toolkit") !== -1;
         return p.category.indexOf(currentFilter) !== -1 || p.category === currentFilter;
       });
+      if (visible.length === 0) {
+        grid.innerHTML = '<p style="color:var(--ink-muted);grid-column:1/-1;">No editions in this category yet.</p>';
+        return;
+      }
       grid.innerHTML = visible.map(function (item, idx) {
         const imgUrl = getImageUrl(item.image);
         const mediaHtml = imgUrl
           ? '<img class="cover-img" src="' + esc(imgUrl) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' + buildFallbackMockup(item.sheetTitle, true)
           : buildFallbackMockup(item.sheetTitle, false);
-        return '<article class="product-card reveal" style="transition-delay:' + ((idx % 3) * 0.08) + 's;" onclick="openModal(\'' + esc(item.id) + '\')">' +
+        const cardDesc = item.shortDesc || item.fullDesc;
+        return '<article class="product-card reveal" style="transition-delay:' + ((idx % 3) * 0.06) + 's;" onclick="openModal(\'' + esc(item.id) + '\')">' +
           '<div class="product-thumb"><span class="product-tag">' + esc(item.tag) + '</span>' + mediaHtml + '</div>' +
           '<div class="product-body"><div class="product-cat">' + esc(item.categoryLabel) + '</div>' +
           '<h3 class="product-title">' + esc(item.title) + '</h3>' +
-          '<p class="product-desc">' + esc(item.shortDesc) + '</p>' +
-          '<div class="product-footer"><span class="product-price">' + formatPrice(item) + '</span>' +
+          '<p class="product-desc">' + esc(cardDesc) + '</p>' +
+          '<div class="product-footer"><span class="product-price ' + (isFreeItem(item) ? 'is-free' : '') + '">' + formatPrice(item) + '</span>' +
           '<div class="card-actions"><button type="button" class="details-btn" onclick="event.stopPropagation();openModal(\'' + esc(item.id) + '\')">View Full Details</button>' +
           '<button type="button" class="add-btn" onclick="event.stopPropagation();addToCart(\'' + esc(item.id) + '\')">+ Bag</button></div></div></div></article>';
       }).join("");
@@ -1121,7 +1095,9 @@
       itemsEl.innerHTML = cart.map(function (item) {
         return '<div class="cart-item"><div><div class="cart-item-title">' + esc(item.title) + '</div>' +
           '<div class="cart-item-meta">' + esc(item.categoryLabel) + ' \u2022 Instant PDF</div>' +
-          '<button type="button" class="remove-item" onclick="removeFromCart(\'' + esc(item.id) + '\')">Remove</button></div>' +
+          '<div style="display:flex;gap:12px;margin-top:6px;align-items:center;">' +
+          '<a href="' + esc(item.checkoutUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;font-weight:600;color:var(--olive-primary);text-decoration:underline;">' + (isFreeItem(item) ? 'Download Free \u2192' : 'Checkout \u2192') + '</a>' +
+          '<button type="button" class="remove-item" style="margin-top:0;" onclick="removeFromCart(\'' + esc(item.id) + '\')">Remove</button></div></div>' +
           '<strong>' + formatPrice(item) + '</strong></div>';
       }).join("");
       const total = cart.reduce(function (sum, item) { return sum + (currentCurrency === "INR" ? item.priceINR : item.priceUSD); }, 0);
@@ -1154,6 +1130,12 @@
         return '<li><span class="chk">\u2713</span><span>' + esc(sp) + '</span></li>';
       }).join("");
 
+      const free = isFreeItem(item);
+      document.getElementById("modalBuyText").textContent = free ? "Download Free PDF" : "Buy Now — Instant Download";
+      document.getElementById("modalTrustNote").textContent = free
+        ? "\u2713 100% Free Starter Edition — Instant PDF Download (No Payment Required)"
+        : "\uD83D\uDD12 Instant Digital PDF Delivery right after successful payment via Cashfree";
+
       document.getElementById("modalBuyNow").href = item.checkoutUrl;
       document.getElementById("modalAddCart").onclick = function () { closeModal(); addToCart(item.id); };
       document.getElementById("productModal").classList.add("open");
@@ -1165,7 +1147,7 @@
     function proceedToCheckout() {
       if (cart.length === 0) return;
       if (cart.length === 1) window.open(cart[0].checkoutUrl, "_blank", "noopener,noreferrer");
-      else showToast("Please check out items one at a time via Cashfree.");
+      else showToast("Tap 'Checkout \u2192' on each item inside your Bag to complete payment.");
     }
 
     function copyText(text, btn) {
@@ -1186,7 +1168,7 @@
     }
 
     renderPlanner();
-    loadProductsFromSheet();
+    loadProductsFromJson();
     renderCart();
     observeReveals();
   </script>
