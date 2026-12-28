@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "look-and-color-32-adorable-dogs-pdf",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "Ages 4–10 · Printable PDF",
+      "status": "Published",
+      "title": "Look & Color: 32 Adorable Dogs Coloring Book (72-Page Printable PDF)",
+      "shortDesc": "32 cute dog coloring pages with built-in mini color guides & coat color dots on every page.",
+      "fullDesc": "A screen-free 72-page printable coloring book designed for kids ages 4–10. Features 32 adorable dog illustrations with a built-in mini color reference guide and 4 coat color dots on every single page—so children can color with confidence using crayons, colored pencils, or markers. Single-sided layout prevents bleed-through when printed at home.",
+      "specs": "Instant Digital Download | Hyperlinked PDF (120+ Pages)",
+      "priceINR": 249,
+      "priceUSD": 5,
+      "sheetTitle": "32 Adorable Dogs",
+      "image": "images/look-and-color-32-adorable-dogs-pdf.png",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=ggghgGgggggggGnjgfGbbvhH",
+      "updated_at": "2026-12-28T07:46:38.485Z"
+    },
+    {
       "id": "gcc-daily-care-ac-skin-guide",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
