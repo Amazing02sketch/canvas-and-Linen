@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "look-and-color-32-realistic-cat-breeds-pdf",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "Ages 8–12 & Adults",
+      "status": "Published",
+      "title": "Look & Color: 32 Realistic Cat Breeds Coloring Book (72-Page Printable PDF)",
+      "shortDesc": "32 realistic cat breed portraits with built-in mini color guides & fur palette dots on every page.",
+      "fullDesc": "A calm 72-page printable coloring book featuring 32 realistic cat breeds for ages 8–12, teens, and adults. Every coloring page includes a built-in mini color reference and 4 coat palette dots for easy, relaxing shading with colored pencils or markers. Instant 300 DPI single-sided PDF download.",
+      "specs": "Instant Digital Download",
+      "priceINR": 249,
+      "priceUSD": 5,
+      "sheetTitle": "32 Realistic Cat Breeds",
+      "image": "images/edition-1798536303637.png",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=vgghjHhGnnmmnjgJ",
+      "updated_at": "2026-12-29T09:27:36.726Z"
+    },
+    {
       "id": "look-and-color-32-realistic-dog-breeds-pdf",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
