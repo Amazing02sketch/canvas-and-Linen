@@ -2,6 +2,23 @@
   "store": "Canvas & Linen Studio",
   "products": [
     {
+      "id": "look-and-color-32-realistic-dog-breeds-pdf",
+      "category": "planners",
+      "categoryLabel": "Minimalist Planner",
+      "tag": "Ages 8–12 & Adults",
+      "status": "Published",
+      "title": "Look & Color: 32 Realistic Dog Breeds Coloring Book (72-Page Printable PDF)",
+      "shortDesc": "32 realistic dog breed portraits with built-in color reference guides & coat dots for stress-free coloring.",
+      "fullDesc": "A relaxing 72-page realistic dog breed coloring book for older kids (8–12), teens, and adults. Includes 32 detailed breed portraits—each paired with a built-in mini color guide and 4 coat color palette dots so you never have to guess shading or fur tones. High-resolution 300 DPI single-sided printable PDF.",
+      "specs": "Instant Digital Download",
+      "priceINR": 249,
+      "priceUSD": 5,
+      "sheetTitle": "32 Realistic Dog Breeds",
+      "image": "images/edition-1798535101034.png",
+      "checkoutUrl": "https://payments.cashfree.com/forms?code=fbmhG",
+      "updated_at": "2026-12-29T09:08:00.865Z"
+    },
+    {
       "id": "look-and-color-32-adorable-dogs-pdf",
       "category": "planners",
       "categoryLabel": "Minimalist Planner",
